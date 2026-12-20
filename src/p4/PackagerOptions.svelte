@@ -1,6 +1,7 @@
   <!-- PackagerOptions.svelte - Built-in TOKEN for Cordova Android APK Build -->
   <script>
-    import {onDestroy, tick} from 'svelte';
+    import {onDestroy} from 'svelte';
+    import {version} from './environment';
     import {_} from '../locales/';
     import {slide, fade} from 'svelte/transition';
     import Section from './Section.svelte';
@@ -43,6 +44,7 @@
   defaultOptions.app.windowTitle = Packager.getWindowTitleFromFileName(projectData.title);
   defaultOptions.extensions = projectData.project.analysis.extensions;
   const options = writablePersistentStore(`PackagerOptions.${projectData.uniqueId}`, defaultOptions);
+  if (typeof $options.compiler.zeroBreach !== 'boolean') $options.compiler.zeroBreach = false;
 
   // Compatibility with https://github.com/TurboWarp/packager/commit/f66199abd1c896c11aa69247275a1594fdfc95b8
   $options.extensions = $options.extensions.map(i => {
@@ -123,23 +125,10 @@
   );
   let advancedOptionsOpen = advancedOptionsInitiallyOpen;
 
-  const scrollToCompiledProjectOption = async () => {
-    advancedOptionsOpen = true;
-    await tick();
-    const option = document.getElementById('compiled-project-option');
+  const scrollToZeroBreach = () => {
+    const option = document.getElementById('zero-breach-option');
     if (option) {
-      option.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center'
-      });
-    }
-  };
-
-  const scrollToPrivateScratchOption = async () => {
-    advancedOptionsOpen = true;
-    await tick();
-    const option = document.getElementById('private-scratch-context-option');
-    if (option) {
+      option.querySelector('input').focus({preventScroll: true});
       option.scrollIntoView({
         behavior: 'smooth',
         block: 'center'
@@ -199,6 +188,10 @@
     task.setProgressText(progressText);
     task.setProgress(typeof detail.progress === 'number' ? detail.progress : 0);
   });
+    packager.addEventListener('compiling-release', ({detail}) => {
+      task.setProgressText($_('options.zeroBreachProgress').replace('{current}', detail.current).replace('{total}', detail.total));
+      task.setProgress(detail.progress);
+    });
     packager.addEventListener('large-asset-fetch', ({detail}) => {
       let thing;
       if (detail.asset.startsWith('nwjs-')) {
@@ -221,6 +214,15 @@
     });
 
     const result = await packager.package();
+    if (packager.releaseReport) {
+      const report = packager.releaseReport;
+      result.releaseSummary = $_('options.zeroBreachReport')
+        .replace('{scripts}', report.scripts)
+        .replace('{inlined}', report.inlinedCalls)
+        .replace('{kernels}', report.kernels)
+        .replace('{public}', report.publicVariables);
+      addLog('info', result.releaseSummary);
+    }
     result.blob = new Blob([result.data], {
       type: result.type
     });
@@ -503,6 +505,27 @@
     padding: 10px;
     border-radius: 10px;
   }
+  .release-option {
+    padding: 12px 14px;
+    margin: 10px 0 14px;
+    border: 1px solid rgba(100, 120, 150, 0.38);
+    border-radius: 8px;
+  }
+  .release-option.active {
+    border-color: #33866b;
+    background: rgba(51, 166, 119, 0.09);
+  }
+  .release-option label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .release-option p {
+    margin: 6px 0 0 24px;
+    line-height: 1.5;
+    font-size: 0.92em;
+  }
   .buttons {
     display: flex;
   }
@@ -558,12 +581,13 @@
   .log-entry.error { color: #b00000; font-weight: bold; }
   .feature-notice {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
   }
   .feature-notice-copy {
-    flex: 1 1 auto;
+    flex: 1 1 320px;
   }
   .feature-notice h2 {
     margin: 0 0 6px 0;
@@ -571,24 +595,15 @@
   .feature-notice p {
     margin: 0;
   }
-  .feature-notice-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: flex-end;
-  }
 </style>
 
 <Section accent="#4C97FF">
   <div class="feature-notice">
     <div class="feature-notice-copy">
-      <h2>{$_('options.newIn310Title')}</h2>
-      <p>{$_('options.newIn310Description')}</p>
+      <h2>{$_('options.newVersionTitle').replace('{version}', version)}</h2>
+      <p>{$_('options.zeroBreachAnnouncement')}</p>
     </div>
-    <div class="feature-notice-actions">
-      <Button on:click={scrollToCompiledProjectOption} secondary text={$_('options.jumpToCompiledProject')} />
-      <Button on:click={scrollToPrivateScratchOption} secondary text={$_('options.jumpToPrivateScratchContext')} />
-    </div>
+    <Button on:click={scrollToZeroBreach} secondary text={$_('options.jumpToZeroBreach')} />
   </div>
 </Section>
 
@@ -988,12 +1003,23 @@
   >
     <div>
       <h2>{$_('options.advancedOptions')}</h2>
+    <div id="zero-breach-option" class="release-option" class:active={$options.compiler.zeroBreach}>
+      <label>
+        <input type="checkbox" bind:checked={$options.compiler.zeroBreach}
+          disabled={projectData.project.type !== 'sb3'} aria-describedby="zero-breach-description">
+        <strong>ZeroBreach</strong>
+        {$_('options.zeroBreachLabel')}
+      </label>
+      <p id="zero-breach-description">{$_('options.zeroBreachDescription')}</p>
+    </div>
     <details bind:open={advancedOptionsOpen}>
       <summary>{$_('options.advancedSummary')}</summary>
 
       <div class="option">
         <label>
-          <input type="checkbox" bind:checked={$options.compiler.enabled}>
+          <input type="checkbox" checked={$options.compiler.zeroBreach || $options.compiler.enabled}
+            disabled={$options.compiler.zeroBreach}
+            on:change={e => $options.compiler.enabled = e.target.checked}>
           {$_('options.enableCompiler')}
         </label>
         <LearnMore slug="disable-compiler" />
@@ -1009,8 +1035,10 @@
           <label>
             <input
               type="checkbox"
-            bind:checked={$options.compiler.compiledProject}
-            on:change={() => {
+            checked={$options.compiler.zeroBreach || $options.compiler.compiledProject}
+            disabled={$options.compiler.zeroBreach}
+            on:change={e => {
+              $options.compiler.compiledProject = e.target.checked;
               if ($options.compiler.compiledProject) {
                 $options.compiler.enabled = true;
               }
@@ -1019,7 +1047,7 @@
           {$_('options.compiledProject')}
         </label>
       </div>
-      {#if $options.compiler.compiledProject}
+      {#if $options.compiler.compiledProject && !$options.compiler.zeroBreach}
         <div class="option">
           <label>
             <input type="checkbox" bind:checked={$options.compiler.obfuscateCompiledProject}>
@@ -1050,19 +1078,23 @@
 
         <div class="option" id="private-scratch-context-option">
           <label>
-            <input type="checkbox" bind:checked={$options.extensionsPrivateScratchContext}>
+            <input type="checkbox" checked={$options.compiler.zeroBreach || $options.extensionsPrivateScratchContext}
+              disabled={$options.compiler.zeroBreach}
+              on:change={e => $options.extensionsPrivateScratchContext = e.target.checked}>
             {$_('options.extensionsPrivateScratchContext')}
         </label>
       </div>
-      {#if $options.extensionsPrivateScratchContext}
+      {#if $options.compiler.zeroBreach || $options.extensionsPrivateScratchContext}
         <p>{$_('options.extensionsPrivateScratchContextHelp')}</p>
-        {#if !$options.bakeExtensions}
+        {#if !$options.bakeExtensions && !$options.compiler.zeroBreach}
           <p class="warning">{$_('options.extensionsPrivateScratchContextBakingWarning')}</p>
         {/if}
       {/if}
 
       <label class="option">
-        <input type="checkbox" bind:checked={$options.bakeExtensions}>
+        <input type="checkbox" checked={$options.compiler.zeroBreach || $options.bakeExtensions}
+          disabled={$options.compiler.zeroBreach}
+          on:change={e => $options.bakeExtensions = e.target.checked}>
         {$_('options.bakeExtensions')}
       </label>
 
@@ -1544,7 +1576,9 @@ cli.exit(0);</code></pre>
       <Button on:click={preview} secondary text={$_('options.preview')} />
     </div>
   </div>
-  <!-- Log panel was moved into the GitHub uploader area when Cordova Android is selected -->
+  {#if result && result.releaseSummary}
+    <p role="status">{result.releaseSummary}</p>
+  {/if}
 </Section>
 
 {#if result}

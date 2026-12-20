@@ -1,6 +1,7 @@
 import JSZip from '@turbowarp/jszip';
 
 import {VM, Renderer, AudioEngine, BitmapAdapter} from './scratch-libraries';
+import loadRelease from '../common/zero-runtime';
 import Storage from './storage';
 import {EventTarget} from '../common/event-target';
 import VideoProvider from './video';
@@ -445,20 +446,20 @@ class Scaffolding extends EventTarget {
   }
 
   loadProject (data) {
-    return this.vm.loadProject(data)
-      .then(() => {
-        this.vm.setCloudProvider(this.cloudManager);
-        this.cloudManager.projectReady();
-        this.renderer.draw();
-        // Render again after a short delay because some costumes are loaded async
-        setTimeout(() => {
-          this.renderer.draw();
-        });
+    return this.vm.loadProject(data).then(() => this._projectReady());
+  }
 
-        if (this.shouldConnectPeripherals) {
-          this._connectPeripherals();
-        }
-      });
+  loadRelease (bytes) {
+    return loadRelease(this.vm, bytes).then(() => this._projectReady());
+  }
+
+  _projectReady () {
+    this.vm.setCloudProvider(this.cloudManager);
+    this.cloudManager.projectReady();
+    this.renderer.draw();
+    // Some costumes finish loading asynchronously.
+    setTimeout(() => this.renderer.draw());
+    if (this.shouldConnectPeripherals) this._connectPeripherals();
   }
 
   loadCompiledProject (data) {
@@ -476,19 +477,7 @@ class Scaffolding extends EventTarget {
       assetArchive = data.assetArchive || null;
     }
 
-    return this.vm.loadCompiledProject(projectData, assetArchive)
-      .then(() => {
-        this.vm.setCloudProvider(this.cloudManager);
-        this.cloudManager.projectReady();
-        this.renderer.draw();
-        setTimeout(() => {
-          this.renderer.draw();
-        });
-
-        if (this.shouldConnectPeripherals) {
-          this._connectPeripherals();
-        }
-      });
+    return this.vm.loadCompiledProject(projectData, assetArchive).then(() => this._projectReady());
   }
 
   setUsername (username) {

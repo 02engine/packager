@@ -325,6 +325,7 @@ class Packager extends EventTarget {
     this._projectJSONPromise = null;
     this._compiledProjectPromise = null;
     this._compiledProjectArchivePromise = null;
+    this.releaseReport = null;
   }
 
   abort () {
@@ -1048,11 +1049,15 @@ cd "$(dirname "$0")"
 
     const zip = new (await getJSZip());
 
-    // Get the SB3 file from the original project array buffer
-    const sb3Buffer = this.project.arrayBuffer;
-
-    // Convert SB3 buffer to base64
-    const sb3Base64 = Buffer.from(sb3Buffer).toString('base64');
+    const release = this.options.compiler.zeroBreach;
+    const compiled = release || this.options.compiler.compiledProject;
+    const files = release ? ['release.o2'] : compiled ? ['project.zip', 'compiled-project.json'] : [];
+    for (const name of files) {
+      const file = projectZip.file(name);
+      if (!file) throw new Error('Missing compiled Node CLI resource: ' + name);
+      zip.file(name, await file.async('uint8array'), {compression: 'STORE'});
+    }
+    if (release) zip.file('zero-runtime.js', __ZERO_RUNTIME_SOURCE__);
 
     // Determine pkg target based on user selection
     let pkgTarget;
@@ -1077,13 +1082,15 @@ cd "$(dirname "$0")"
         'build': 'pkg .'
       },
       dependencies: {
-        'scratch-vm': 'github:02engine/scratch-vm#main',
+        'scratch-vm': 'github:02engine/scratch-vm#a1f3a7dc894466d9b669397f2e1872e86c73935e',
+        ...(compiled ? {'@turbowarp/jszip': '3.12.0'} : {}),
         '@turbowarp/scratch-storage': '^0.0.202505311821',
         'jsdom': '^24.0.0',
         'pkg': '^5.8.1'
       },
       pkg: {
-        targets: [pkgTarget]
+        targets: [pkgTarget],
+        assets: files
       }
     };
     zip.file('package.json', JSON.stringify(packageJson, null, 2));
@@ -1167,10 +1174,7 @@ const waitForCompletion = (vm) => {
   });
 };
 
-async function runSB3(base64Data) {
-  // Decode base64 to buffer
-  const buffer = Buffer.from(base64Data, 'base64');
-
+async function runProject() {
   // Initialize VM
   const vm = new VirtualMachine();
 
@@ -1179,14 +1183,23 @@ async function runSB3(base64Data) {
     cli.log(\`\${text}\`);
   });
 
-  vm.runtime.on('QUESTION', () => {
-    rl.question('', (answer) => {
+  vm.runtime.on('QUESTION', (question) => {
+    // Green flag and stop emit null to dismiss the current prompt.
+    if (question === null) return;
+    rl.question(String(question), (answer) => {
       vm.runtime.emit('ANSWER', answer);
     });
   });
 
   // Load project
-  await vm.loadProject(buffer);
+  ${compiled ? `
+  const Storage = require('@turbowarp/scratch-storage');
+  vm.attachStorage(new Storage());
+  const read = name => fs.readFileSync(path.join(__dirname, name));
+  ${release ? `await require('./zero-runtime')(vm, read('release.o2'));` : `
+  const archive = await require('@turbowarp/jszip').loadAsync(read('project.zip'));
+  await vm.loadCompiledProject(JSON.parse(read('compiled-project.json').toString('utf8')), archive);`}
+  ` : `await vm.loadProject(Buffer.from('${Buffer.from(this.project.arrayBuffer).toString('base64')}', 'base64'));`}
 
   // Start VM and trigger green flag
   vm.start();
@@ -1196,11 +1209,7 @@ async function runSB3(base64Data) {
   await waitForCompletion(vm);
 }
 
-// Embedded SB3 project (base64 encoded)
-const embeddedProject = '${sb3Base64}';
-
-// Run the embedded project
-runSB3(embeddedProject).catch(err => {
+runProject().catch(err => {
   cli.error('Execution failed:', err);
   rl.close();
   cli.exit(1);
@@ -1232,7 +1241,7 @@ Example:
   ${packageName} --mode test --verbose
 
 Important Notes:
-- The SB3 project is embedded in the executable, no external files needed
+- The project resources are embedded when building the executable
 - After running 'npm run build', the executable will be created in the same folder
 - Simply run the executable to start your project
 `;
@@ -1508,7 +1517,9 @@ For detailed setup instructions, refer to the Cordova documentation.`;
         const [projectJSON, projectArchive, scratchLibrariesModule] = await Promise.all([
           this.getProjectJSON(),
           this.getProjectArchive(),
-          import(/* webpackChunkName: "scratch-vm-compiler" */ '../scaffolding/scratch-libraries')
+          typeof document === 'undefined' ?
+            import(/* webpackChunkName: "headless-compiler" */ './node/compiler-libraries') :
+            import(/* webpackChunkName: "scratch-vm-compiler" */ '../scaffolding/scratch-libraries')
         ]);
 
         const scratchLibraries = scratchLibrariesModule.default || scratchLibrariesModule;
@@ -1560,6 +1571,9 @@ For detailed setup instructions, refer to the Cordova documentation.`;
           if (vm.securityManager) {
             vm.securityManager.getSandboxMode = () => 'unsandboxed';
             vm.securityManager.canLoadExtensionFromProject = () => true;
+            if (this.options.compiler.zeroBreach) {
+              vm.securityManager.usePrivateUnsandboxedExtensionAPI = () => true;
+            }
           }
 
           vm.setCompilerOptions({
@@ -1567,6 +1581,18 @@ For detailed setup instructions, refer to the Cordova documentation.`;
             warpTimer: this.options.compiler.warpTimer
           });
 
+          if (this.options.compiler.zeroBreach) {
+            const {compileRelease} = await import(/* webpackChunkName: "zero-compiler" */ './zero/compiler');
+            const {bytes, report} = await compileRelease(
+              vm, JSON.parse(JSON.stringify(projectJSON)), projectArchive, this.options, await getJSZip(),
+              () => this.ensureNotAborted(),
+              (current, total) => this.dispatchEvent(new CustomEvent('compiling-release', {
+                detail: {current, total, progress: current / total}
+              }))
+            );
+            this.releaseReport = report;
+            return bytes;
+          }
           const compiledProject = await vm.compileProjectFromJSON(projectJSON, projectArchive);
           if (this.options.compiler.obfuscateCompiledProject) {
             return await this.obfuscateCompiledProject(compiledProject);
@@ -1670,6 +1696,9 @@ For detailed setup instructions, refer to the Cordova documentation.`;
   }
 
   async getCompiledProjectArchiveData () {
+    if (this.options.compiler.zeroBreach) {
+      throw new Error('ZeroBreach releases already contain their assets.');
+    }
     if (!this._compiledProjectArchivePromise) {
       this._compiledProjectArchivePromise = (async () => {
         const [JSZip, compiledProject, projectJSON] = await Promise.all([
@@ -1720,7 +1749,8 @@ For detailed setup instructions, refer to the Cordova documentation.`;
     let storageProgressStart;
     let storageProgressEnd;
 
-    if (this.options.compiler.compiledProject) {
+    const release = this.options.compiler.zeroBreach;
+    if (this.options.compiler.compiledProject && !release) {
       const compiledProject = await this.getCompiledProjectData();
       const compiledProjectArchive = await this.getCompiledProjectArchiveData();
       const compiledProjectString = JSON.stringify(compiledProject);
@@ -1860,11 +1890,11 @@ For detailed setup instructions, refer to the Cordova documentation.`;
     }
 
     if (this.options.target === 'html') {
-      isZip = this.project.type !== 'blob';
+      isZip = !release && this.project.type !== 'blob';
       storageProgressStart = PROGRESS_FETCHED_COMPRESSED;
       storageProgressEnd = PROGRESS_EXTRACTED_COMPRESSED;
 
-      const projectData = new Uint8Array(this.project.arrayBuffer);
+      const projectData = release ? await this.getCompiledProjectData() : new Uint8Array(this.project.arrayBuffer);
 
       // keep this up-to-date with base85.js
       inlineCode.push(`
@@ -1915,7 +1945,11 @@ For detailed setup instructions, refer to the Cordova documentation.`;
       }`;
     } else {
       let src;
-      if (this.project.type === 'blob' || this.options.target === 'zip-one-asset') {
+      if (release) {
+        src = './release.o2';
+        storageProgressStart = PROGRESS_FETCHED_COMPRESSED;
+        storageProgressEnd = PROGRESS_EXTRACTED_COMPRESSED;
+      } else if (this.project.type === 'blob' || this.options.target === 'zip-one-asset') {
         isZip = this.project.type !== 'blob';
         src = './project.zip';
         storageProgressStart = PROGRESS_FETCHED_COMPRESSED;
@@ -1955,7 +1989,7 @@ For detailed setup instructions, refer to the Cordova documentation.`;
         storage.onprogress = (total, loaded) => {
           setProgress(interpolate(${storageProgressStart}, ${storageProgressEnd}, loaded / total));
         };
-        ${isZip ? `
+        ${release ? `return ${getProjectDataFunction};` : isZip ? `
         let zip;
         // Allow zip to be GC'd after project loads
         vm.runtime.on('PROJECT_LOADED', () => (zip = null));
@@ -2078,6 +2112,18 @@ For detailed setup instructions, refer to the Cordova documentation.`;
       throw new Error('Packager was already used');
     }
     this.used = true;
+    if (this.options.compiler.zeroBreach) {
+      if (this.project.type !== 'sb3') {
+        throw new Error('ZeroBreach requires a Scratch 3 (.sb3) project.');
+      }
+      // UI, saved settings and API callers all use the same release path.
+      this.options = {
+        ...this.options,
+        extensionsPrivateScratchContext: true,
+        bakeExtensions: true,
+        compiler: {...this.options.compiler, enabled: true, compiledProject: true}
+      };
+    }
     this.ensureNotAborted();
     await this.loadResources();
     this.ensureNotAborted();
@@ -2265,7 +2311,7 @@ For detailed setup instructions, refer to the Cordova documentation.`;
   ${this.options.target === 'html' ? `<script>${this.script}</script>` : '<script src="script.js"></script>'}
   ${projectDataLoader.leadingHTML || ''}
   <script>${removeUnnecessaryEmptyLines(`
-    (() => {
+    (${this.options.compiler.zeroBreach ? 'async ' : ''}() => {
     const appElement = document.getElementById('app');
     const launchScreen = document.getElementById('launch');
     const loadingScreen = document.getElementById('loading');
@@ -2467,7 +2513,7 @@ For detailed setup instructions, refer to the Cordova documentation.`;
         usePrivateUnsandboxedExtensionAPI: () => ${this.options.extensionsPrivateScratchContext}
       });
       for (const extension of ${JSON.stringify(await this.generateExtensionURLs())}) {
-        vm.extensionManager.loadExtensionURL(extension);
+        ${this.options.compiler.zeroBreach ? 'await ' : ''}vm.extensionManager.loadExtensionURL(extension);
       }
 
       ${this.options.closeWhenStopped ? `
@@ -2503,7 +2549,8 @@ For detailed setup instructions, refer to the Cordova documentation.`;
       ${projectDataLoader.inlineCode}
       const run = async () => {
         const projectData = await getProjectData();
-        await scaffolding.${this.options.compiler.compiledProject ? 'loadCompiledProject' : 'loadProject'}(projectData);
+        await scaffolding.${this.options.compiler.zeroBreach ? 'loadRelease' :
+          this.options.compiler.compiledProject ? 'loadCompiledProject' : 'loadProject'}(projectData);
         setProgress(1);
         loadingScreen.hidden = true;
         if (${this.options.autoplay}) {
@@ -2533,7 +2580,10 @@ For detailed setup instructions, refer to the Cordova documentation.`;
 
       if (this.options.target !== 'html') {
       let zip;
-      if (this.options.compiler.compiledProject) {
+      if (this.options.compiler.zeroBreach) {
+        zip = new (await getJSZip())();
+        zip.file('release.o2', await this.getCompiledProjectData(), {compression: 'STORE'});
+      } else if (this.options.compiler.compiledProject) {
         zip = new (await getJSZip())();
         zip.file('project.zip', await this.getCompiledProjectArchiveData());
         zip.file('compiled-project.json', JSON.stringify(await this.getCompiledProjectData()));
@@ -2669,6 +2719,7 @@ Packager.DEFAULT_OPTIONS = () => ({
   compiler: {
     enabled: true,
     warpTimer: false,
+    zeroBreach: false,
     compiledProject: false,
     obfuscateCompiledProject: false,
     obfuscateCompiledProjectLevel: 'balanced'

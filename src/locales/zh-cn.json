@@ -144,6 +144,10 @@
         "version": "版本",
         "versionHelp": "更新作品版本是完全可选的，不会影响作品的。根据环境的不同，它可能会出现在关于页面等地方。格式应该像 X.Y.Z 这样",
         "warpTimer": "循环计时器",
+        "zeroBreachLabel": "最高离线保护",
+        "zeroBreachDescription": "适用于 SB3。开启后自动接管预编译和混淆，移除编辑信息、优化脚本，将适合的数值计算编译为 WebAssembly。素材、扩展和部分运行所需名称仍可读取，离线作品仍可被分析。",
+        "zeroBreachProgress": "正在编译 ZeroBreach 发布包（{current}/{total}）",
+        "zeroBreachReport": "ZeroBreach 已编译 {scripts} 个脚本，内联 {inlined} 处调用，生成 {kernels} 个 Wasm 函数，保留 {public} 个变量或列表名称。",
         "compiledProject": "将脚本预编译进作品包（实验性）",
         "obfuscateCompiledProject": "对预编译 JavaScript 进行混淆（打包会更慢）",
         "obfuscateCompiledProjectLevel": "混淆强度",
@@ -152,13 +156,12 @@
         "obfuscationLevelStrong": "高强",
         "newIn300Title": "v3.0.0 新功能",
         "newIn300Description": "02Engine Packager 现已加入实验性的预编译打包模式，可以在打包时预编译脚本，并从打包产物中移除普通积木源码。",
-        "jumpToCompiledProject": "滚动到此选项",
         "windowControls": "窗口控制栏",
         "zip": "Zip 压缩包（适合嵌入网站）",
         "zip-one-asset": "Zip 压缩包，把所有素材打包在一个文件中（不推荐）",
-        "newIn310Title": "v3.1.0 新功能",
-        "newIn310Description": "02Engine Packager v3.1.0 新增了适用于非沙盒扩展的私有 Scratch 全局选项，并继续提供预编译打包与可调节强度的混淆功能。",
-        "jumpToPrivateScratchContext": "滚动到私有 Scratch 选项"
+        "newVersionTitle": "{version} 新功能",
+        "zeroBreachAnnouncement": "新增 ZeroBreach 离线保护模式。打包 SB3 作品时，ZeroBreach 会预编译脚本、移除编辑信息，让原始积木更难还原。部分数值计算还会编译为 WebAssembly。",
+        "jumpToZeroBreach": "前往 ZeroBreach 设置"
     },
     "p4": {
         "browserNotSupported": "不支持浏览器",

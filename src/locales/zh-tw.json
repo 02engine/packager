@@ -85,6 +85,10 @@
         "turbo": "加速模式",
         "username": "用戶名稱（以「#」代表一個隨機數）",
         "warpTimer": "防卡死",
+        "zeroBreachLabel": "最高離線保護",
+        "zeroBreachDescription": "適用於 SB3。啟用後自動接管預編譯和混淆，移除編輯資訊、最佳化腳本，將合適的數值計算編譯為 WebAssembly。素材、擴充功能和部分執行所需名稱仍可讀取，離線作品仍可被分析。",
+        "zeroBreachProgress": "正在編譯 ZeroBreach 發行包（{current}/{total}）",
+        "zeroBreachReport": "ZeroBreach 已編譯 {scripts} 個腳本，內聯 {inlined} 處呼叫，產生 {kernels} 個 Wasm 函數，保留 {public} 個變數或清單名稱。",
         "compiledProject": "將腳本預編譯進作品包（實驗性）",
         "obfuscateCompiledProject": "對預編譯 JavaScript 進行混淆（封裝會更慢）",
         "obfuscateCompiledProjectLevel": "混淆強度",
@@ -93,12 +97,11 @@
         "obfuscationLevelStrong": "高強",
         "newIn300Title": "v3.0.0 新功能",
         "newIn300Description": "02Engine Packager 現在加入了實驗性的預編譯打包模式，可以在打包時預編譯腳本，並從打包產物中移除一般積木原始碼。",
-        "jumpToCompiledProject": "捲動到此選項",
         "zip": "Zip（用於網站的最佳選擇）",
         "zip-one-asset": "Zip，封裝所有素材（不推薦）",
-        "newIn310Title": "v3.1.0 新功能",
-        "newIn310Description": "02Engine Packager v3.1.0 新增了適用於非沙盒擴充功能的私有 Scratch 全域選項，並持續提供預編譯打包與可調整強度的混淆功能。",
-        "jumpToPrivateScratchContext": "捲動到私有 Scratch 選項"
+        "newVersionTitle": "{version} 新功能",
+        "zeroBreachAnnouncement": "新增 ZeroBreach 離線保護模式。封裝 SB3 作品時，ZeroBreach 會預先編譯腳本、移除編輯資訊，讓原始積木更難還原。部分數值運算還會編譯為 WebAssembly。",
+        "jumpToZeroBreach": "前往 ZeroBreach 設定"
     },
     "p4": {
         "close": "關閉",

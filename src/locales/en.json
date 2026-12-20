@@ -419,6 +419,18 @@
     "warpTimer": {
       "string": "Warp Timer"
     },
+    "zeroBreachLabel": {
+      "string": "Maximum offline protection"
+    },
+    "zeroBreachDescription": {
+      "string": "For SB3 projects. Replaces standard precompilation and obfuscation with an optimized release. Removes editor data and compiles eligible calculations to WebAssembly. Assets, extensions and some runtime names remain accessible. Offline builds can still be analyzed."
+    },
+    "zeroBreachProgress": {
+      "string": "Building ZeroBreach release ({current}/{total})"
+    },
+    "zeroBreachReport": {
+      "string": "ZeroBreach compiled {scripts} scripts, inlined {inlined} calls, emitted {kernels} Wasm functions and retained {public} variable or list names."
+    },
     "compiledProject": {
       "string": "Precompile scripts into package (experimental)"
     },
@@ -437,17 +449,14 @@
     "obfuscationLevelStrong": {
       "string": "Strong"
     },
-    "newIn310Title": {
-      "string": "New in v3.1.0"
+    "newVersionTitle": {
+      "string": "New in {version}"
     },
-    "newIn310Description": {
-      "string": "02Engine Packager v3.1.0 adds a private Scratch global option for unsandboxed extensions, along with the precompiled packaging workflow and adjustable obfuscation."
+    "zeroBreachAnnouncement": {
+      "string": "ZeroBreach adds offline protection for SB3 projects. It precompiles scripts and removes editor data to make the original blocks harder to reconstruct. It also compiles selected calculations to WebAssembly."
     },
-    "jumpToCompiledProject": {
-      "string": "Scroll to this setting"
-    },
-    "jumpToPrivateScratchContext": {
-      "string": "Scroll to private Scratch setting"
+    "jumpToZeroBreach": {
+      "string": "Go to ZeroBreach"
     },
     "projectId": {
       "string": "Project ID"

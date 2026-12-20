@@ -1,5 +1,6 @@
 const path = require('path');
 const webpack = require('webpack');
+const TerserPlugin = require('terser-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
 const CopyWebpackPlugin = require('copy-webpack-plugin');
@@ -123,6 +124,9 @@ const makeScaffolding = ({full}) => ({
 
 const commonFrontendPlugins = () => [
   new webpack.DefinePlugin({
+    __ZERO_RUNTIME_SOURCE__: JSON.stringify(require('fs').readFileSync(
+      path.join(__dirname, 'src/common/zero-runtime.js'), 'utf8'
+    )),
     'process.env.SCAFFOLDING_BUILD_ID': buildId ? JSON.stringify(buildId) : '("development-" + Math.random().toString().substring(2))',
     'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'development')
   })
@@ -153,6 +157,8 @@ const makeWebsite = () => ({
   },
   module: {
     rules: [
+      // Webpack 4 otherwise rejects named imports between the source-map packages.
+      {test: /[\\/]@jridgewell[\\/].*\.mjs$/, type: 'javascript/auto'},
       {
         test: /\.jsx?$/,
         loader: 'babel-loader',
@@ -186,6 +192,8 @@ const makeWebsite = () => ({
   },
   plugins: [
     ...commonFrontendPlugins(),
+    // The extension loader's jsdom fallback is only used by the Node API.
+    new webpack.IgnorePlugin(/^jsdom$/, /src[\\/]packager$/),
     new CopyWebpackPlugin({
       patterns: [
         {
@@ -221,6 +229,11 @@ const makeWebsite = () => ({
 
 const makeNode = () => ({
   ...base,
+  resolve: {
+    alias: {
+      '../scaffolding/scratch-libraries$': path.resolve(__dirname, 'src/packager/node/compiler-libraries.js')
+    }
+  },
   devtool: '',
   target: 'node',
   output: {
@@ -235,13 +248,18 @@ const makeNode = () => ({
   entry: {
     packager: './src/packager/node/export.js'
   },
-  externals: {
+  externals: [/^scratch-vm(\/|$)/, {
+    'jsdom': 'jsdom',
+    'node-fetch': 'node-fetch',
+    'javascript-obfuscator': 'javascript-obfuscator',
+    '@turbowarp/scratch-storage': '@turbowarp/scratch-storage',
+    'terser': 'terser',
     '@turbowarp/jszip': '@turbowarp/jszip',
     '@turbowarp/sbdl': '@turbowarp/sbdl',
     '@fiahfy/icns': '@fiahfy/icns',
     'cross-fetch': 'cross-fetch',
     'sha.js': 'sha.js',
-  },
+  }],
   module: {
     rules: [
       {
@@ -265,3 +283,22 @@ module.exports = [
     makeWebsite()
   ])
 ];
+
+// The VM, renderer and frontend bundles are large. Avoid running three
+// independent minifier pools, especially when building on a desktop.
+if (isProduction) {
+  const names = ['player-full', 'player-min', 'packager'];
+  module.exports.forEach((config, index) => {
+    config.name = names[index];
+    if (index) config.dependencies = [names[index - 1]];
+    config.parallelism = 4;
+    config.optimization = {
+      ...config.optimization,
+      minimizer: [new TerserPlugin({
+        parallel: false,
+        cache: true,
+        sourceMap: config.devtool === 'source-map'
+      })]
+    };
+  });
+}

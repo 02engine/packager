@@ -1,5 +1,9 @@
 # Node.js API
 
+## 02Engine ZeroBreach
+
+Set `packager.options.compiler.zeroBreach = true` before calling `await packager.package()` on an SB3 project. This selects the optimized v2 release loader, private extension context and embedded extensions. A failed release build rejects the promise. There is no automatic fallback to distributing an SB3. Read `packager.releaseReport` after a successful build for counts of scripts, procedures, inlined calls, Wasm kernels, assets and retained names. Keep a separate source backup. Offline releases can still be inspected.
+
 ## Installing
 
 ```bash

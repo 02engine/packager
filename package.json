@@ -1,6 +1,6 @@
 {
   "name": "@02engine/packager",
-  "version": "3.1.0",
+  "version": "4.0.0",
   "description": "Converts Scratch projects into HTML files, zip archives, or executable programs for Windows, macOS, and Linux.",
   "main": "dist/packager.js",
   "scripts": {
@@ -36,18 +36,20 @@
     "@turbowarp/json": "^0.1.1",
     "@turbowarp/jszip": "^3.11.0",
     "@turbowarp/sbdl": "^5.0.1",
+    "@turbowarp/scratch-storage": "^0.0.202505311821",
     "all": "^0.0.0",
     "cross-fetch": "^4.1.0",
     "jsdom": "^22.0.0",
     "node-fetch": "^2.6.7",
     "scratch-render-fonts": "github:02engine/scratch-render-fonts#main",
+    "scratch-vm": "github:02engine/scratch-vm#a1f3a7dc894466d9b669397f2e1872e86c73935e",
     "javascript-obfuscator": "^4.1.1",
-    "sha.js": "^2.4.11"
+    "sha.js": "^2.4.11",
+    "terser": "5.44.1"
   },
   "devDependencies": {
     "@babel/core": "^7.16.5",
     "@babel/preset-env": "^7.16.5",
-    "@turbowarp/scratch-storage": "^0.0.202505311821",
     "@turbowarp/scratch-svg-renderer": "github:Deep-sea-lab/scratch-svg-renderer#main",
     "babel-jest": "^27.4.5",
     "babel-loader": "^8.2.3",
@@ -61,10 +63,10 @@
     "rimraf": "^2.7.1",
     "scratch-audio": "github:02engine/scratch-audio#main",
     "scratch-render": "github:02engine/scratch-render#main",
-    "scratch-vm": "github:02engine/scratch-vm#main",
     "style-loader": "^2.0.0",
     "svelte": "^3.44.3",
     "svelte-loader": "^3.1.2",
+    "terser-webpack-plugin": "1.4.6",
     "url-loader": "^4.1.1",
     "webpack": "4.47.0",
     "webpack-bundle-analyzer": "^4.5.0",

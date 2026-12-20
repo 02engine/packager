@@ -4,12 +4,18 @@ https://packager.02engine.org/
 
 Converts Scratch projects into HTML files, zip archives, or executable programs for Windows, macOS, Linux and Android. Designed for 02Engine projects.
 
+## ZeroBreach
+
+For an SB3 project, enable **ZeroBreach** in Advanced Options to build a v2 release. The switch overrides legacy compiler and extension settings for this build. Turning it off restores the earlier selections. Keep the original project separately. Offline code and assets can still be inspected.
+
+See [implementation details, dependencies and tests](ZeroBreach.md).
+
 ## Development
 
 Install dependencies:
 
 ```
-npm ci
+bun install --frozen-lockfile
 ```
 
 Start in development mode:
