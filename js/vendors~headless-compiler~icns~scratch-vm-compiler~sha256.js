@@ -1,4 +1,4 @@
-(window["webpackJsonp"] = window["webpackJsonp"] || []).push([["vendors~icns~scratch-vm-compiler~sha256"],{
+(window["webpackJsonp"] = window["webpackJsonp"] || []).push([["vendors~headless-compiler~icns~scratch-vm-compiler~sha256"],{
 
 /***/ "./node_modules/call-bind-apply-helpers/actualApply.js":
 /*!*************************************************************!*\
@@ -1298,4 +1298,4 @@ SafeBuffer.allocUnsafeSlow = function (size) {
 /***/ })
 
 }]);
-//# sourceMappingURL=vendors~icns~scratch-vm-compiler~sha256.js.map
+//# sourceMappingURL=vendors~headless-compiler~icns~scratch-vm-compiler~sha256.js.map

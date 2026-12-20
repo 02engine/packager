@@ -6405,132 +6405,6 @@ if (true) {
 
 /***/ }),
 
-/***/ "./node_modules/@turbowarp/scratch-svg-renderer/node_modules/base64-js/index.js":
-/*!**************************************************************************************!*\
-  !*** ./node_modules/@turbowarp/scratch-svg-renderer/node_modules/base64-js/index.js ***!
-  \**************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-exports.byteLength = byteLength
-exports.toByteArray = toByteArray
-exports.fromByteArray = fromByteArray
-
-var lookup = []
-var revLookup = []
-var Arr = typeof Uint8Array !== 'undefined' ? Uint8Array : Array
-
-var code = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
-for (var i = 0, len = code.length; i < len; ++i) {
-  lookup[i] = code[i]
-  revLookup[code.charCodeAt(i)] = i
-}
-
-revLookup['-'.charCodeAt(0)] = 62
-revLookup['_'.charCodeAt(0)] = 63
-
-function placeHoldersCount (b64) {
-  var len = b64.length
-  if (len % 4 > 0) {
-    throw new Error('Invalid string. Length must be a multiple of 4')
-  }
-
-  // the number of equal signs (place holders)
-  // if there are two placeholders, than the two characters before it
-  // represent one byte
-  // if there is only one, then the three characters before it represent 2 bytes
-  // this is just a cheap hack to not do indexOf twice
-  return b64[len - 2] === '=' ? 2 : b64[len - 1] === '=' ? 1 : 0
-}
-
-function byteLength (b64) {
-  // base64 is 4/3 + up to two characters of the original data
-  return (b64.length * 3 / 4) - placeHoldersCount(b64)
-}
-
-function toByteArray (b64) {
-  var i, l, tmp, placeHolders, arr
-  var len = b64.length
-  placeHolders = placeHoldersCount(b64)
-
-  arr = new Arr((len * 3 / 4) - placeHolders)
-
-  // if there are placeholders, only get up to the last complete 4 chars
-  l = placeHolders > 0 ? len - 4 : len
-
-  var L = 0
-
-  for (i = 0; i < l; i += 4) {
-    tmp = (revLookup[b64.charCodeAt(i)] << 18) | (revLookup[b64.charCodeAt(i + 1)] << 12) | (revLookup[b64.charCodeAt(i + 2)] << 6) | revLookup[b64.charCodeAt(i + 3)]
-    arr[L++] = (tmp >> 16) & 0xFF
-    arr[L++] = (tmp >> 8) & 0xFF
-    arr[L++] = tmp & 0xFF
-  }
-
-  if (placeHolders === 2) {
-    tmp = (revLookup[b64.charCodeAt(i)] << 2) | (revLookup[b64.charCodeAt(i + 1)] >> 4)
-    arr[L++] = tmp & 0xFF
-  } else if (placeHolders === 1) {
-    tmp = (revLookup[b64.charCodeAt(i)] << 10) | (revLookup[b64.charCodeAt(i + 1)] << 4) | (revLookup[b64.charCodeAt(i + 2)] >> 2)
-    arr[L++] = (tmp >> 8) & 0xFF
-    arr[L++] = tmp & 0xFF
-  }
-
-  return arr
-}
-
-function tripletToBase64 (num) {
-  return lookup[num >> 18 & 0x3F] + lookup[num >> 12 & 0x3F] + lookup[num >> 6 & 0x3F] + lookup[num & 0x3F]
-}
-
-function encodeChunk (uint8, start, end) {
-  var tmp
-  var output = []
-  for (var i = start; i < end; i += 3) {
-    tmp = (uint8[i] << 16) + (uint8[i + 1] << 8) + (uint8[i + 2])
-    output.push(tripletToBase64(tmp))
-  }
-  return output.join('')
-}
-
-function fromByteArray (uint8) {
-  var tmp
-  var len = uint8.length
-  var extraBytes = len % 3 // if we have 1 byte left, pad 2 bytes
-  var output = ''
-  var parts = []
-  var maxChunkLength = 16383 // must be multiple of 3
-
-  // go through the array every three bytes, we'll deal with trailing stuff later
-  for (var i = 0, len2 = len - extraBytes; i < len2; i += maxChunkLength) {
-    parts.push(encodeChunk(uint8, i, (i + maxChunkLength) > len2 ? len2 : (i + maxChunkLength)))
-  }
-
-  // pad the end with zeros, but make sure to not forget the extra bytes
-  if (extraBytes === 1) {
-    tmp = uint8[len - 1]
-    output += lookup[tmp >> 2]
-    output += lookup[(tmp << 4) & 0x3F]
-    output += '=='
-  } else if (extraBytes === 2) {
-    tmp = (uint8[len - 2] << 8) + (uint8[len - 1])
-    output += lookup[tmp >> 10]
-    output += lookup[(tmp >> 4) & 0x3F]
-    output += lookup[(tmp << 2) & 0x3F]
-    output += '='
-  }
-
-  parts.push(output)
-
-  return parts.join('')
-}
-
-
-/***/ }),
-
 /***/ "./node_modules/@turbowarp/scratch-svg-renderer/src/bitmap-adapter.js":
 /*!****************************************************************************!*\
   !*** ./node_modules/@turbowarp/scratch-svg-renderer/src/bitmap-adapter.js ***!
@@ -6538,7 +6412,7 @@ function fromByteArray (uint8) {
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-const base64js = __webpack_require__(/*! base64-js */ "./node_modules/@turbowarp/scratch-svg-renderer/node_modules/base64-js/index.js");
+const base64js = __webpack_require__(/*! base64-js */ "./node_modules/base64-js/index.js");
 
 /**
  * Adapts Scratch 2.0 bitmaps for use in scratch 3.0
@@ -8649,102 +8523,68 @@ for (var i = 0, len = code.length; i < len; ++i) {
   revLookup[code.charCodeAt(i)] = i
 }
 
-// Support decoding URL-safe base64 strings, as Node.js does.
-// See: https://en.wikipedia.org/wiki/Base64#URL_applications
 revLookup['-'.charCodeAt(0)] = 62
 revLookup['_'.charCodeAt(0)] = 63
 
-function getLens (b64) {
+function placeHoldersCount (b64) {
   var len = b64.length
-
   if (len % 4 > 0) {
     throw new Error('Invalid string. Length must be a multiple of 4')
   }
 
-  // Trim off extra bytes after placeholder bytes are found
-  // See: https://github.com/beatgammit/base64-js/issues/42
-  var validLen = b64.indexOf('=')
-  if (validLen === -1) validLen = len
-
-  var placeHoldersLen = validLen === len
-    ? 0
-    : 4 - (validLen % 4)
-
-  return [validLen, placeHoldersLen]
+  // the number of equal signs (place holders)
+  // if there are two placeholders, than the two characters before it
+  // represent one byte
+  // if there is only one, then the three characters before it represent 2 bytes
+  // this is just a cheap hack to not do indexOf twice
+  return b64[len - 2] === '=' ? 2 : b64[len - 1] === '=' ? 1 : 0
 }
 
-// base64 is 4/3 + up to two characters of the original data
 function byteLength (b64) {
-  var lens = getLens(b64)
-  var validLen = lens[0]
-  var placeHoldersLen = lens[1]
-  return ((validLen + placeHoldersLen) * 3 / 4) - placeHoldersLen
-}
-
-function _byteLength (b64, validLen, placeHoldersLen) {
-  return ((validLen + placeHoldersLen) * 3 / 4) - placeHoldersLen
+  // base64 is 4/3 + up to two characters of the original data
+  return (b64.length * 3 / 4) - placeHoldersCount(b64)
 }
 
 function toByteArray (b64) {
-  var tmp
-  var lens = getLens(b64)
-  var validLen = lens[0]
-  var placeHoldersLen = lens[1]
+  var i, l, tmp, placeHolders, arr
+  var len = b64.length
+  placeHolders = placeHoldersCount(b64)
 
-  var arr = new Arr(_byteLength(b64, validLen, placeHoldersLen))
-
-  var curByte = 0
+  arr = new Arr((len * 3 / 4) - placeHolders)
 
   // if there are placeholders, only get up to the last complete 4 chars
-  var len = placeHoldersLen > 0
-    ? validLen - 4
-    : validLen
+  l = placeHolders > 0 ? len - 4 : len
 
-  for (var i = 0; i < len; i += 4) {
-    tmp =
-      (revLookup[b64.charCodeAt(i)] << 18) |
-      (revLookup[b64.charCodeAt(i + 1)] << 12) |
-      (revLookup[b64.charCodeAt(i + 2)] << 6) |
-      revLookup[b64.charCodeAt(i + 3)]
-    arr[curByte++] = (tmp >> 16) & 0xFF
-    arr[curByte++] = (tmp >> 8) & 0xFF
-    arr[curByte++] = tmp & 0xFF
+  var L = 0
+
+  for (i = 0; i < l; i += 4) {
+    tmp = (revLookup[b64.charCodeAt(i)] << 18) | (revLookup[b64.charCodeAt(i + 1)] << 12) | (revLookup[b64.charCodeAt(i + 2)] << 6) | revLookup[b64.charCodeAt(i + 3)]
+    arr[L++] = (tmp >> 16) & 0xFF
+    arr[L++] = (tmp >> 8) & 0xFF
+    arr[L++] = tmp & 0xFF
   }
 
-  if (placeHoldersLen === 2) {
-    tmp =
-      (revLookup[b64.charCodeAt(i)] << 2) |
-      (revLookup[b64.charCodeAt(i + 1)] >> 4)
-    arr[curByte++] = tmp & 0xFF
-  }
-
-  if (placeHoldersLen === 1) {
-    tmp =
-      (revLookup[b64.charCodeAt(i)] << 10) |
-      (revLookup[b64.charCodeAt(i + 1)] << 4) |
-      (revLookup[b64.charCodeAt(i + 2)] >> 2)
-    arr[curByte++] = (tmp >> 8) & 0xFF
-    arr[curByte++] = tmp & 0xFF
+  if (placeHolders === 2) {
+    tmp = (revLookup[b64.charCodeAt(i)] << 2) | (revLookup[b64.charCodeAt(i + 1)] >> 4)
+    arr[L++] = tmp & 0xFF
+  } else if (placeHolders === 1) {
+    tmp = (revLookup[b64.charCodeAt(i)] << 10) | (revLookup[b64.charCodeAt(i + 1)] << 4) | (revLookup[b64.charCodeAt(i + 2)] >> 2)
+    arr[L++] = (tmp >> 8) & 0xFF
+    arr[L++] = tmp & 0xFF
   }
 
   return arr
 }
 
 function tripletToBase64 (num) {
-  return lookup[num >> 18 & 0x3F] +
-    lookup[num >> 12 & 0x3F] +
-    lookup[num >> 6 & 0x3F] +
-    lookup[num & 0x3F]
+  return lookup[num >> 18 & 0x3F] + lookup[num >> 12 & 0x3F] + lookup[num >> 6 & 0x3F] + lookup[num & 0x3F]
 }
 
 function encodeChunk (uint8, start, end) {
   var tmp
   var output = []
   for (var i = start; i < end; i += 3) {
-    tmp =
-      ((uint8[i] << 16) & 0xFF0000) +
-      ((uint8[i + 1] << 8) & 0xFF00) +
-      (uint8[i + 2] & 0xFF)
+    tmp = (uint8[i] << 16) + (uint8[i + 1] << 8) + (uint8[i + 2])
     output.push(tripletToBase64(tmp))
   }
   return output.join('')
@@ -8754,33 +8594,30 @@ function fromByteArray (uint8) {
   var tmp
   var len = uint8.length
   var extraBytes = len % 3 // if we have 1 byte left, pad 2 bytes
+  var output = ''
   var parts = []
   var maxChunkLength = 16383 // must be multiple of 3
 
   // go through the array every three bytes, we'll deal with trailing stuff later
   for (var i = 0, len2 = len - extraBytes; i < len2; i += maxChunkLength) {
-    parts.push(encodeChunk(
-      uint8, i, (i + maxChunkLength) > len2 ? len2 : (i + maxChunkLength)
-    ))
+    parts.push(encodeChunk(uint8, i, (i + maxChunkLength) > len2 ? len2 : (i + maxChunkLength)))
   }
 
   // pad the end with zeros, but make sure to not forget the extra bytes
   if (extraBytes === 1) {
     tmp = uint8[len - 1]
-    parts.push(
-      lookup[tmp >> 2] +
-      lookup[(tmp << 4) & 0x3F] +
-      '=='
-    )
+    output += lookup[tmp >> 2]
+    output += lookup[(tmp << 4) & 0x3F]
+    output += '=='
   } else if (extraBytes === 2) {
-    tmp = (uint8[len - 2] << 8) + uint8[len - 1]
-    parts.push(
-      lookup[tmp >> 10] +
-      lookup[(tmp >> 4) & 0x3F] +
-      lookup[(tmp << 2) & 0x3F] +
-      '='
-    )
+    tmp = (uint8[len - 2] << 8) + (uint8[len - 1])
+    output += lookup[tmp >> 10]
+    output += lookup[(tmp >> 4) & 0x3F]
+    output += lookup[(tmp << 2) & 0x3F]
+    output += '='
   }
+
+  parts.push(output)
 
   return parts.join('')
 }
@@ -8912,7 +8749,7 @@ module.exports = "d09GMgABAAAAAER4ABAAAAAAmMAAAEQVAAEAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
 
 
-var base64 = __webpack_require__(/*! base64-js */ "./node_modules/base64-js/index.js")
+var base64 = __webpack_require__(/*! base64-js */ "./node_modules/buffer/node_modules/base64-js/index.js")
 var ieee754 = __webpack_require__(/*! ieee754 */ "./node_modules/ieee754/index.js")
 var isArray = __webpack_require__(/*! isarray */ "./node_modules/isarray/index.js")
 
@@ -10693,6 +10530,169 @@ function isnan (val) {
 }
 
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../webpack/buildin/global.js */ "./node_modules/webpack/buildin/global.js")))
+
+/***/ }),
+
+/***/ "./node_modules/buffer/node_modules/base64-js/index.js":
+/*!*************************************************************!*\
+  !*** ./node_modules/buffer/node_modules/base64-js/index.js ***!
+  \*************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+exports.byteLength = byteLength
+exports.toByteArray = toByteArray
+exports.fromByteArray = fromByteArray
+
+var lookup = []
+var revLookup = []
+var Arr = typeof Uint8Array !== 'undefined' ? Uint8Array : Array
+
+var code = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+for (var i = 0, len = code.length; i < len; ++i) {
+  lookup[i] = code[i]
+  revLookup[code.charCodeAt(i)] = i
+}
+
+// Support decoding URL-safe base64 strings, as Node.js does.
+// See: https://en.wikipedia.org/wiki/Base64#URL_applications
+revLookup['-'.charCodeAt(0)] = 62
+revLookup['_'.charCodeAt(0)] = 63
+
+function getLens (b64) {
+  var len = b64.length
+
+  if (len % 4 > 0) {
+    throw new Error('Invalid string. Length must be a multiple of 4')
+  }
+
+  // Trim off extra bytes after placeholder bytes are found
+  // See: https://github.com/beatgammit/base64-js/issues/42
+  var validLen = b64.indexOf('=')
+  if (validLen === -1) validLen = len
+
+  var placeHoldersLen = validLen === len
+    ? 0
+    : 4 - (validLen % 4)
+
+  return [validLen, placeHoldersLen]
+}
+
+// base64 is 4/3 + up to two characters of the original data
+function byteLength (b64) {
+  var lens = getLens(b64)
+  var validLen = lens[0]
+  var placeHoldersLen = lens[1]
+  return ((validLen + placeHoldersLen) * 3 / 4) - placeHoldersLen
+}
+
+function _byteLength (b64, validLen, placeHoldersLen) {
+  return ((validLen + placeHoldersLen) * 3 / 4) - placeHoldersLen
+}
+
+function toByteArray (b64) {
+  var tmp
+  var lens = getLens(b64)
+  var validLen = lens[0]
+  var placeHoldersLen = lens[1]
+
+  var arr = new Arr(_byteLength(b64, validLen, placeHoldersLen))
+
+  var curByte = 0
+
+  // if there are placeholders, only get up to the last complete 4 chars
+  var len = placeHoldersLen > 0
+    ? validLen - 4
+    : validLen
+
+  for (var i = 0; i < len; i += 4) {
+    tmp =
+      (revLookup[b64.charCodeAt(i)] << 18) |
+      (revLookup[b64.charCodeAt(i + 1)] << 12) |
+      (revLookup[b64.charCodeAt(i + 2)] << 6) |
+      revLookup[b64.charCodeAt(i + 3)]
+    arr[curByte++] = (tmp >> 16) & 0xFF
+    arr[curByte++] = (tmp >> 8) & 0xFF
+    arr[curByte++] = tmp & 0xFF
+  }
+
+  if (placeHoldersLen === 2) {
+    tmp =
+      (revLookup[b64.charCodeAt(i)] << 2) |
+      (revLookup[b64.charCodeAt(i + 1)] >> 4)
+    arr[curByte++] = tmp & 0xFF
+  }
+
+  if (placeHoldersLen === 1) {
+    tmp =
+      (revLookup[b64.charCodeAt(i)] << 10) |
+      (revLookup[b64.charCodeAt(i + 1)] << 4) |
+      (revLookup[b64.charCodeAt(i + 2)] >> 2)
+    arr[curByte++] = (tmp >> 8) & 0xFF
+    arr[curByte++] = tmp & 0xFF
+  }
+
+  return arr
+}
+
+function tripletToBase64 (num) {
+  return lookup[num >> 18 & 0x3F] +
+    lookup[num >> 12 & 0x3F] +
+    lookup[num >> 6 & 0x3F] +
+    lookup[num & 0x3F]
+}
+
+function encodeChunk (uint8, start, end) {
+  var tmp
+  var output = []
+  for (var i = start; i < end; i += 3) {
+    tmp =
+      ((uint8[i] << 16) & 0xFF0000) +
+      ((uint8[i + 1] << 8) & 0xFF00) +
+      (uint8[i + 2] & 0xFF)
+    output.push(tripletToBase64(tmp))
+  }
+  return output.join('')
+}
+
+function fromByteArray (uint8) {
+  var tmp
+  var len = uint8.length
+  var extraBytes = len % 3 // if we have 1 byte left, pad 2 bytes
+  var parts = []
+  var maxChunkLength = 16383 // must be multiple of 3
+
+  // go through the array every three bytes, we'll deal with trailing stuff later
+  for (var i = 0, len2 = len - extraBytes; i < len2; i += maxChunkLength) {
+    parts.push(encodeChunk(
+      uint8, i, (i + maxChunkLength) > len2 ? len2 : (i + maxChunkLength)
+    ))
+  }
+
+  // pad the end with zeros, but make sure to not forget the extra bytes
+  if (extraBytes === 1) {
+    tmp = uint8[len - 1]
+    parts.push(
+      lookup[tmp >> 2] +
+      lookup[(tmp << 4) & 0x3F] +
+      '=='
+    )
+  } else if (extraBytes === 2) {
+    tmp = (uint8[len - 2] << 8) + uint8[len - 1]
+    parts.push(
+      lookup[tmp >> 10] +
+      lookup[(tmp >> 4) & 0x3F] +
+      lookup[(tmp << 2) & 0x3F] +
+      '='
+    )
+  }
+
+  return parts.join('')
+}
+
 
 /***/ }),
 
@@ -90788,6 +90788,118 @@ const readAsText = o => new Promise((resolve, reject) => {
 
 /***/ }),
 
+/***/ "./src/common/zero-runtime.js":
+/*!************************************!*\
+  !*** ./src/common/zero-runtime.js ***!
+  \************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+// This file is also shipped verbatim with Node CLI exports. Only use dependencies
+// declared by the CLI. Keep the VM boundary here, alongside the v2 format checks.
+const JSZip = __webpack_require__(/*! @turbowarp/jszip */ "./node_modules/@turbowarp/jszip/dist/jszip.min.js");
+const sb3 = __webpack_require__(/*! scratch-vm/src/serialization/sb3 */ "./node_modules/scratch-vm/src/serialization/sb3.js");
+const execute = __webpack_require__(/*! scratch-vm/src/compiler/jsexecute */ "./node_modules/scratch-vm/src/compiler/jsexecute.js");
+const check = condition => {
+  if (!condition) throw new Error('Invalid or unsupported ZeroBreach release (expected v2).');
+};
+const register = (runtime, entries, factories) => {
+  const originals = runtime.targets.filter(t => t.isOriginal);
+  check(Array.isArray(entries) && entries.length === originals.length && Array.isArray(factories) && factories.length === originals.length);
+  const compiled = [];
+  const hats = new Map();
+  for (let i = 0; i < originals.length; i++) {
+    const target = originals[i];
+    const scripts = Object.create(null);
+    const [events, count] = entries[i];
+    const functions = factories[i];
+    check(Array.isArray(events) && Number.isSafeInteger(count) && count >= 0 && Array.isArray(functions) && functions.length === events.length + count && functions.every(f => typeof f === 'function'));
+    for (let k = 0; k < events.length; k++) {
+      const [opcode, fields, executableHat] = events[k];
+      check(typeof opcode === 'string' && typeof executableHat === 'boolean' && Array.isArray(fields));
+      const topBlockId = 's' + k;
+      scripts[topBlockId] = {
+        startingFunction: functions[k],
+        executableHat
+      };
+      const fieldsOfInputs = Object.create(null);
+      for (const [key, value] of fields) fieldsOfInputs[key] = {
+        value
+      };
+      if (!hats.has(opcode)) hats.set(opcode, []);
+      hats.get(opcode).push({
+        targetId: target.id,
+        topBlockId,
+        fieldsOfInputs
+      });
+    }
+    compiled.push({
+      scripts,
+      procedures: functions.slice(events.length)
+    });
+  }
+
+  // Use the VM's existing thread, restart and clone paths. No dispatch wrapper
+  // on each frame, and no reconstruction of blocks or per-script JS evaluation.
+  runtime.clearCompiledProjectData();
+  originals.forEach((target, i) => {
+    target.compiledScripts = compiled[i].scripts;
+    target.compiledProcedures = compiled[i].procedures;
+    runtime._compiledTargetScripts.set(target.id, compiled[i]);
+  });
+  for (const [opcode, value] of hats) runtime._compiledHats.set(opcode, value);
+};
+module.exports = async function loadRelease(vm, bytes) {
+  const zip = await JSZip.loadAsync(bytes);
+  const manifest = zip.file('state.json');
+  const program = zip.file('program.js');
+  check(manifest && program);
+  const {
+    version,
+    state,
+    kernels
+  } = JSON.parse(await manifest.async('string'));
+  check(version === 2 && state && Array.isArray(state.targets) && state.targets.length && Number.isSafeInteger(kernels) && kernels >= 0);
+  for (const target of state.targets) {
+    check(!target.blocks);
+    target.blocks = {};
+    target.comments = target.comments || {};
+  }
+  let math = null;
+  if (kernels) {
+    const wasm = zip.file('math.wasm');
+    check(wasm);
+    if (typeof WebAssembly === 'undefined') throw new Error('This release requires WebAssembly.');
+    const {
+      instance
+    } = await WebAssembly.instantiate(await wasm.async('uint8array'), {});
+    math = instance.exports;
+    check(Object.keys(math).length === kernels);
+  }
+  const link = execute.scopedEval(await program.async('string'));
+  check(typeof link === 'function');
+  const [entries, factories] = link(math);
+  vm.clear();
+  const runtime = vm.runtime;
+  const {
+    targets,
+    extensions
+  } = await sb3.deserialize(state, runtime, zip);
+  for (const id of state.extensions || []) extensions.extensionIDs.add(id);
+  await vm.installTargets(targets, extensions, true);
+  register(runtime, entries, factories);
+  runtime.setCompilerOptions({
+    enabled: false,
+    warpTimer: runtime.compilerOptions.warpTimer
+  });
+  runtime.handleProjectLoaded();
+};
+
+/***/ }),
+
 /***/ "./src/scaffolding/check.svg":
 /*!***********************************!*\
   !*** ./src/scaffolding/check.svg ***!
@@ -91973,21 +92085,24 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "AudioEngine", function() { return _scratch_libraries__WEBPACK_IMPORTED_MODULE_1__["AudioEngine"]; });
 
-/* harmony import */ var _storage__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./storage */ "./src/scaffolding/storage.js");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "Storage", function() { return _storage__WEBPACK_IMPORTED_MODULE_2__["default"]; });
+/* harmony import */ var _common_zero_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../common/zero-runtime */ "./src/common/zero-runtime.js");
+/* harmony import */ var _common_zero_runtime__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_common_zero_runtime__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _storage__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./storage */ "./src/scaffolding/storage.js");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "Storage", function() { return _storage__WEBPACK_IMPORTED_MODULE_3__["default"]; });
 
-/* harmony import */ var _common_event_target__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../common/event-target */ "./src/common/event-target.js");
-/* harmony import */ var _video__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./video */ "./src/scaffolding/video.js");
-/* harmony import */ var _cloud__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./cloud */ "./src/scaffolding/cloud.js");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "Cloud", function() { return _cloud__WEBPACK_IMPORTED_MODULE_5__["default"]; });
+/* harmony import */ var _common_event_target__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../common/event-target */ "./src/common/event-target.js");
+/* harmony import */ var _video__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./video */ "./src/scaffolding/video.js");
+/* harmony import */ var _cloud__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./cloud */ "./src/scaffolding/cloud.js");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "Cloud", function() { return _cloud__WEBPACK_IMPORTED_MODULE_6__["default"]; });
 
-/* harmony import */ var _question__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./question */ "./src/scaffolding/question.js");
-/* harmony import */ var _monitor__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./monitor */ "./src/scaffolding/monitor.js");
-/* harmony import */ var _control_bar__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./control-bar */ "./src/scaffolding/control-bar.js");
-/* harmony import */ var _verify_value__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./verify-value */ "./src/scaffolding/verify-value.js");
-/* harmony import */ var _messages_json__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./messages.json */ "./src/scaffolding/messages.json");
-var _messages_json__WEBPACK_IMPORTED_MODULE_10___namespace = /*#__PURE__*/__webpack_require__.t(/*! ./messages.json */ "./src/scaffolding/messages.json", 1);
-/* harmony import */ var _style_css__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./style.css */ "./src/scaffolding/style.css");
+/* harmony import */ var _question__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./question */ "./src/scaffolding/question.js");
+/* harmony import */ var _monitor__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./monitor */ "./src/scaffolding/monitor.js");
+/* harmony import */ var _control_bar__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./control-bar */ "./src/scaffolding/control-bar.js");
+/* harmony import */ var _verify_value__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./verify-value */ "./src/scaffolding/verify-value.js");
+/* harmony import */ var _messages_json__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./messages.json */ "./src/scaffolding/messages.json");
+var _messages_json__WEBPACK_IMPORTED_MODULE_11___namespace = /*#__PURE__*/__webpack_require__.t(/*! ./messages.json */ "./src/scaffolding/messages.json", 1);
+/* harmony import */ var _style_css__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./style.css */ "./src/scaffolding/style.css");
+
 
 
 
@@ -92023,7 +92138,7 @@ const wrapAsFunctionIfNotFunction = value => {
   }
   return () => value;
 };
-class Scaffolding extends _common_event_target__WEBPACK_IMPORTED_MODULE_3__["EventTarget"] {
+class Scaffolding extends _common_event_target__WEBPACK_IMPORTED_MODULE_4__["EventTarget"] {
   constructor() {
     super();
     this.width = 480;
@@ -92032,7 +92147,7 @@ class Scaffolding extends _common_event_target__WEBPACK_IMPORTED_MODULE_3__["Eve
     this.editableLists = false;
     this.shouldConnectPeripherals = true;
     this.usePackagedRuntime = false;
-    this.messages = _messages_json__WEBPACK_IMPORTED_MODULE_10__;
+    this.messages = _messages_json__WEBPACK_IMPORTED_MODULE_11__;
     this._monitors = new Map();
     this._mousedownPosition = null;
     this._draggingId = null;
@@ -92043,23 +92158,23 @@ class Scaffolding extends _common_event_target__WEBPACK_IMPORTED_MODULE_3__["Eve
     this._offsetFromLeft = 0;
     this._offsetFromRight = 0;
     this._root = document.createElement('div');
-    this._root.className = _style_css__WEBPACK_IMPORTED_MODULE_11__["default"].root;
+    this._root.className = _style_css__WEBPACK_IMPORTED_MODULE_12__["default"].root;
     this._layers = document.createElement('div');
-    this._layers.className = _style_css__WEBPACK_IMPORTED_MODULE_11__["default"].layers;
+    this._layers.className = _style_css__WEBPACK_IMPORTED_MODULE_12__["default"].layers;
     this._root.appendChild(this._layers);
     this._canvas = document.createElement('canvas');
-    this._canvas.className = _style_css__WEBPACK_IMPORTED_MODULE_11__["default"].canvas;
+    this._canvas.className = _style_css__WEBPACK_IMPORTED_MODULE_12__["default"].canvas;
     this._addLayer(this._canvas);
     this._overlays = document.createElement('div');
-    this._overlays.className = _style_css__WEBPACK_IMPORTED_MODULE_11__["default"].scaledOverlaysInner;
+    this._overlays.className = _style_css__WEBPACK_IMPORTED_MODULE_12__["default"].scaledOverlaysInner;
     this._overlaysOuter = document.createElement('div');
-    this._overlaysOuter.className = _style_css__WEBPACK_IMPORTED_MODULE_11__["default"].scaledOverlaysOuter;
+    this._overlaysOuter.className = _style_css__WEBPACK_IMPORTED_MODULE_12__["default"].scaledOverlaysOuter;
     this._overlaysOuter.appendChild(this._overlays);
     this._addLayer(this._overlaysOuter);
     this._monitorOverlay = document.createElement('div');
-    this._monitorOverlay.className = _style_css__WEBPACK_IMPORTED_MODULE_11__["default"].monitorOverlay;
+    this._monitorOverlay.className = _style_css__WEBPACK_IMPORTED_MODULE_12__["default"].monitorOverlay;
     this._overlays.appendChild(this._monitorOverlay);
-    this._topControls = new _control_bar__WEBPACK_IMPORTED_MODULE_8__["default"]();
+    this._topControls = new _control_bar__WEBPACK_IMPORTED_MODULE_9__["default"]();
     this._layers.appendChild(this._topControls.root);
     document.addEventListener('mousemove', this._onmousemove.bind(this));
     this._canvas.addEventListener('mousedown', this._onmousedown.bind(this));
@@ -92300,14 +92415,14 @@ class Scaffolding extends _common_event_target__WEBPACK_IMPORTED_MODULE_3__["Eve
         this.relayout();
       }
     });
-    this.cloudManager = new _cloud__WEBPACK_IMPORTED_MODULE_5__["default"].CloudManager(this);
+    this.cloudManager = new _cloud__WEBPACK_IMPORTED_MODULE_6__["default"].CloudManager(this);
     this.renderer = new _scratch_libraries__WEBPACK_IMPORTED_MODULE_1__["Renderer"](this._canvas, -this.width / 2, this.width / 2, -this.height / 2, this.height / 2);
     this.vm.attachRenderer(this.renderer);
     // TurboWarp-specific renderer extensions
     if (this.renderer.overlayContainer) {
       this._layers.insertBefore(this.renderer.overlayContainer, this._overlaysOuter);
     }
-    this.storage = new _storage__WEBPACK_IMPORTED_MODULE_2__["default"]();
+    this.storage = new _storage__WEBPACK_IMPORTED_MODULE_3__["default"]();
     this.vm.attachStorage(this.storage);
     if (typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined') {
       this.audioEngine = new _scratch_libraries__WEBPACK_IMPORTED_MODULE_1__["AudioEngine"]();
@@ -92317,7 +92432,7 @@ class Scaffolding extends _common_event_target__WEBPACK_IMPORTED_MODULE_3__["Eve
     }
     this.bitmapAdapter = new _scratch_libraries__WEBPACK_IMPORTED_MODULE_1__["BitmapAdapter"]();
     this.vm.attachV2BitmapAdapter(this.bitmapAdapter);
-    this.videoProvider = new _video__WEBPACK_IMPORTED_MODULE_4__["default"]();
+    this.videoProvider = new _video__WEBPACK_IMPORTED_MODULE_5__["default"]();
     this.vm.setVideoProvider(this.videoProvider);
   }
   async _connectPeripherals() {
@@ -92362,9 +92477,9 @@ class Scaffolding extends _common_event_target__WEBPACK_IMPORTED_MODULE_3__["Eve
         // TODO: add to DOM in same order as appears in list
         const mode = monitorData.get('mode');
         if (mode === 'list') {
-          this._monitors.set(id, new _monitor__WEBPACK_IMPORTED_MODULE_7__["ListMonitor"](this, monitorData));
+          this._monitors.set(id, new _monitor__WEBPACK_IMPORTED_MODULE_8__["ListMonitor"](this, monitorData));
         } else {
-          this._monitors.set(id, new _monitor__WEBPACK_IMPORTED_MODULE_7__["VariableMonitor"](this, monitorData));
+          this._monitors.set(id, new _monitor__WEBPACK_IMPORTED_MODULE_8__["VariableMonitor"](this, monitorData));
         }
       }
       const monitorObject = this._monitors.get(id);
@@ -92372,7 +92487,7 @@ class Scaffolding extends _common_event_target__WEBPACK_IMPORTED_MODULE_3__["Eve
     }
   }
   ask(text) {
-    this._question = new _question__WEBPACK_IMPORTED_MODULE_6__["default"](this, text);
+    this._question = new _question__WEBPACK_IMPORTED_MODULE_7__["default"](this, text);
     return this._question.answer();
   }
   _onquestion(question) {
@@ -92386,18 +92501,18 @@ class Scaffolding extends _common_event_target__WEBPACK_IMPORTED_MODULE_3__["Eve
     }
   }
   loadProject(data) {
-    return this.vm.loadProject(data).then(() => {
-      this.vm.setCloudProvider(this.cloudManager);
-      this.cloudManager.projectReady();
-      this.renderer.draw();
-      // Render again after a short delay because some costumes are loaded async
-      setTimeout(() => {
-        this.renderer.draw();
-      });
-      if (this.shouldConnectPeripherals) {
-        this._connectPeripherals();
-      }
-    });
+    return this.vm.loadProject(data).then(() => this._projectReady());
+  }
+  loadRelease(bytes) {
+    return _common_zero_runtime__WEBPACK_IMPORTED_MODULE_2___default()(this.vm, bytes).then(() => this._projectReady());
+  }
+  _projectReady() {
+    this.vm.setCloudProvider(this.cloudManager);
+    this.cloudManager.projectReady();
+    this.renderer.draw();
+    // Some costumes finish loading asynchronously.
+    setTimeout(() => this.renderer.draw());
+    if (this.shouldConnectPeripherals) this._connectPeripherals();
   }
   loadCompiledProject(data) {
     let projectData = data;
@@ -92406,17 +92521,7 @@ class Scaffolding extends _common_event_target__WEBPACK_IMPORTED_MODULE_3__["Eve
       projectData = data.projectData;
       assetArchive = data.assetArchive || null;
     }
-    return this.vm.loadCompiledProject(projectData, assetArchive).then(() => {
-      this.vm.setCloudProvider(this.cloudManager);
-      this.cloudManager.projectReady();
-      this.renderer.draw();
-      setTimeout(() => {
-        this.renderer.draw();
-      });
-      if (this.shouldConnectPeripherals) {
-        this._connectPeripherals();
-      }
-    });
+    return this.vm.loadCompiledProject(projectData, assetArchive).then(() => this._projectReady());
   }
   setUsername(username) {
     this._username = username;
@@ -92485,7 +92590,7 @@ class Scaffolding extends _common_event_target__WEBPACK_IMPORTED_MODULE_3__["Eve
     return this._lookupVariable(name, '').value;
   }
   setVariable(name, value) {
-    if (!Object(_verify_value__WEBPACK_IMPORTED_MODULE_9__["isValidVariableValue"])(value)) {
+    if (!Object(_verify_value__WEBPACK_IMPORTED_MODULE_10__["isValidVariableValue"])(value)) {
       throw new Error('Invalid variable value');
     }
     this._lookupVariable(name, '').value = value;
@@ -92494,7 +92599,7 @@ class Scaffolding extends _common_event_target__WEBPACK_IMPORTED_MODULE_3__["Eve
     return this._lookupVariable(name, 'list').value;
   }
   setList(name, value) {
-    if (!Object(_verify_value__WEBPACK_IMPORTED_MODULE_9__["isValidListValue"])(value)) {
+    if (!Object(_verify_value__WEBPACK_IMPORTED_MODULE_10__["isValidListValue"])(value)) {
       throw new Error('Invalid list value');
     }
     this._lookupVariable(name, 'list').value = value;

@@ -1,4 +1,4 @@
-(window["webpackJsonp"] = window["webpackJsonp"] || []).push([["vendors~icns~scratch-vm-compiler"],{
+(window["webpackJsonp"] = window["webpackJsonp"] || []).push([["vendors~headless-compiler~icns~scratch-vm-compiler~zero-compiler"],{
 
 /***/ "./node_modules/events/events.js":
 /*!***************************************!*\
@@ -817,4 +817,4 @@ function simpleEnd(buf) {
 /***/ })
 
 }]);
-//# sourceMappingURL=vendors~icns~scratch-vm-compiler.js.map
+//# sourceMappingURL=vendors~headless-compiler~icns~scratch-vm-compiler~zero-compiler.js.map

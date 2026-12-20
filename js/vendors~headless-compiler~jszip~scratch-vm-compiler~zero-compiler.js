@@ -1,4 +1,4 @@
-(window["webpackJsonp"] = window["webpackJsonp"] || []).push([["vendors~jszip~scratch-vm-compiler"],{
+(window["webpackJsonp"] = window["webpackJsonp"] || []).push([["vendors~headless-compiler~jszip~scratch-vm-compiler~zero-compiler"],{
 
 /***/ "./node_modules/@turbowarp/jszip/dist/jszip.min.js":
 /*!*********************************************************!*\
@@ -298,4 +298,4 @@ exports.clearImmediate = (typeof self !== "undefined" && self.clearImmediate) ||
 /***/ })
 
 }]);
-//# sourceMappingURL=vendors~jszip~scratch-vm-compiler.js.map
+//# sourceMappingURL=vendors~headless-compiler~jszip~scratch-vm-compiler~zero-compiler.js.map
