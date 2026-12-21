@@ -1166,24 +1166,24 @@ __webpack_require__.r(__webpack_exports__);
 
 
 function add_css(target) {
-	Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append_styles"])(target, "svelte-178d3wd", ".option.svelte-178d3wd.svelte-178d3wd{display:block;margin:4px 0}.group.svelte-178d3wd.svelte-178d3wd{margin:12px 0}p.svelte-178d3wd.svelte-178d3wd{margin:8px 0}.group.svelte-178d3wd.svelte-178d3wd:last-child,.option.svelte-178d3wd.svelte-178d3wd:last-child,p.svelte-178d3wd.svelte-178d3wd:last-child{margin-bottom:0}textarea.svelte-178d3wd.svelte-178d3wd{box-sizing:border-box;width:100%;min-width:100%;height:150px}input[type=\"text\"].svelte-178d3wd.svelte-178d3wd{width:200px}input[type=\"text\"].shorter.svelte-178d3wd.svelte-178d3wd{width:150px}input[type=\"number\"].svelte-178d3wd.svelte-178d3wd{width:50px}input.svelte-178d3wd.svelte-178d3wd:invalid,.version.svelte-178d3wd.svelte-178d3wd:placeholder-shown{outline:2px solid red}.warning.svelte-178d3wd.svelte-178d3wd{font-weight:bold;background:yellow;color:black;padding:10px;border-radius:10px}.release-option.svelte-178d3wd.svelte-178d3wd{padding:12px 14px;margin:10px 0 14px;border:1px solid rgba(100, 120, 150, 0.38);border-radius:8px}.release-option.active.svelte-178d3wd.svelte-178d3wd{border-color:#33866b;background:rgba(51, 166, 119, 0.09)}.release-option.svelte-178d3wd label.svelte-178d3wd{display:flex;align-items:center;gap:6px;cursor:pointer}.release-option.svelte-178d3wd p.svelte-178d3wd{margin:6px 0 0 24px;line-height:1.5;font-size:0.92em}.buttons.svelte-178d3wd.svelte-178d3wd{display:flex}.button.svelte-178d3wd.svelte-178d3wd{margin-right:4px}.side-buttons.svelte-178d3wd.svelte-178d3wd{display:flex;margin-left:auto}.github-uploader.svelte-178d3wd.svelte-178d3wd{margin-top:0.5rem;border:1px dashed #ccc;padding:0.5rem;border-radius:4px}.github-uploader.svelte-178d3wd button.svelte-178d3wd{margin-top:0.25rem}.upload-status.svelte-178d3wd.svelte-178d3wd{margin-top:0.5rem;font-size:0.9rem}.log-panel.svelte-178d3wd.svelte-178d3wd{margin-top:0.5rem;border:1px solid #ddd;background:#f8f8f8;padding:0.5rem;border-radius:6px;font-family:monospace;font-size:12px;max-height:180px;display:flex;flex-direction:column}.log-entries.svelte-178d3wd.svelte-178d3wd{overflow:auto;flex:1 1 auto;padding:4px;background:#fff;border:1px solid #eee;border-radius:4px}.log-controls.svelte-178d3wd.svelte-178d3wd{display:flex;gap:8px;margin-top:6px}.log-entry.svelte-178d3wd.svelte-178d3wd{padding:2px 4px}.log-entry.info.svelte-178d3wd.svelte-178d3wd{color:#222}.log-entry.warn.svelte-178d3wd.svelte-178d3wd{color:#b65a00}.log-entry.error.svelte-178d3wd.svelte-178d3wd{color:#b00000;font-weight:bold}.feature-notice.svelte-178d3wd.svelte-178d3wd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}.feature-notice-copy.svelte-178d3wd.svelte-178d3wd{flex:1 1 320px}.feature-notice.svelte-178d3wd h2.svelte-178d3wd{margin:0 0 6px 0}.feature-notice.svelte-178d3wd p.svelte-178d3wd{margin:0}");
+	Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append_styles"])(target, "svelte-1annkyi", ".option.svelte-1annkyi.svelte-1annkyi{display:block;margin:4px 0}.group.svelte-1annkyi.svelte-1annkyi{margin:12px 0}p.svelte-1annkyi.svelte-1annkyi{margin:8px 0}.group.svelte-1annkyi.svelte-1annkyi:last-child,.option.svelte-1annkyi.svelte-1annkyi:last-child,p.svelte-1annkyi.svelte-1annkyi:last-child{margin-bottom:0}textarea.svelte-1annkyi.svelte-1annkyi{box-sizing:border-box;width:100%;min-width:100%;height:150px}input[type=\"text\"].svelte-1annkyi.svelte-1annkyi{width:200px}input[type=\"text\"].shorter.svelte-1annkyi.svelte-1annkyi{width:150px}input[type=\"number\"].svelte-1annkyi.svelte-1annkyi{width:50px}input.svelte-1annkyi.svelte-1annkyi:invalid,.version.svelte-1annkyi.svelte-1annkyi:placeholder-shown{outline:2px solid red}.warning.svelte-1annkyi.svelte-1annkyi{font-weight:bold;background:yellow;color:black;padding:10px;border-radius:10px}.release-option.svelte-1annkyi.svelte-1annkyi{padding:12px 14px;margin:10px 0 14px;border:1px solid rgba(100, 120, 150, 0.38);border-radius:8px}.release-option.active.svelte-1annkyi.svelte-1annkyi{border-color:#33866b;background:rgba(51, 166, 119, 0.09)}.release-option.svelte-1annkyi label.svelte-1annkyi{display:flex;align-items:center;gap:6px;cursor:pointer}.release-option.svelte-1annkyi p.svelte-1annkyi{margin:6px 0 0 24px;line-height:1.5;font-size:0.92em}.release-options.svelte-1annkyi.svelte-1annkyi{display:grid;gap:6px;margin:12px 0 0 24px;font-size:0.92em}.buttons.svelte-1annkyi.svelte-1annkyi{display:flex}.button.svelte-1annkyi.svelte-1annkyi{margin-right:4px}.side-buttons.svelte-1annkyi.svelte-1annkyi{display:flex;margin-left:auto}.github-uploader.svelte-1annkyi.svelte-1annkyi{margin-top:0.5rem;border:1px dashed #ccc;padding:0.5rem;border-radius:4px}.github-uploader.svelte-1annkyi button.svelte-1annkyi{margin-top:0.25rem}.upload-status.svelte-1annkyi.svelte-1annkyi{margin-top:0.5rem;font-size:0.9rem}.log-panel.svelte-1annkyi.svelte-1annkyi{margin-top:0.5rem;border:1px solid #ddd;background:#f8f8f8;padding:0.5rem;border-radius:6px;font-family:monospace;font-size:12px;max-height:180px;display:flex;flex-direction:column}.log-entries.svelte-1annkyi.svelte-1annkyi{overflow:auto;flex:1 1 auto;padding:4px;background:#fff;border:1px solid #eee;border-radius:4px}.log-controls.svelte-1annkyi.svelte-1annkyi{display:flex;gap:8px;margin-top:6px}.log-entry.svelte-1annkyi.svelte-1annkyi{padding:2px 4px}.log-entry.info.svelte-1annkyi.svelte-1annkyi{color:#222}.log-entry.warn.svelte-1annkyi.svelte-1annkyi{color:#b65a00}.log-entry.error.svelte-1annkyi.svelte-1annkyi{color:#b00000;font-weight:bold}.feature-notice.svelte-1annkyi.svelte-1annkyi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}.feature-notice-copy.svelte-1annkyi.svelte-1annkyi{flex:1 1 320px}.feature-notice.svelte-1annkyi h2.svelte-1annkyi{margin:0 0 6px 0}.feature-notice.svelte-1annkyi p.svelte-1annkyi{margin:0}");
 }
 
 function get_each_context(ctx, list, i) {
 	const child_ctx = ctx.slice();
-	child_ctx[147] = list[i];
+	child_ctx[150] = list[i];
 	return child_ctx;
 }
 
 function get_each_context_1(ctx, list, i) {
 	const child_ctx = ctx.slice();
-	child_ctx[150] = list[i];
-	child_ctx[151] = list;
-	child_ctx[152] = i;
+	child_ctx[153] = list[i];
+	child_ctx[154] = list;
+	child_ctx[155] = i;
 	return child_ctx;
 }
 
-// (600:0) <Section accent="#4C97FF">
+// (619:0) <Section accent="#4C97FF">
 function create_default_slot_12(ctx) {
 	let div1;
 	let div0;
@@ -1218,10 +1218,10 @@ function create_default_slot_12(ctx) {
 			t2 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t2_value);
 			t3 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["create_component"])(button.$$.fragment);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(h2, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "feature-notice-copy svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div1, "class", "feature-notice svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(h2, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "feature-notice-copy svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div1, "class", "feature-notice svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, div1, anchor);
@@ -1258,8 +1258,8 @@ function create_default_slot_12(ctx) {
 	};
 }
 
-// (631:4) {#if hasSettingsStoredInProject}
-function create_if_block_44(ctx) {
+// (650:4) {#if hasSettingsStoredInProject}
+function create_if_block_45(ctx) {
 	let div;
 	let t_value = /*$_*/ ctx[17]('options.storedWarning') + "";
 	let t;
@@ -1268,7 +1268,7 @@ function create_if_block_44(ctx) {
 		c() {
 			div = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("div");
 			t = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t_value);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div, "class", "group svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div, "class", "group svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, div, anchor);
@@ -1283,8 +1283,8 @@ function create_if_block_44(ctx) {
 	};
 }
 
-// (693:4) {#if $options.username !== defaultOptions.username && cloudVariables.length !== 0}
-function create_if_block_43(ctx) {
+// (712:4) {#if $options.username !== defaultOptions.username && cloudVariables.length !== 0}
+function create_if_block_44(ctx) {
 	let p;
 	let t_value = /*$_*/ ctx[17]('options.customUsernameWarning') + "";
 	let t;
@@ -1293,7 +1293,7 @@ function create_if_block_43(ctx) {
 		c() {
 			p = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("p");
 			t = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t_value);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "warning svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "warning svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, p, anchor);
@@ -1308,7 +1308,7 @@ function create_if_block_43(ctx) {
 	};
 }
 
-// (610:0) <Section   accent="#FFAB19"   reset={() => {     resetOptions([       'turbo',       'framerate',       'interpolation',       'highQualityPen',       'maxClones',       'fencing',       'miscLimits',       'stageWidth',       'stageHeight',       'resizeMode',       'username'     ]);   }} >
+// (629:0) <Section   accent="#FFAB19"   reset={() => {     resetOptions([       'turbo',       'framerate',       'interpolation',       'highQualityPen',       'maxClones',       'fencing',       'miscLimits',       'stageWidth',       'stageHeight',       'resizeMode',       'username'     ]);   }} >
 function create_default_slot_11(ctx) {
 	let div7;
 	let h2;
@@ -1430,14 +1430,14 @@ function create_default_slot_11(ctx) {
 	let binding_group;
 	let mounted;
 	let dispose;
-	let if_block0 = /*hasSettingsStoredInProject*/ ctx[20] && create_if_block_44(ctx);
+	let if_block0 = /*hasSettingsStoredInProject*/ ctx[20] && create_if_block_45(ctx);
 	learnmore0 = new _LearnMore_svelte__WEBPACK_IMPORTED_MODULE_9__["default"]({ props: { slug: "custom-fps" } });
 	learnmore1 = new _LearnMore_svelte__WEBPACK_IMPORTED_MODULE_9__["default"]({ props: { slug: "interpolation" } });
 	learnmore2 = new _LearnMore_svelte__WEBPACK_IMPORTED_MODULE_9__["default"]({ props: { slug: "high-quality-pen" } });
 	learnmore3 = new _LearnMore_svelte__WEBPACK_IMPORTED_MODULE_9__["default"]({ props: { slug: "infinite-clones" } });
 	learnmore4 = new _LearnMore_svelte__WEBPACK_IMPORTED_MODULE_9__["default"]({ props: { slug: "remove-fencing" } });
 	learnmore5 = new _LearnMore_svelte__WEBPACK_IMPORTED_MODULE_9__["default"]({ props: { slug: "remove-misc-limits" } });
-	let if_block1 = /*$options*/ ctx[1].username !== /*defaultOptions*/ ctx[6].username && /*cloudVariables*/ ctx[18].length !== 0 && create_if_block_43(ctx);
+	let if_block1 = /*$options*/ ctx[1].username !== /*defaultOptions*/ ctx[6].username && /*cloudVariables*/ ctx[18].length !== 0 && create_if_block_44(ctx);
 	learnmore6 = new _LearnMore_svelte__WEBPACK_IMPORTED_MODULE_9__["default"]({ props: { slug: "custom-stage-size" } });
 
 	learnmore7 = new _LearnMore_svelte__WEBPACK_IMPORTED_MODULE_9__["default"]({
@@ -1549,67 +1549,67 @@ function create_default_slot_11(ctx) {
 			t52 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["create_component"])(learnmore7.$$.fragment);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "type", "number");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "min", "0");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "max", "240");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div1, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div1, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input3, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input3, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input3, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input4, "type", "checkbox");
 			input4.checked = input4_checked_value = /*$options*/ ctx[1].maxClones === ALMOST_INFINITY;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input4, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div3, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input4, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div3, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input5, "type", "checkbox");
 			input5.checked = input5_checked_value = !/*$options*/ ctx[1].fencing;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input5, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div4, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input5, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div4, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input6, "type", "checkbox");
 			input6.checked = input6_checked_value = !/*$options*/ ctx[1].miscLimits;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input6, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div5, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input6, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div5, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input7, "type", "text");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input7, "class", "shorter svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label7, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input7, "class", "shorter svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label7, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input8, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input8, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label8, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input8, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label8, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input9, "type", "number");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input9, "min", "1");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input9, "max", "4096");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input9, "step", "1");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input9, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input9, "class", "svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input10, "type", "number");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input10, "min", "1");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input10, "max", "4096");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input10, "step", "1");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input10, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label9, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input10, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label9, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input11, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input11, "name", "resize-mode");
 			input11.__value = "preserve-ratio";
 			input11.value = input11.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input11, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label10, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input11, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label10, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input12, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input12, "name", "resize-mode");
 			input12.__value = "stretch";
 			input12.value = input12.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input12, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label11, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input12, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label11, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input13, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input13, "name", "resize-mode");
 			input13.__value = "dynamic-resize";
 			input13.value = input13.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input13, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label12, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div6, "class", "group svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input13, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label12, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div6, "class", "group svelte-1annkyi");
 			binding_group.p(input11, input12, input13);
 		},
 		m(target, anchor) {
@@ -1801,7 +1801,7 @@ function create_default_slot_11(ctx) {
 				if (if_block1) {
 					if_block1.p(ctx, dirty);
 				} else {
-					if_block1 = create_if_block_43(ctx);
+					if_block1 = create_if_block_44(ctx);
 					if_block1.c();
 					if_block1.m(div7, t33);
 				}
@@ -1886,8 +1886,8 @@ function create_default_slot_11(ctx) {
 	};
 }
 
-// (770:4) {#if $loadingScreenImage}
-function create_if_block_42(ctx) {
+// (789:4) {#if $loadingScreenImage}
+function create_if_block_43(ctx) {
 	let label0;
 	let input0;
 	let t0;
@@ -1919,14 +1919,14 @@ function create_if_block_42(ctx) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "name", "loading-screen-mode");
 			input0.__value = "normal";
 			input0.value = input0.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "name", "loading-screen-mode");
 			input1.__value = "stretch";
 			input1.value = input1.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label1, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label1, "class", "option svelte-1annkyi");
 			binding_group.p(input0, input1);
 		},
 		m(target, anchor) {
@@ -1975,8 +1975,8 @@ function create_if_block_42(ctx) {
 	};
 }
 
-// (787:6) {#if $options.autoplay}
-function create_if_block_41(ctx) {
+// (806:6) {#if $options.autoplay}
+function create_if_block_42(ctx) {
 	let t_value = /*$_*/ ctx[17]('options.autoplayHint') + "";
 	let t;
 
@@ -1996,7 +1996,7 @@ function create_if_block_41(ctx) {
 	};
 }
 
-// (729:0) <Section   accent="#9966FF"   reset={() => {     $icon = null;     $loadingScreenImage = null;     resetOptions([       'app.windowTitle',       'loadingScreen',       'autoplay',       'controls',       'appearance',       'monitors',     ]);   }} >
+// (748:0) <Section   accent="#9966FF"   reset={() => {     $icon = null;     $loadingScreenImage = null;     resetOptions([       'app.windowTitle',       'loadingScreen',       'autoplay',       'controls',       'appearance',       'monitors',     ]);   }} >
 function create_default_slot_10(ctx) {
 	let div3;
 	let h2;
@@ -2160,8 +2160,8 @@ function create_default_slot_10(ctx) {
 
 	imageinput1 = new _ImageInput_svelte__WEBPACK_IMPORTED_MODULE_7__["default"]({ props: imageinput1_props });
 	svelte_internal__WEBPACK_IMPORTED_MODULE_0__["binding_callbacks"].push(() => Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["bind"])(imageinput1, 'file', imageinput1_file_binding));
-	let if_block0 = /*$loadingScreenImage*/ ctx[2] && create_if_block_42(ctx);
-	let if_block1 = /*$options*/ ctx[1].autoplay && create_if_block_41(ctx);
+	let if_block0 = /*$loadingScreenImage*/ ctx[2] && create_if_block_43(ctx);
+	let if_block1 = /*$options*/ ctx[1].autoplay && create_if_block_42(ctx);
 
 	function colorpicker0_value_binding(value) {
 		/*colorpicker0_value_binding*/ ctx[68](value);
@@ -2334,42 +2334,42 @@ function create_default_slot_10(ctx) {
 			t59 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			t60 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t60_value);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "type", "text");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label1, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label1, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "type", "text");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "placeholder", input2_placeholder_value = /*$_*/ ctx[17]('options.loadingScreenTextPlaceholder'));
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label2, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div1, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label2, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div1, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input3, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input3, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label3, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "group svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input3, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label3, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "group svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input4, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input4, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label4, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input4, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label4, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input5, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input5, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label5, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input5, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label5, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input6, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input6, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label6, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input6, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label6, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input7, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input7, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label7, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label8, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label9, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label10, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input7, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label7, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label8, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label9, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label10, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input8, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input8, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label11, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label12, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label13, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input8, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label11, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label12, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label13, "class", "option svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, div3, anchor);
@@ -2552,7 +2552,7 @@ function create_default_slot_10(ctx) {
 				if (if_block0) {
 					if_block0.p(ctx, dirty);
 				} else {
-					if_block0 = create_if_block_42(ctx);
+					if_block0 = create_if_block_43(ctx);
 					if_block0.c();
 					if_block0.m(div3, t19);
 				}
@@ -2573,7 +2573,7 @@ function create_default_slot_10(ctx) {
 				if (if_block1) {
 					if_block1.p(ctx, dirty);
 				} else {
-					if_block1 = create_if_block_41(ctx);
+					if_block1 = create_if_block_42(ctx);
 					if_block1.c();
 					if_block1.m(div2, null);
 				}
@@ -2703,8 +2703,8 @@ function create_default_slot_10(ctx) {
 	};
 }
 
-// (870:4) {#if $options.cursor.type === 'custom'}
-function create_if_block_40(ctx) {
+// (889:4) {#if $options.cursor.type === 'custom'}
+function create_if_block_41(ctx) {
 	let div;
 	let imageinput;
 	let updating_file;
@@ -2760,16 +2760,16 @@ function create_if_block_40(ctx) {
 			t6 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			button = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("button");
 			t7 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t7_value);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "type", "number");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "min", "0");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "type", "number");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "min", "0");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "svelte-1annkyi");
 			button.disabled = button_disabled_value = !/*$customCursorIcon*/ ctx[3];
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div, "class", "option svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, div, anchor);
@@ -2854,7 +2854,7 @@ function create_if_block_40(ctx) {
 	};
 }
 
-// (844:0) <Section   accent="#4CBFE6"   reset={() => {     $customCursorIcon = null;     resetOptions([       'cursor',       'chunks',     ]);   }} >
+// (863:0) <Section   accent="#4CBFE6"   reset={() => {     $customCursorIcon = null;     resetOptions([       'cursor',       'chunks',     ]);   }} >
 function create_default_slot_9(ctx) {
 	let div3;
 	let h2;
@@ -2906,7 +2906,7 @@ function create_default_slot_9(ctx) {
 	let binding_group;
 	let mounted;
 	let dispose;
-	let if_block = /*$options*/ ctx[1].cursor.type === 'custom' && create_if_block_40(ctx);
+	let if_block = /*$options*/ ctx[1].cursor.type === 'custom' && create_if_block_41(ctx);
 	binding_group = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["init_binding_group"])(/*$$binding_groups*/ ctx[52][1]);
 
 	return {
@@ -2954,35 +2954,35 @@ function create_default_slot_9(ctx) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "name", "cursor-type");
 			input0.__value = "auto";
 			input0.value = input0.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "name", "cursor-type");
 			input1.__value = "none";
 			input1.value = input1.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label1, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label1, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "name", "cursor-type");
 			input2.__value = "custom";
 			input2.value = input2.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label2, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "group svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label2, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "group svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input3, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input3, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label3, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input3, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label3, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(a0, "href", "https://experiments.turbowarp.org/pointerlock/");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(a0, "target", "_blank");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(a0, "rel", "noopener noreferrer");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div1, "class", "group svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div1, "class", "group svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input4, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input4, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label4, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input4, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label4, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(a1, "href", "https://turbowarp.org/addons#gamepad");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(a1, "target", "_blank");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(a1, "rel", "noopener noreferrer");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "group svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "group svelte-1annkyi");
 			binding_group.p(input0, input1, input2);
 		},
 		m(target, anchor) {
@@ -3073,7 +3073,7 @@ function create_default_slot_9(ctx) {
 						Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["transition_in"])(if_block, 1);
 					}
 				} else {
-					if_block = create_if_block_40(ctx);
+					if_block = create_if_block_41(ctx);
 					if_block.c();
 					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["transition_in"])(if_block, 1);
 					if_block.m(div3, t11);
@@ -3121,7 +3121,7 @@ function create_default_slot_9(ctx) {
 	};
 }
 
-// (984:4) {:else}
+// (1003:4) {:else}
 function create_else_block_4(ctx) {
 	let p;
 	let t_value = /*$_*/ ctx[17]('options.noCloudVariables') + "";
@@ -3131,7 +3131,7 @@ function create_else_block_4(ctx) {
 		c() {
 			p = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("p");
 			t = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t_value);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, p, anchor);
@@ -3148,8 +3148,8 @@ function create_else_block_4(ctx) {
 	};
 }
 
-// (922:4) {#if cloudVariables.length > 0}
-function create_if_block_36(ctx) {
+// (941:4) {#if cloudVariables.length > 0}
+function create_if_block_37(ctx) {
 	let label0;
 	let t0_value = /*$_*/ ctx[17]('options.mode') + "";
 	let t0;
@@ -3211,8 +3211,8 @@ function create_if_block_36(ctx) {
 	let current;
 	let mounted;
 	let dispose;
-	let if_block0 = /*$options*/ ctx[1].cloudVariables.mode === "custom" && create_if_block_39(ctx);
-	let if_block1 = (/*$options*/ ctx[1].cloudVariables.mode === 'ws' || /*$options*/ ctx[1].cloudVariables.mode === 'custom') && create_if_block_38(ctx);
+	let if_block0 = /*$options*/ ctx[1].cloudVariables.mode === "custom" && create_if_block_40(ctx);
+	let if_block1 = (/*$options*/ ctx[1].cloudVariables.mode === 'ws' || /*$options*/ ctx[1].cloudVariables.mode === 'custom') && create_if_block_39(ctx);
 
 	learnmore0 = new _LearnMore_svelte__WEBPACK_IMPORTED_MODULE_9__["default"]({
 			props: { slug: "packager/special-cloud-behaviors" }
@@ -3224,7 +3224,7 @@ function create_if_block_36(ctx) {
 			}
 		});
 
-	let if_block2 = /*$options*/ ctx[1].cloudVariables.unsafeCloudBehaviors && create_if_block_37(ctx);
+	let if_block2 = /*$options*/ ctx[1].cloudVariables.unsafeCloudBehaviors && create_if_block_38(ctx);
 
 	return {
 		c() {
@@ -3286,18 +3286,18 @@ function create_if_block_36(ctx) {
 			option3.__value = "custom";
 			option3.value = option3.__value;
 			if (/*$options*/ ctx[1].cloudVariables.mode === void 0) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["add_render_callback"])(() => /*select_change_handler*/ ctx[84].call(select));
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p0, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p1, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p2, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p3, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p0, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p1, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p2, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p3, "class", "svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div1, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p4, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div1, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p4, "class", "svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, label0, anchor);
@@ -3383,7 +3383,7 @@ function create_if_block_36(ctx) {
 						Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["transition_in"])(if_block0, 1);
 					}
 				} else {
-					if_block0 = create_if_block_39(ctx);
+					if_block0 = create_if_block_40(ctx);
 					if_block0.c();
 					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["transition_in"])(if_block0, 1);
 					if_block0.m(t7.parentNode, t7);
@@ -3406,7 +3406,7 @@ function create_if_block_36(ctx) {
 						Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["transition_in"])(if_block1, 1);
 					}
 				} else {
-					if_block1 = create_if_block_38(ctx);
+					if_block1 = create_if_block_39(ctx);
 					if_block1.c();
 					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["transition_in"])(if_block1, 1);
 					if_block1.m(t8.parentNode, t8);
@@ -3442,7 +3442,7 @@ function create_if_block_36(ctx) {
 				if (if_block2) {
 					if_block2.p(ctx, dirty);
 				} else {
-					if_block2 = create_if_block_37(ctx);
+					if_block2 = create_if_block_38(ctx);
 					if_block2.c();
 					if_block2.m(t25.parentNode, t25);
 				}
@@ -3498,8 +3498,8 @@ function create_if_block_36(ctx) {
 	};
 }
 
-// (933:6) {#if $options.cloudVariables.mode === "custom"}
-function create_if_block_39(ctx) {
+// (952:6) {#if $options.cloudVariables.mode === "custom"}
+function create_if_block_40(ctx) {
 	let div;
 	let div_transition;
 	let current;
@@ -3582,7 +3582,7 @@ function create_if_block_39(ctx) {
 	};
 }
 
-// (935:10) {#each cloudVariables as variable}
+// (954:10) {#each cloudVariables as variable}
 function create_each_block_1(ctx) {
 	let label;
 	let select;
@@ -3596,14 +3596,14 @@ function create_each_block_1(ctx) {
 	let t2_value = /*$_*/ ctx[17]('options.cloudVariables-ignore') + "";
 	let t2;
 	let t3;
-	let t4_value = /*variable*/ ctx[150] + "";
+	let t4_value = /*variable*/ ctx[153] + "";
 	let t4;
 	let t5;
 	let mounted;
 	let dispose;
 
 	function select_change_handler_1() {
-		/*select_change_handler_1*/ ctx[85].call(select, /*variable*/ ctx[150]);
+		/*select_change_handler_1*/ ctx[85].call(select, /*variable*/ ctx[153]);
 	}
 
 	return {
@@ -3625,8 +3625,8 @@ function create_each_block_1(ctx) {
 			option1.value = option1.__value;
 			option2.__value = "";
 			option2.value = option2.__value;
-			if (/*$options*/ ctx[1].cloudVariables.custom[/*variable*/ ctx[150]] === void 0) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["add_render_callback"])(select_change_handler_1);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label, "class", "option svelte-178d3wd");
+			if (/*$options*/ ctx[1].cloudVariables.custom[/*variable*/ ctx[153]] === void 0) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["add_render_callback"])(select_change_handler_1);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label, "class", "option svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, label, anchor);
@@ -3637,7 +3637,7 @@ function create_each_block_1(ctx) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(option1, t1);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(select, option2);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(option2, t2);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["select_option"])(select, /*$options*/ ctx[1].cloudVariables.custom[/*variable*/ ctx[150]], true);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["select_option"])(select, /*$options*/ ctx[1].cloudVariables.custom[/*variable*/ ctx[153]], true);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label, t3);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label, t4);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label, t5);
@@ -3654,7 +3654,7 @@ function create_each_block_1(ctx) {
 			if (dirty[0] & /*$_*/ 131072 && t2_value !== (t2_value = /*$_*/ ctx[17]('options.cloudVariables-ignore') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t2, t2_value);
 
 			if (dirty[0] & /*$options, cloudVariables*/ 262146) {
-				Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["select_option"])(select, /*$options*/ ctx[1].cloudVariables.custom[/*variable*/ ctx[150]]);
+				Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["select_option"])(select, /*$options*/ ctx[1].cloudVariables.custom[/*variable*/ ctx[153]]);
 			}
 		},
 		d(detaching) {
@@ -3665,8 +3665,8 @@ function create_each_block_1(ctx) {
 	};
 }
 
-// (948:6) {#if $options.cloudVariables.mode === 'ws' || $options.cloudVariables.mode === 'custom'}
-function create_if_block_38(ctx) {
+// (967:6) {#if $options.cloudVariables.mode === 'ws' || $options.cloudVariables.mode === 'custom'}
+function create_if_block_39(ctx) {
 	let div;
 	let label;
 	let t0_value = /*$_*/ ctx[17]('options.cloudVariablesHost') + "";
@@ -3687,8 +3687,8 @@ function create_if_block_38(ctx) {
 			input = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("input");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input, "type", "text");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input, "pattern", "wss?:.*");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label, "class", "option svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, div, anchor);
@@ -3741,8 +3741,8 @@ function create_if_block_38(ctx) {
 	};
 }
 
-// (980:6) {#if $options.cloudVariables.unsafeCloudBehaviors}
-function create_if_block_37(ctx) {
+// (999:6) {#if $options.cloudVariables.unsafeCloudBehaviors}
+function create_if_block_38(ctx) {
 	let p;
 	let t_value = /*$_*/ ctx[17]('options.unsafeCloudBehaviorsWarning') + "";
 	let t;
@@ -3751,7 +3751,7 @@ function create_if_block_37(ctx) {
 		c() {
 			p = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("p");
 			t = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t_value);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "warning svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "warning svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, p, anchor);
@@ -3766,7 +3766,7 @@ function create_if_block_37(ctx) {
 	};
 }
 
-// (911:0) <Section   accent="#FF8C1A"   reset={cloudVariables.length === 0 ? null : () => {     resetOptions([       'cloudVariables'     ]);   }} >
+// (930:0) <Section   accent="#FF8C1A"   reset={cloudVariables.length === 0 ? null : () => {     resetOptions([       'cloudVariables'     ]);   }} >
 function create_default_slot_8(ctx) {
 	let div;
 	let h2;
@@ -3776,7 +3776,7 @@ function create_default_slot_8(ctx) {
 	let current_block_type_index;
 	let if_block;
 	let current;
-	const if_block_creators = [create_if_block_36, create_else_block_4];
+	const if_block_creators = [create_if_block_37, create_else_block_4];
 	const if_blocks = [];
 
 	function select_block_type(ctx, dirty) {
@@ -3784,7 +3784,7 @@ function create_default_slot_8(ctx) {
 		return 1;
 	}
 
-	current_block_type_index = select_block_type(ctx, [-1, -1, -1, -1, -1]);
+	current_block_type_index = select_block_type(ctx, [-1, -1, -1, -1, -1, -1]);
 	if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
 
 	return {
@@ -3823,7 +3823,115 @@ function create_default_slot_8(ctx) {
 	};
 }
 
-// (1050:6) {#if $options.compiler.compiledProject && !$options.compiler.zeroBreach}
+// (1033:6) {#if $options.compiler.zeroBreach}
+function create_if_block_36(ctx) {
+	let div;
+	let label0;
+	let input0;
+	let t0;
+	let t1_value = /*$_*/ ctx[17]('options.zeroOptimize') + "";
+	let t1;
+	let t2;
+	let label1;
+	let input1;
+	let t3;
+	let t4_value = /*$_*/ ctx[17]('options.zeroShare') + "";
+	let t4;
+	let t5;
+	let label2;
+	let input2;
+	let t6;
+	let t7_value = /*$_*/ ctx[17]('options.zeroPrecompute') + "";
+	let t7;
+	let mounted;
+	let dispose;
+
+	return {
+		c() {
+			div = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("div");
+			label0 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("label");
+			input0 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("input");
+			t0 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			t1 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t1_value);
+			t2 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			label1 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("label");
+			input1 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("input");
+			t3 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			t4 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t4_value);
+			t5 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			label2 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("label");
+			input2 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("input");
+			t6 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			t7 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t7_value);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "type", "checkbox");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "type", "checkbox");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label1, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "type", "checkbox");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label2, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div, "class", "release-options svelte-1annkyi");
+		},
+		m(target, anchor) {
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, div, anchor);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div, label0);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label0, input0);
+			input0.checked = /*$options*/ ctx[1].compiler.zeroOptimize;
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label0, t0);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label0, t1);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div, t2);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div, label1);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label1, input1);
+			input1.checked = /*$options*/ ctx[1].compiler.zeroShare;
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label1, t3);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label1, t4);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div, t5);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div, label2);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label2, input2);
+			input2.checked = /*$options*/ ctx[1].compiler.zeroPrecompute;
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label2, t6);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label2, t7);
+
+			if (!mounted) {
+				dispose = [
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input0, "change", /*input0_change_handler_5*/ ctx[91]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input1, "change", /*input1_change_handler_4*/ ctx[92]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input2, "change", /*input2_change_handler_2*/ ctx[93])
+				];
+
+				mounted = true;
+			}
+		},
+		p(ctx, dirty) {
+			if (dirty[0] & /*$options*/ 2) {
+				input0.checked = /*$options*/ ctx[1].compiler.zeroOptimize;
+			}
+
+			if (dirty[0] & /*$_*/ 131072 && t1_value !== (t1_value = /*$_*/ ctx[17]('options.zeroOptimize') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t1, t1_value);
+
+			if (dirty[0] & /*$options*/ 2) {
+				input1.checked = /*$options*/ ctx[1].compiler.zeroShare;
+			}
+
+			if (dirty[0] & /*$_*/ 131072 && t4_value !== (t4_value = /*$_*/ ctx[17]('options.zeroShare') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t4, t4_value);
+
+			if (dirty[0] & /*$options*/ 2) {
+				input2.checked = /*$options*/ ctx[1].compiler.zeroPrecompute;
+			}
+
+			if (dirty[0] & /*$_*/ 131072 && t7_value !== (t7_value = /*$_*/ ctx[17]('options.zeroPrecompute') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t7, t7_value);
+		},
+		d(detaching) {
+			if (detaching) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["detach"])(div);
+			mounted = false;
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["run_all"])(dispose);
+		}
+	};
+}
+
+// (1079:6) {#if $options.compiler.compiledProject && !$options.compiler.zeroBreach}
 function create_if_block_34(ctx) {
 	let div;
 	let label;
@@ -3848,8 +3956,8 @@ function create_if_block_34(ctx) {
 			if (if_block) if_block.c();
 			if_block_anchor = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["empty"])();
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div, "class", "option svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, div, anchor);
@@ -3863,7 +3971,7 @@ function create_if_block_34(ctx) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, if_block_anchor, anchor);
 
 			if (!mounted) {
-				dispose = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input, "change", /*input_change_handler*/ ctx[94]);
+				dispose = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input, "change", /*input_change_handler*/ ctx[97]);
 				mounted = true;
 			}
 		},
@@ -3898,7 +4006,7 @@ function create_if_block_34(ctx) {
 	};
 }
 
-// (1057:8) {#if $options.compiler.obfuscateCompiledProject}
+// (1086:8) {#if $options.compiler.obfuscateCompiledProject}
 function create_if_block_35(ctx) {
 	let label;
 	let t0_value = /*$_*/ ctx[17]('options.obfuscateCompiledProjectLevel') + "";
@@ -3935,8 +4043,8 @@ function create_if_block_35(ctx) {
 			option1.value = option1.__value;
 			option2.__value = "strong";
 			option2.value = option2.__value;
-			if (/*$options*/ ctx[1].compiler.obfuscateCompiledProjectLevel === void 0) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["add_render_callback"])(() => /*select_change_handler_2*/ ctx[95].call(select));
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label, "class", "option svelte-178d3wd");
+			if (/*$options*/ ctx[1].compiler.obfuscateCompiledProjectLevel === void 0) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["add_render_callback"])(() => /*select_change_handler_2*/ ctx[98].call(select));
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label, "class", "option svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, label, anchor);
@@ -3952,7 +4060,7 @@ function create_if_block_35(ctx) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["select_option"])(select, /*$options*/ ctx[1].compiler.obfuscateCompiledProjectLevel, true);
 
 			if (!mounted) {
-				dispose = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(select, "change", /*select_change_handler_2*/ ctx[95]);
+				dispose = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(select, "change", /*select_change_handler_2*/ ctx[98]);
 				mounted = true;
 			}
 		},
@@ -3974,7 +4082,7 @@ function create_if_block_35(ctx) {
 	};
 }
 
-// (1087:6) {#if $options.compiler.zeroBreach || $options.extensionsPrivateScratchContext}
+// (1116:6) {#if $options.compiler.zeroBreach || $options.extensionsPrivateScratchContext}
 function create_if_block_32(ctx) {
 	let p;
 	let t0_value = /*$_*/ ctx[17]('options.extensionsPrivateScratchContextHelp') + "";
@@ -3990,7 +4098,7 @@ function create_if_block_32(ctx) {
 			t1 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			if (if_block) if_block.c();
 			if_block_anchor = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["empty"])();
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, p, anchor);
@@ -4024,7 +4132,7 @@ function create_if_block_32(ctx) {
 	};
 }
 
-// (1089:8) {#if !$options.bakeExtensions && !$options.compiler.zeroBreach}
+// (1118:8) {#if !$options.bakeExtensions && !$options.compiler.zeroBreach}
 function create_if_block_33(ctx) {
 	let p;
 	let t_value = /*$_*/ ctx[17]('options.extensionsPrivateScratchContextBakingWarning') + "";
@@ -4034,7 +4142,7 @@ function create_if_block_33(ctx) {
 		c() {
 			p = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("p");
 			t = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t_value);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "warning svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "warning svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, p, anchor);
@@ -4049,7 +4157,7 @@ function create_if_block_33(ctx) {
 	};
 }
 
-// (990:0) <Section   accent="#FF6680"   reset={() => {     resetOptions([       'compiler',       'extensions',       'extensionsPrivateScratchContext',       'bakeExtensions',       'custom',       'projectId',       'maxTextureDimension'     ]);   }}   >
+// (1009:0) <Section   accent="#FF6680"   reset={() => {     resetOptions([       'compiler',       'extensions',       'extensionsPrivateScratchContext',       'bakeExtensions',       'custom',       'projectId',       'maxTextureDimension'     ]);   }}   >
 function create_default_slot_7(ctx) {
 	let div5;
 	let h2;
@@ -4070,119 +4178,121 @@ function create_default_slot_7(ctx) {
 	let t7_value = /*$_*/ ctx[17]('options.zeroBreachDescription') + "";
 	let t7;
 	let t8;
+	let t9;
 	let details;
 	let summary;
-	let t9_value = /*$_*/ ctx[17]('options.advancedSummary') + "";
-	let t9;
+	let t10_value = /*$_*/ ctx[17]('options.advancedSummary') + "";
 	let t10;
+	let t11;
 	let div1;
 	let label1;
 	let input1;
 	let input1_checked_value;
 	let input1_disabled_value;
-	let t11;
-	let t12_value = /*$_*/ ctx[17]('options.enableCompiler') + "";
 	let t12;
+	let t13_value = /*$_*/ ctx[17]('options.enableCompiler') + "";
 	let t13;
-	let learnmore0;
 	let t14;
+	let learnmore0;
+	let t15;
 	let div2;
 	let label2;
 	let input2;
-	let t15;
-	let t16_value = /*$_*/ ctx[17]('options.warpTimer') + "";
 	let t16;
+	let t17_value = /*$_*/ ctx[17]('options.warpTimer') + "";
 	let t17;
-	let learnmore1;
 	let t18;
+	let learnmore1;
+	let t19;
 	let div3;
 	let label3;
 	let input3;
 	let input3_checked_value;
 	let input3_disabled_value;
-	let t19;
-	let t20_value = /*$_*/ ctx[17]('options.compiledProject') + "";
 	let t20;
+	let t21_value = /*$_*/ ctx[17]('options.compiledProject') + "";
 	let t21;
 	let t22;
-	let label4;
-	let t23_value = /*$_*/ ctx[17]('options.customExtensions') + "";
 	let t23;
+	let label4;
+	let t24_value = /*$_*/ ctx[17]('options.customExtensions') + "";
 	let t24;
-	let learnmore2;
 	let t25;
+	let learnmore2;
+	let t26;
 	let customextensions;
 	let updating_extensions;
-	let t26;
-	let p1;
-	let t27_value = /*$_*/ ctx[17]('options.customExtensionsSecurity') + "";
 	let t27;
+	let p1;
+	let t28_value = /*$_*/ ctx[17]('options.customExtensionsSecurity') + "";
 	let t28;
+	let t29;
 	let div4;
 	let label5;
 	let input4;
 	let input4_checked_value;
 	let input4_disabled_value;
-	let t29;
-	let t30_value = /*$_*/ ctx[17]('options.extensionsPrivateScratchContext') + "";
 	let t30;
+	let t31_value = /*$_*/ ctx[17]('options.extensionsPrivateScratchContext') + "";
 	let t31;
 	let t32;
+	let t33;
 	let label6;
 	let input5;
 	let input5_checked_value;
 	let input5_disabled_value;
-	let t33;
-	let t34_value = /*$_*/ ctx[17]('options.bakeExtensions') + "";
 	let t34;
+	let t35_value = /*$_*/ ctx[17]('options.bakeExtensions') + "";
 	let t35;
-	let label7;
-	let t36_value = /*$_*/ ctx[17]('options.customCSS') + "";
 	let t36;
+	let label7;
+	let t37_value = /*$_*/ ctx[17]('options.customCSS') + "";
 	let t37;
-	let textarea0;
 	let t38;
-	let label8;
-	let t39_value = /*$_*/ ctx[17]('options.customJS') + "";
+	let textarea0;
 	let t39;
+	let label8;
+	let t40_value = /*$_*/ ctx[17]('options.customJS') + "";
 	let t40;
-	let textarea1;
 	let t41;
-	let label9;
-	let t42_value = /*$_*/ ctx[17]('options.projectId') + "";
+	let textarea1;
 	let t42;
+	let label9;
+	let t43_value = /*$_*/ ctx[17]('options.projectId') + "";
 	let t43;
-	let input6;
 	let t44;
-	let p2;
-	let t45_value = /*$_*/ ctx[17]('options.projectIdHelp') + "";
+	let input6;
 	let t45;
+	let p2;
+	let t46_value = /*$_*/ ctx[17]('options.projectIdHelp') + "";
 	let t46;
+	let t47;
 	let label10;
 	let input7;
-	let t47;
-	let t48_value = /*$_*/ ctx[17]('options.packagedRuntime') + "";
 	let t48;
+	let t49_value = /*$_*/ ctx[17]('options.packagedRuntime') + "";
 	let t49;
+	let t50;
 	let label11;
 	let input8;
 	let input8_checked_value;
-	let t50;
-	let t51_value = /*$_*/ ctx[17]('options.maxTextureDimension') + "";
 	let t51;
+	let t52_value = /*$_*/ ctx[17]('options.maxTextureDimension') + "";
+	let t52;
 	let current;
 	let mounted;
 	let dispose;
+	let if_block0 = /*$options*/ ctx[1].compiler.zeroBreach && create_if_block_36(ctx);
 	learnmore0 = new _LearnMore_svelte__WEBPACK_IMPORTED_MODULE_9__["default"]({ props: { slug: "disable-compiler" } });
 	learnmore1 = new _LearnMore_svelte__WEBPACK_IMPORTED_MODULE_9__["default"]({ props: { slug: "warp-timer" } });
-	let if_block0 = /*$options*/ ctx[1].compiler.compiledProject && !/*$options*/ ctx[1].compiler.zeroBreach && create_if_block_34(ctx);
+	let if_block1 = /*$options*/ ctx[1].compiler.compiledProject && !/*$options*/ ctx[1].compiler.zeroBreach && create_if_block_34(ctx);
 
 	learnmore2 = new _LearnMore_svelte__WEBPACK_IMPORTED_MODULE_9__["default"]({
 			props: { slug: "development/custom-extensions" }
 		});
 
 	function customextensions_extensions_binding(value) {
-		/*customextensions_extensions_binding*/ ctx[96](value);
+		/*customextensions_extensions_binding*/ ctx[99](value);
 	}
 
 	let customextensions_props = {};
@@ -4193,7 +4303,7 @@ function create_default_slot_7(ctx) {
 
 	customextensions = new _p4_CustomExtensions_svelte__WEBPACK_IMPORTED_MODULE_8__["default"]({ props: customextensions_props });
 	svelte_internal__WEBPACK_IMPORTED_MODULE_0__["binding_callbacks"].push(() => Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["bind"])(customextensions, 'extensions', customextensions_extensions_binding));
-	let if_block1 = (/*$options*/ ctx[1].compiler.zeroBreach || /*$options*/ ctx[1].extensionsPrivateScratchContext) && create_if_block_32(ctx);
+	let if_block2 = (/*$options*/ ctx[1].compiler.zeroBreach || /*$options*/ ctx[1].extensionsPrivateScratchContext) && create_if_block_32(ctx);
 
 	return {
 		c() {
@@ -4213,136 +4323,138 @@ function create_default_slot_7(ctx) {
 			p0 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("p");
 			t7 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t7_value);
 			t8 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			if (if_block0) if_block0.c();
+			t9 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			details = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("details");
 			summary = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("summary");
-			t9 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t9_value);
-			t10 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			t10 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t10_value);
+			t11 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			div1 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("div");
 			label1 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("label");
 			input1 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("input");
-			t11 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
-			t12 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t12_value);
-			t13 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["create_component"])(learnmore0.$$.fragment);
+			t12 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			t13 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t13_value);
 			t14 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["create_component"])(learnmore0.$$.fragment);
+			t15 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			div2 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("div");
 			label2 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("label");
 			input2 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("input");
-			t15 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
-			t16 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t16_value);
-			t17 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["create_component"])(learnmore1.$$.fragment);
+			t16 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			t17 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t17_value);
 			t18 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["create_component"])(learnmore1.$$.fragment);
+			t19 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			div3 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("div");
 			label3 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("label");
 			input3 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("input");
-			t19 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
-			t20 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t20_value);
-			t21 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
-			if (if_block0) if_block0.c();
+			t20 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			t21 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t21_value);
 			t22 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			if (if_block1) if_block1.c();
+			t23 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			label4 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("label");
-			t23 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t23_value);
-			t24 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["create_component"])(learnmore2.$$.fragment);
+			t24 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t24_value);
 			t25 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["create_component"])(customextensions.$$.fragment);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["create_component"])(learnmore2.$$.fragment);
 			t26 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["create_component"])(customextensions.$$.fragment);
+			t27 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			p1 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("p");
-			t27 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t27_value);
-			t28 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			t28 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t28_value);
+			t29 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			div4 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("div");
 			label5 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("label");
 			input4 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("input");
-			t29 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
-			t30 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t30_value);
-			t31 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
-			if (if_block1) if_block1.c();
+			t30 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			t31 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t31_value);
 			t32 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			if (if_block2) if_block2.c();
+			t33 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			label6 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("label");
 			input5 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("input");
-			t33 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
-			t34 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t34_value);
-			t35 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			t34 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			t35 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t35_value);
+			t36 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			label7 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("label");
-			t36 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t36_value);
-			t37 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
-			textarea0 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("textarea");
+			t37 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t37_value);
 			t38 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			textarea0 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("textarea");
+			t39 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			label8 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("label");
-			t39 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t39_value);
-			t40 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
-			textarea1 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("textarea");
+			t40 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t40_value);
 			t41 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			textarea1 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("textarea");
+			t42 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			label9 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("label");
-			t42 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t42_value);
-			t43 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
-			input6 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("input");
+			t43 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t43_value);
 			t44 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			input6 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("input");
+			t45 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			p2 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("p");
-			t45 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t45_value);
-			t46 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			t46 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t46_value);
+			t47 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			label10 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("label");
 			input7 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("input");
-			t47 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
-			t48 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t48_value);
-			t49 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			t48 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			t49 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t49_value);
+			t50 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			label11 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("label");
 			input8 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("input");
-			t50 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
-			t51 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t51_value);
+			t51 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
+			t52 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t52_value);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "type", "checkbox");
 			input0.disabled = input0_disabled_value = /*projectData*/ ctx[0].project.type !== 'sb3';
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "aria-describedby", "zero-breach-description");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p0, "id", "zero-breach-description");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p0, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p0, "class", "svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "id", "zero-breach-option");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "release-option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "release-option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["toggle_class"])(div0, "active", /*$options*/ ctx[1].compiler.zeroBreach);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "type", "checkbox");
 			input1.checked = input1_checked_value = /*$options*/ ctx[1].compiler.zeroBreach || /*$options*/ ctx[1].compiler.enabled;
 			input1.disabled = input1_disabled_value = /*$options*/ ctx[1].compiler.zeroBreach;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div1, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div1, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input3, "type", "checkbox");
 			input3.checked = input3_checked_value = /*$options*/ ctx[1].compiler.zeroBreach || /*$options*/ ctx[1].compiler.compiledProject;
 			input3.disabled = input3_disabled_value = /*$options*/ ctx[1].compiler.zeroBreach;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input3, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div3, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input3, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div3, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div3, "id", "compiled-project-option");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p1, "class", "warning svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label4, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p1, "class", "warning svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label4, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input4, "type", "checkbox");
 			input4.checked = input4_checked_value = /*$options*/ ctx[1].compiler.zeroBreach || /*$options*/ ctx[1].extensionsPrivateScratchContext;
 			input4.disabled = input4_disabled_value = /*$options*/ ctx[1].compiler.zeroBreach;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input4, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div4, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input4, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div4, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div4, "id", "private-scratch-context-option");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input5, "type", "checkbox");
 			input5.checked = input5_checked_value = /*$options*/ ctx[1].compiler.zeroBreach || /*$options*/ ctx[1].bakeExtensions;
 			input5.disabled = input5_disabled_value = /*$options*/ ctx[1].compiler.zeroBreach;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input5, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label6, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(textarea0, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label7, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(textarea1, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label8, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input5, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label6, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(textarea0, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label7, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(textarea1, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label8, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input6, "type", "text");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input6, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label9, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p2, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input6, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label9, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p2, "class", "svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input7, "type", "checkbox");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input7, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label10, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input7, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label10, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input8, "type", "checkbox");
 			input8.checked = input8_checked_value = /*$options*/ ctx[1].maxTextureDimension !== /*defaultOptions*/ ctx[6].maxTextureDimension;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input8, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label11, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input8, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label11, "class", "option svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, div5, anchor);
@@ -4360,107 +4472,109 @@ function create_default_slot_7(ctx) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div0, t6);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div0, p0);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(p0, t7);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div5, t8);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div0, t8);
+			if (if_block0) if_block0.m(div0, null);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div5, t9);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div5, details);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, summary);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(summary, t9);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t10);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(summary, t10);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t11);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, div1);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div1, label1);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label1, input1);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label1, t11);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label1, t12);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div1, t13);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label1, t13);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div1, t14);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["mount_component"])(learnmore0, div1, null);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t14);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t15);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, div2);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div2, label2);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label2, input2);
 			input2.checked = /*$options*/ ctx[1].compiler.warpTimer;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label2, t15);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label2, t16);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div2, t17);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label2, t17);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div2, t18);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["mount_component"])(learnmore1, div2, null);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t18);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t19);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, div3);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div3, label3);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label3, input3);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label3, t19);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label3, t20);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t21);
-			if (if_block0) if_block0.m(details, null);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label3, t21);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t22);
+			if (if_block1) if_block1.m(details, null);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t23);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, label4);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label4, t23);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label4, t24);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["mount_component"])(learnmore2, label4, null);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label4, t25);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["mount_component"])(customextensions, label4, null);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["mount_component"])(learnmore2, label4, null);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label4, t26);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["mount_component"])(customextensions, label4, null);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label4, t27);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label4, p1);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(p1, t27);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t28);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(p1, t28);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t29);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, div4);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div4, label5);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label5, input4);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label5, t29);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label5, t30);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t31);
-			if (if_block1) if_block1.m(details, null);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label5, t31);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t32);
+			if (if_block2) if_block2.m(details, null);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t33);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, label6);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label6, input5);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label6, t33);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label6, t34);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t35);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label6, t35);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t36);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, label7);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label7, t36);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label7, t37);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label7, t38);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label7, textarea0);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_input_value"])(textarea0, /*$options*/ ctx[1].custom.css);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t38);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t39);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, label8);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label8, t39);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label8, t40);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label8, t41);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label8, textarea1);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_input_value"])(textarea1, /*$options*/ ctx[1].custom.js);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t41);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t42);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, label9);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label9, t42);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label9, t43);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label9, t44);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label9, input6);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_input_value"])(input6, /*$options*/ ctx[1].projectId);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t44);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t45);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, p2);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(p2, t45);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t46);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(p2, t46);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t47);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, label10);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label10, input7);
 			input7.checked = /*$options*/ ctx[1].packagedRuntime;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label10, t47);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label10, t48);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t49);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label10, t49);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, t50);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(details, label11);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label11, input8);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label11, t50);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label11, t51);
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(label11, t52);
 			details.open = /*advancedOptionsOpen*/ ctx[8];
 			current = true;
 
 			if (!mounted) {
 				dispose = [
 					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input0, "change", /*input0_change_handler_4*/ ctx[90]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input1, "change", /*change_handler_3*/ ctx[91]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input2, "change", /*input2_change_handler_2*/ ctx[92]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input3, "change", /*change_handler_4*/ ctx[93]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input4, "change", /*change_handler_5*/ ctx[97]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input5, "change", /*change_handler_6*/ ctx[98]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(textarea0, "input", /*textarea0_input_handler*/ ctx[99]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(textarea1, "input", /*textarea1_input_handler*/ ctx[100]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input6, "input", /*input6_input_handler*/ ctx[101]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input7, "change", /*input7_change_handler_1*/ ctx[102]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input8, "change", /*change_handler_7*/ ctx[103]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(details, "toggle", /*details_toggle_handler*/ ctx[104])
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input1, "change", /*change_handler_3*/ ctx[94]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input2, "change", /*input2_change_handler_3*/ ctx[95]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input3, "change", /*change_handler_4*/ ctx[96]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input4, "change", /*change_handler_5*/ ctx[100]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input5, "change", /*change_handler_6*/ ctx[101]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(textarea0, "input", /*textarea0_input_handler*/ ctx[102]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(textarea1, "input", /*textarea1_input_handler*/ ctx[103]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input6, "input", /*input6_input_handler*/ ctx[104]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input7, "change", /*input7_change_handler_1*/ ctx[105]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input8, "change", /*change_handler_7*/ ctx[106]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(details, "toggle", /*details_toggle_handler*/ ctx[107])
 				];
 
 				mounted = true;
@@ -4480,11 +4594,24 @@ function create_default_slot_7(ctx) {
 			if ((!current || dirty[0] & /*$_*/ 131072) && t5_value !== (t5_value = /*$_*/ ctx[17]('options.zeroBreachLabel') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t5, t5_value);
 			if ((!current || dirty[0] & /*$_*/ 131072) && t7_value !== (t7_value = /*$_*/ ctx[17]('options.zeroBreachDescription') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t7, t7_value);
 
+			if (/*$options*/ ctx[1].compiler.zeroBreach) {
+				if (if_block0) {
+					if_block0.p(ctx, dirty);
+				} else {
+					if_block0 = create_if_block_36(ctx);
+					if_block0.c();
+					if_block0.m(div0, null);
+				}
+			} else if (if_block0) {
+				if_block0.d(1);
+				if_block0 = null;
+			}
+
 			if (!current || dirty[0] & /*$options*/ 2) {
 				Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["toggle_class"])(div0, "active", /*$options*/ ctx[1].compiler.zeroBreach);
 			}
 
-			if ((!current || dirty[0] & /*$_*/ 131072) && t9_value !== (t9_value = /*$_*/ ctx[17]('options.advancedSummary') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t9, t9_value);
+			if ((!current || dirty[0] & /*$_*/ 131072) && t10_value !== (t10_value = /*$_*/ ctx[17]('options.advancedSummary') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t10, t10_value);
 
 			if (!current || dirty[0] & /*$options*/ 2 && input1_checked_value !== (input1_checked_value = /*$options*/ ctx[1].compiler.zeroBreach || /*$options*/ ctx[1].compiler.enabled)) {
 				input1.checked = input1_checked_value;
@@ -4494,13 +4621,13 @@ function create_default_slot_7(ctx) {
 				input1.disabled = input1_disabled_value;
 			}
 
-			if ((!current || dirty[0] & /*$_*/ 131072) && t12_value !== (t12_value = /*$_*/ ctx[17]('options.enableCompiler') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t12, t12_value);
+			if ((!current || dirty[0] & /*$_*/ 131072) && t13_value !== (t13_value = /*$_*/ ctx[17]('options.enableCompiler') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t13, t13_value);
 
 			if (dirty[0] & /*$options*/ 2) {
 				input2.checked = /*$options*/ ctx[1].compiler.warpTimer;
 			}
 
-			if ((!current || dirty[0] & /*$_*/ 131072) && t16_value !== (t16_value = /*$_*/ ctx[17]('options.warpTimer') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t16, t16_value);
+			if ((!current || dirty[0] & /*$_*/ 131072) && t17_value !== (t17_value = /*$_*/ ctx[17]('options.warpTimer') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t17, t17_value);
 
 			if (!current || dirty[0] & /*$options*/ 2 && input3_checked_value !== (input3_checked_value = /*$options*/ ctx[1].compiler.zeroBreach || /*$options*/ ctx[1].compiler.compiledProject)) {
 				input3.checked = input3_checked_value;
@@ -4510,22 +4637,22 @@ function create_default_slot_7(ctx) {
 				input3.disabled = input3_disabled_value;
 			}
 
-			if ((!current || dirty[0] & /*$_*/ 131072) && t20_value !== (t20_value = /*$_*/ ctx[17]('options.compiledProject') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t20, t20_value);
+			if ((!current || dirty[0] & /*$_*/ 131072) && t21_value !== (t21_value = /*$_*/ ctx[17]('options.compiledProject') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t21, t21_value);
 
 			if (/*$options*/ ctx[1].compiler.compiledProject && !/*$options*/ ctx[1].compiler.zeroBreach) {
-				if (if_block0) {
-					if_block0.p(ctx, dirty);
+				if (if_block1) {
+					if_block1.p(ctx, dirty);
 				} else {
-					if_block0 = create_if_block_34(ctx);
-					if_block0.c();
-					if_block0.m(details, t22);
+					if_block1 = create_if_block_34(ctx);
+					if_block1.c();
+					if_block1.m(details, t23);
 				}
-			} else if (if_block0) {
-				if_block0.d(1);
-				if_block0 = null;
+			} else if (if_block1) {
+				if_block1.d(1);
+				if_block1 = null;
 			}
 
-			if ((!current || dirty[0] & /*$_*/ 131072) && t23_value !== (t23_value = /*$_*/ ctx[17]('options.customExtensions') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t23, t23_value);
+			if ((!current || dirty[0] & /*$_*/ 131072) && t24_value !== (t24_value = /*$_*/ ctx[17]('options.customExtensions') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t24, t24_value);
 			const customextensions_changes = {};
 
 			if (!updating_extensions && dirty[0] & /*$options*/ 2) {
@@ -4535,7 +4662,7 @@ function create_default_slot_7(ctx) {
 			}
 
 			customextensions.$set(customextensions_changes);
-			if ((!current || dirty[0] & /*$_*/ 131072) && t27_value !== (t27_value = /*$_*/ ctx[17]('options.customExtensionsSecurity') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t27, t27_value);
+			if ((!current || dirty[0] & /*$_*/ 131072) && t28_value !== (t28_value = /*$_*/ ctx[17]('options.customExtensionsSecurity') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t28, t28_value);
 
 			if (!current || dirty[0] & /*$options*/ 2 && input4_checked_value !== (input4_checked_value = /*$options*/ ctx[1].compiler.zeroBreach || /*$options*/ ctx[1].extensionsPrivateScratchContext)) {
 				input4.checked = input4_checked_value;
@@ -4545,19 +4672,19 @@ function create_default_slot_7(ctx) {
 				input4.disabled = input4_disabled_value;
 			}
 
-			if ((!current || dirty[0] & /*$_*/ 131072) && t30_value !== (t30_value = /*$_*/ ctx[17]('options.extensionsPrivateScratchContext') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t30, t30_value);
+			if ((!current || dirty[0] & /*$_*/ 131072) && t31_value !== (t31_value = /*$_*/ ctx[17]('options.extensionsPrivateScratchContext') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t31, t31_value);
 
 			if (/*$options*/ ctx[1].compiler.zeroBreach || /*$options*/ ctx[1].extensionsPrivateScratchContext) {
-				if (if_block1) {
-					if_block1.p(ctx, dirty);
+				if (if_block2) {
+					if_block2.p(ctx, dirty);
 				} else {
-					if_block1 = create_if_block_32(ctx);
-					if_block1.c();
-					if_block1.m(details, t32);
+					if_block2 = create_if_block_32(ctx);
+					if_block2.c();
+					if_block2.m(details, t33);
 				}
-			} else if (if_block1) {
-				if_block1.d(1);
-				if_block1 = null;
+			} else if (if_block2) {
+				if_block2.d(1);
+				if_block2 = null;
 			}
 
 			if (!current || dirty[0] & /*$options*/ 2 && input5_checked_value !== (input5_checked_value = /*$options*/ ctx[1].compiler.zeroBreach || /*$options*/ ctx[1].bakeExtensions)) {
@@ -4568,38 +4695,38 @@ function create_default_slot_7(ctx) {
 				input5.disabled = input5_disabled_value;
 			}
 
-			if ((!current || dirty[0] & /*$_*/ 131072) && t34_value !== (t34_value = /*$_*/ ctx[17]('options.bakeExtensions') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t34, t34_value);
-			if ((!current || dirty[0] & /*$_*/ 131072) && t36_value !== (t36_value = /*$_*/ ctx[17]('options.customCSS') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t36, t36_value);
+			if ((!current || dirty[0] & /*$_*/ 131072) && t35_value !== (t35_value = /*$_*/ ctx[17]('options.bakeExtensions') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t35, t35_value);
+			if ((!current || dirty[0] & /*$_*/ 131072) && t37_value !== (t37_value = /*$_*/ ctx[17]('options.customCSS') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t37, t37_value);
 
 			if (dirty[0] & /*$options*/ 2) {
 				Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_input_value"])(textarea0, /*$options*/ ctx[1].custom.css);
 			}
 
-			if ((!current || dirty[0] & /*$_*/ 131072) && t39_value !== (t39_value = /*$_*/ ctx[17]('options.customJS') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t39, t39_value);
+			if ((!current || dirty[0] & /*$_*/ 131072) && t40_value !== (t40_value = /*$_*/ ctx[17]('options.customJS') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t40, t40_value);
 
 			if (dirty[0] & /*$options*/ 2) {
 				Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_input_value"])(textarea1, /*$options*/ ctx[1].custom.js);
 			}
 
-			if ((!current || dirty[0] & /*$_*/ 131072) && t42_value !== (t42_value = /*$_*/ ctx[17]('options.projectId') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t42, t42_value);
+			if ((!current || dirty[0] & /*$_*/ 131072) && t43_value !== (t43_value = /*$_*/ ctx[17]('options.projectId') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t43, t43_value);
 
 			if (dirty[0] & /*$options*/ 2 && input6.value !== /*$options*/ ctx[1].projectId) {
 				Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_input_value"])(input6, /*$options*/ ctx[1].projectId);
 			}
 
-			if ((!current || dirty[0] & /*$_*/ 131072) && t45_value !== (t45_value = /*$_*/ ctx[17]('options.projectIdHelp') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t45, t45_value);
+			if ((!current || dirty[0] & /*$_*/ 131072) && t46_value !== (t46_value = /*$_*/ ctx[17]('options.projectIdHelp') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t46, t46_value);
 
 			if (dirty[0] & /*$options*/ 2) {
 				input7.checked = /*$options*/ ctx[1].packagedRuntime;
 			}
 
-			if ((!current || dirty[0] & /*$_*/ 131072) && t48_value !== (t48_value = /*$_*/ ctx[17]('options.packagedRuntime') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t48, t48_value);
+			if ((!current || dirty[0] & /*$_*/ 131072) && t49_value !== (t49_value = /*$_*/ ctx[17]('options.packagedRuntime') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t49, t49_value);
 
 			if (!current || dirty[0] & /*$options, defaultOptions*/ 66 && input8_checked_value !== (input8_checked_value = /*$options*/ ctx[1].maxTextureDimension !== /*defaultOptions*/ ctx[6].maxTextureDimension)) {
 				input8.checked = input8_checked_value;
 			}
 
-			if ((!current || dirty[0] & /*$_*/ 131072) && t51_value !== (t51_value = /*$_*/ ctx[17]('options.maxTextureDimension') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t51, t51_value);
+			if ((!current || dirty[0] & /*$_*/ 131072) && t52_value !== (t52_value = /*$_*/ ctx[17]('options.maxTextureDimension') + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t52, t52_value);
 
 			if (dirty[0] & /*advancedOptionsOpen*/ 256) {
 				details.open = /*advancedOptionsOpen*/ ctx[8];
@@ -4622,19 +4749,20 @@ function create_default_slot_7(ctx) {
 		},
 		d(detaching) {
 			if (detaching) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["detach"])(div5);
+			if (if_block0) if_block0.d();
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["destroy_component"])(learnmore0);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["destroy_component"])(learnmore1);
-			if (if_block0) if_block0.d();
+			if (if_block1) if_block1.d();
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["destroy_component"])(learnmore2);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["destroy_component"])(customextensions);
-			if (if_block1) if_block1.d();
+			if (if_block2) if_block2.d();
 			mounted = false;
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["run_all"])(dispose);
 		}
 	};
 }
 
-// (1131:0) <Section   accent="#0FBD8C"   reset={() => {     resetOptions([       'target'     ])   }} >
+// (1160:0) <Section   accent="#0FBD8C"   reset={() => {     resetOptions([       'target'     ])   }} >
 function create_default_slot_6(ctx) {
 	let div7;
 	let h2;
@@ -4881,124 +5009,124 @@ function create_default_slot_6(ctx) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "name", "environment");
 			input0.__value = "html";
 			input0.value = input0.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "name", "environment");
 			input1.__value = "zip";
 			input1.value = input1.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label1, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "group svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label1, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "group svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "name", "environment");
 			input2.__value = "electron-win32";
 			input2.value = input2.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label2, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input2, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label2, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input3, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input3, "name", "environment");
 			input3.__value = "webview-mac";
 			input3.value = input3.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input3, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label3, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input3, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label3, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input4, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input4, "name", "environment");
 			input4.__value = "electron-linux64";
 			input4.value = input4.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input4, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label4, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div1, "class", "group svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input4, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label4, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div1, "class", "group svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input5, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input5, "name", "environment");
 			input5.__value = "zip-one-asset";
 			input5.value = input5.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input5, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label5, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "group svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input5, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label5, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "group svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input6, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input6, "name", "environment");
 			input6.__value = "cordova-android";
 			input6.value = input6.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input6, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label6, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div3, "class", "group svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input6, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label6, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div3, "class", "group svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input7, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input7, "name", "environment");
 			input7.__value = "electron-win64";
 			input7.value = input7.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input7, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label7, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input7, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label7, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input8, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input8, "name", "environment");
 			input8.__value = "electron-win-arm";
 			input8.value = input8.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input8, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label8, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input8, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label8, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input9, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input9, "name", "environment");
 			input9.__value = "electron-mac";
 			input9.value = input9.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input9, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label9, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input9, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label9, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input10, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input10, "name", "environment");
 			input10.__value = "electron-linux-arm32";
 			input10.value = input10.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input10, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label10, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input10, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label10, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input11, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input11, "name", "environment");
 			input11.__value = "electron-linux-arm64";
 			input11.value = input11.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input11, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label11, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div4, "class", "group svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input11, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label11, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div4, "class", "group svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input12, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input12, "name", "environment");
 			input12.__value = "nwjs-win32";
 			input12.value = input12.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input12, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label12, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input12, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label12, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input13, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input13, "name", "environment");
 			input13.__value = "nwjs-win64";
 			input13.value = input13.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input13, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label13, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input13, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label13, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input14, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input14, "name", "environment");
 			input14.__value = "nwjs-mac";
 			input14.value = input14.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input14, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label14, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input14, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label14, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input15, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input15, "name", "environment");
 			input15.__value = "nwjs-linux-x64";
 			input15.value = input15.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input15, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label15, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div5, "class", "group svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input15, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label15, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div5, "class", "group svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input16, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input16, "name", "environment");
 			input16.__value = "node-cli-win64";
 			input16.value = input16.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input16, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label16, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input16, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label16, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input17, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input17, "name", "environment");
 			input17.__value = "node-cli-mac";
 			input17.value = input17.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input17, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label17, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input17, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label17, "class", "option svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input18, "type", "radio");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input18, "name", "environment");
 			input18.__value = "node-cli-linux64";
 			input18.value = input18.__value;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input18, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label18, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div6, "class", "group svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input18, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label18, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div6, "class", "group svelte-1annkyi");
 			details.open = /*otherEnvironmentsInitiallyOpen*/ ctx[24];
 			binding_group.p(input0, input1, input2, input3, input4, input5, input6, input7, input8, input9, input10, input11, input12, input13, input14, input15, input16, input17, input18);
 		},
@@ -5133,25 +5261,25 @@ function create_default_slot_6(ctx) {
 
 			if (!mounted) {
 				dispose = [
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input0, "change", /*input0_change_handler_5*/ ctx[106]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input1, "change", /*input1_change_handler_4*/ ctx[107]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input2, "change", /*input2_change_handler_3*/ ctx[108]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input3, "change", /*input3_change_handler_3*/ ctx[109]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input4, "change", /*input4_change_handler_2*/ ctx[110]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input5, "change", /*input5_change_handler_1*/ ctx[111]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input6, "change", /*input6_change_handler_1*/ ctx[112]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input7, "change", /*input7_change_handler_2*/ ctx[113]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input8, "change", /*input8_change_handler_2*/ ctx[114]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input9, "change", /*input9_change_handler*/ ctx[115]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input10, "change", /*input10_change_handler*/ ctx[116]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input11, "change", /*input11_change_handler_1*/ ctx[117]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input12, "change", /*input12_change_handler_1*/ ctx[118]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input13, "change", /*input13_change_handler_1*/ ctx[119]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input14, "change", /*input14_change_handler*/ ctx[120]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input15, "change", /*input15_change_handler*/ ctx[121]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input16, "change", /*input16_change_handler*/ ctx[122]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input17, "change", /*input17_change_handler*/ ctx[123]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input18, "change", /*input18_change_handler*/ ctx[124])
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input0, "change", /*input0_change_handler_6*/ ctx[109]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input1, "change", /*input1_change_handler_5*/ ctx[110]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input2, "change", /*input2_change_handler_4*/ ctx[111]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input3, "change", /*input3_change_handler_3*/ ctx[112]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input4, "change", /*input4_change_handler_2*/ ctx[113]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input5, "change", /*input5_change_handler_1*/ ctx[114]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input6, "change", /*input6_change_handler_1*/ ctx[115]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input7, "change", /*input7_change_handler_2*/ ctx[116]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input8, "change", /*input8_change_handler_2*/ ctx[117]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input9, "change", /*input9_change_handler*/ ctx[118]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input10, "change", /*input10_change_handler*/ ctx[119]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input11, "change", /*input11_change_handler_1*/ ctx[120]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input12, "change", /*input12_change_handler_1*/ ctx[121]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input13, "change", /*input13_change_handler_1*/ ctx[122]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input14, "change", /*input14_change_handler*/ ctx[123]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input15, "change", /*input15_change_handler*/ ctx[124]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input16, "change", /*input16_change_handler*/ ctx[125]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input17, "change", /*input17_change_handler*/ ctx[126]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input18, "change", /*input18_change_handler*/ ctx[127])
 				];
 
 				mounted = true;
@@ -5277,7 +5405,7 @@ function create_default_slot_6(ctx) {
 	};
 }
 
-// (1243:0) {#if $options.target !== 'html'}
+// (1272:0) {#if $options.target !== 'html'}
 function create_if_block_6(ctx) {
 	let div;
 	let section;
@@ -5289,7 +5417,7 @@ function create_if_block_6(ctx) {
 				accent: "#FF661A",
 				reset: /*$options*/ ctx[1].target.startsWith('zip')
 				? null
-				: /*func_6*/ ctx[134],
+				: /*func_6*/ ctx[137],
 				$$slots: { default: [create_default_slot_5] },
 				$$scope: { ctx }
 			}
@@ -5310,9 +5438,9 @@ function create_if_block_6(ctx) {
 
 			if (dirty[0] & /*$options*/ 2) section_changes.reset = /*$options*/ ctx[1].target.startsWith('zip')
 			? null
-			: /*func_6*/ ctx[134];
+			: /*func_6*/ ctx[137];
 
-			if (dirty[0] & /*$options, $_, uploadError, showReleaseModal, assetDownloadUrl, releaseUrl, assetName, logs, createdRepoUrl, uploadInProgress*/ 261634 | dirty[4] & /*$$scope*/ 536870912) {
+			if (dirty[0] & /*$options, $_, uploadError, showReleaseModal, assetDownloadUrl, releaseUrl, assetName, logs, createdRepoUrl, uploadInProgress*/ 261634 | dirty[5] & /*$$scope*/ 2) {
 				section_changes.$$scope = { dirty, ctx };
 			}
 
@@ -5344,7 +5472,7 @@ function create_if_block_6(ctx) {
 	};
 }
 
-// (1259:8) {:else}
+// (1288:8) {:else}
 function create_else_block_1(ctx) {
 	let h2;
 	let t0_value = /*$_*/ ctx[17]('options.applicationSettings') + "";
@@ -5401,7 +5529,7 @@ function create_else_block_1(ctx) {
 		if (show_if_6) return create_if_block_19;
 	}
 
-	let current_block_type = select_block_type_4(ctx, [-1, -1, -1, -1, -1]);
+	let current_block_type = select_block_type_4(ctx, [-1, -1, -1, -1, -1, -1]);
 	let if_block2 = current_block_type && current_block_type(ctx);
 
 	function select_block_type_5(ctx, dirty) {
@@ -5419,7 +5547,7 @@ function create_else_block_1(ctx) {
 		if (show_if_3) return create_if_block_16;
 	}
 
-	let current_block_type_1 = select_block_type_5(ctx, [-1, -1, -1, -1, -1]);
+	let current_block_type_1 = select_block_type_5(ctx, [-1, -1, -1, -1, -1, -1]);
 	let if_block3 = current_block_type_1 && current_block_type_1(ctx);
 
 	return {
@@ -5464,17 +5592,17 @@ function create_else_block_1(ctx) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "type", "text");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "pattern", "[\\w \\-]+");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "minlength", "1");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p0, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input0, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p0, "class", "svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "type", "text");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "version svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "class", "version svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "pattern", "\\d+\\.\\d+\\.\\d+");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "placeholder", "1.0.0");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input1, "minlength", "1");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label1, "class", "option svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p1, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "warning svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label1, "class", "option svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p1, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "warning svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, h2, anchor);
@@ -5511,8 +5639,8 @@ function create_else_block_1(ctx) {
 
 			if (!mounted) {
 				dispose = [
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input0, "input", /*input0_input_handler_2*/ ctx[126]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input1, "input", /*input1_input_handler_2*/ ctx[130])
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input0, "input", /*input0_input_handler_2*/ ctx[129]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input1, "input", /*input1_input_handler_2*/ ctx[133])
 				];
 
 				mounted = true;
@@ -5620,7 +5748,7 @@ function create_else_block_1(ctx) {
 	};
 }
 
-// (1256:8) {#if $options.target.startsWith('zip')}
+// (1285:8) {#if $options.target.startsWith('zip')}
 function create_if_block_7(ctx) {
 	let h2;
 	let t1;
@@ -5633,7 +5761,7 @@ function create_if_block_7(ctx) {
 			t1 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			p = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("p");
 			p.textContent = "The zip environment is intended to be used for publishing to a website. Other uses such as sending your project to a friend over a chat app or email should use \"Plain HTML\" instead as zip will not work.";
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, h2, anchor);
@@ -5649,7 +5777,7 @@ function create_if_block_7(ctx) {
 	};
 }
 
-// (1268:10) {#if $options.target === 'cordova-android'}
+// (1297:10) {#if $options.target === 'cordova-android'}
 function create_if_block_21(ctx) {
 	let div8;
 	let div0;
@@ -5684,7 +5812,7 @@ function create_if_block_21(ctx) {
 		return create_else_block_3;
 	}
 
-	let current_block_type = select_block_type_2(ctx, [-1, -1, -1, -1, -1]);
+	let current_block_type = select_block_type_2(ctx, [-1, -1, -1, -1, -1, -1]);
 	let if_block0 = current_block_type(ctx);
 	let if_block1 = /*createdRepoUrl*/ ctx[11] && create_if_block_30(ctx);
 	let if_block2 = /*releaseUrl*/ ctx[12] && create_if_block_29(ctx);
@@ -5695,7 +5823,7 @@ function create_if_block_21(ctx) {
 		return create_else_block_2;
 	}
 
-	let current_block_type_1 = select_block_type_3(ctx, [-1, -1, -1, -1, -1]);
+	let current_block_type_1 = select_block_type_3(ctx, [-1, -1, -1, -1, -1, -1]);
 	let if_block4 = current_block_type_1(ctx);
 	let if_block5 = /*showReleaseModal*/ ctx[15] && create_if_block_22(ctx);
 
@@ -5703,7 +5831,7 @@ function create_if_block_21(ctx) {
 		c() {
 			div8 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("div");
 			div0 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("div");
-			div0.innerHTML = `<p class="svelte-178d3wd">如果您想手动构建您的安卓APK，请点击最下面的打包按钮。如果您希望使用自动构建，那么请点击Github自动构建，同时请务必确保您的包名为&quot;com.应用名称.作者&quot;格式，只能包含英文</p>`;
+			div0.innerHTML = `<p class="svelte-1annkyi">如果您想手动构建您的安卓APK，请点击最下面的打包按钮。如果您希望使用自动构建，那么请点击Github自动构建，同时请务必确保您的包名为&quot;com.应用名称.作者&quot;格式，只能包含英文</p>`;
 			t1 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			div1 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("div");
 			button0 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("button");
@@ -5735,24 +5863,24 @@ function create_if_block_21(ctx) {
 			t16 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			if (if_block5) if_block5.c();
 			button0.disabled = button0_disabled_value = /*uploadInProgress*/ ctx[9] || !/*BUILT_IN_PACKAGER_GITHUB_TOKEN*/ ctx[28];
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(button0, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(button0, "class", "svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_style"])(div1, "margin-top", "0.25rem");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "upload-status svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "upload-status svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_style"])(div3, "font-weight", "bold");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_style"])(div3, "margin-bottom", "6px");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div4, "class", "log-entries svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div4, "class", "log-entries svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div4, "aria-live", "polite");
 			button1.disabled = button1_disabled_value = /*logs*/ ctx[16].length === 0;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(button1, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(button2, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(button1, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(button2, "class", "svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_style"])(div5, "margin-left", "auto");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_style"])(div5, "font-size", "12px");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_style"])(div5, "color", "#666");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_style"])(div5, "align-self", "center");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div6, "class", "log-controls svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div7, "class", "log-panel svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div6, "class", "log-controls svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div7, "class", "log-panel svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_style"])(div7, "margin-top", "0.5rem");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div8, "class", "github-uploader svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div8, "class", "github-uploader svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_style"])(div8, "margin-top", "0.5rem");
 		},
 		m(target, anchor) {
@@ -5790,7 +5918,7 @@ function create_if_block_21(ctx) {
 				dispose = [
 					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(button0, "click", /*packAndUpload*/ ctx[30]),
 					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(button1, "click", /*copyLogs*/ ctx[29]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(button2, "click", /*click_handler*/ ctx[127])
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(button2, "click", /*click_handler*/ ctx[130])
 				];
 
 				mounted = true;
@@ -5893,7 +6021,7 @@ function create_if_block_21(ctx) {
 	};
 }
 
-// (1276:48) {:else}
+// (1305:48) {:else}
 function create_else_block_3(ctx) {
 	let t;
 
@@ -5910,7 +6038,7 @@ function create_else_block_3(ctx) {
 	};
 }
 
-// (1276:18) {#if uploadInProgress}
+// (1305:18) {#if uploadInProgress}
 function create_if_block_31(ctx) {
 	let t;
 
@@ -5927,7 +6055,7 @@ function create_if_block_31(ctx) {
 	};
 }
 
-// (1280:16) {#if createdRepoUrl}
+// (1309:16) {#if createdRepoUrl}
 function create_if_block_30(ctx) {
 	let div;
 	let t0;
@@ -5963,7 +6091,7 @@ function create_if_block_30(ctx) {
 	};
 }
 
-// (1283:16) {#if releaseUrl}
+// (1312:16) {#if releaseUrl}
 function create_if_block_29(ctx) {
 	let div;
 	let t0;
@@ -6006,7 +6134,7 @@ function create_if_block_29(ctx) {
 	};
 }
 
-// (1286:16) {#if uploadError}
+// (1315:16) {#if uploadError}
 function create_if_block_28(ctx) {
 	let div;
 	let t0;
@@ -6033,7 +6161,7 @@ function create_if_block_28(ctx) {
 	};
 }
 
-// (1296:18) {:else}
+// (1325:18) {:else}
 function create_else_block_2(ctx) {
 	let each_1_anchor;
 	let each_value = /*logs*/ ctx[16];
@@ -6091,7 +6219,7 @@ function create_else_block_2(ctx) {
 	};
 }
 
-// (1294:18) {#if logs.length === 0}
+// (1323:18) {#if logs.length === 0}
 function create_if_block_27(ctx) {
 	let div;
 
@@ -6099,7 +6227,7 @@ function create_if_block_27(ctx) {
 		c() {
 			div = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("div");
 			div.textContent = "暂无日志";
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div, "class", "log-entry info svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div, "class", "log-entry info svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, div, anchor);
@@ -6111,16 +6239,16 @@ function create_if_block_27(ctx) {
 	};
 }
 
-// (1297:20) {#each logs as l}
+// (1326:20) {#each logs as l}
 function create_each_block(ctx) {
 	let div;
-	let t0_value = /*l*/ ctx[147].time + "";
+	let t0_value = /*l*/ ctx[150].time + "";
 	let t0;
 	let t1;
-	let t2_value = /*l*/ ctx[147].level + "";
+	let t2_value = /*l*/ ctx[150].level + "";
 	let t2;
 	let t3;
-	let t4_value = /*l*/ ctx[147].msg + "";
+	let t4_value = /*l*/ ctx[150].msg + "";
 	let t4;
 	let div_class_value;
 
@@ -6132,7 +6260,7 @@ function create_each_block(ctx) {
 			t2 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t2_value);
 			t3 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])("] ");
 			t4 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t4_value);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div, "class", div_class_value = "log-entry " + /*l*/ ctx[147].level + " svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div, "class", div_class_value = "log-entry " + /*l*/ ctx[150].level + " svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, div, anchor);
@@ -6143,11 +6271,11 @@ function create_each_block(ctx) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["append"])(div, t4);
 		},
 		p(ctx, dirty) {
-			if (dirty[0] & /*logs*/ 65536 && t0_value !== (t0_value = /*l*/ ctx[147].time + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t0, t0_value);
-			if (dirty[0] & /*logs*/ 65536 && t2_value !== (t2_value = /*l*/ ctx[147].level + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t2, t2_value);
-			if (dirty[0] & /*logs*/ 65536 && t4_value !== (t4_value = /*l*/ ctx[147].msg + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t4, t4_value);
+			if (dirty[0] & /*logs*/ 65536 && t0_value !== (t0_value = /*l*/ ctx[150].time + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t0, t0_value);
+			if (dirty[0] & /*logs*/ 65536 && t2_value !== (t2_value = /*l*/ ctx[150].level + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t2, t2_value);
+			if (dirty[0] & /*logs*/ 65536 && t4_value !== (t4_value = /*l*/ ctx[150].msg + "")) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_data"])(t4, t4_value);
 
-			if (dirty[0] & /*logs*/ 65536 && div_class_value !== (div_class_value = "log-entry " + /*l*/ ctx[147].level + " svelte-178d3wd")) {
+			if (dirty[0] & /*logs*/ 65536 && div_class_value !== (div_class_value = "log-entry " + /*l*/ ctx[150].level + " svelte-1annkyi")) {
 				Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div, "class", div_class_value);
 			}
 		},
@@ -6157,7 +6285,7 @@ function create_each_block(ctx) {
 	};
 }
 
-// (1308:14) {#if showReleaseModal}
+// (1337:14) {#if showReleaseModal}
 function create_if_block_22(ctx) {
 	let div2;
 	let div0;
@@ -6202,9 +6330,9 @@ function create_if_block_22(ctx) {
 			button2.textContent = "删除临时仓库";
 			t10 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			if (if_block3) if_block3.c();
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(button0, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(button1, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(button2, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(button0, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(button1, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(button2, "class", "svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_style"])(div1, "margin-top", "0.5rem");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "release-modal");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_style"])(div2, "border", "1px solid #ccc");
@@ -6233,8 +6361,8 @@ function create_if_block_22(ctx) {
 
 			if (!mounted) {
 				dispose = [
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(button0, "click", /*click_handler_1*/ ctx[128]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(button1, "click", /*click_handler_2*/ ctx[129]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(button0, "click", /*click_handler_1*/ ctx[131]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(button1, "click", /*click_handler_2*/ ctx[132]),
 					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(button2, "click", /*deleteRepoFromUI*/ ctx[31])
 				];
 
@@ -6306,7 +6434,7 @@ function create_if_block_22(ctx) {
 	};
 }
 
-// (1311:18) {#if assetName}
+// (1340:18) {#if assetName}
 function create_if_block_26(ctx) {
 	let div;
 	let t0;
@@ -6332,7 +6460,7 @@ function create_if_block_26(ctx) {
 	};
 }
 
-// (1314:18) {#if assetDownloadUrl}
+// (1343:18) {#if assetDownloadUrl}
 function create_if_block_25(ctx) {
 	let div;
 	let t0;
@@ -6368,7 +6496,7 @@ function create_if_block_25(ctx) {
 	};
 }
 
-// (1317:18) {#if releaseUrl}
+// (1346:18) {#if releaseUrl}
 function create_if_block_24(ctx) {
 	let div;
 	let t0;
@@ -6404,7 +6532,7 @@ function create_if_block_24(ctx) {
 	};
 }
 
-// (1325:18) {#if uploadError}
+// (1354:18) {#if uploadError}
 function create_if_block_23(ctx) {
 	let div;
 	let t0;
@@ -6431,7 +6559,7 @@ function create_if_block_23(ctx) {
 	};
 }
 
-// (1339:10) {#if $options.target.includes('electron')}
+// (1368:10) {#if $options.target.includes('electron')}
 function create_if_block_20(ctx) {
 	let label0;
 	let t0_value = /*$_*/ ctx[17]('options.initalWindowSize') + "";
@@ -6520,8 +6648,8 @@ function create_if_block_20(ctx) {
 			option1.value = option1.__value;
 			option2.__value = "fullscreen";
 			option2.value = option2.__value;
-			if (/*$options*/ ctx[1].app.windowMode === void 0) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["add_render_callback"])(() => /*select0_change_handler*/ ctx[131].call(select0));
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-178d3wd");
+			if (/*$options*/ ctx[1].app.windowMode === void 0) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["add_render_callback"])(() => /*select0_change_handler*/ ctx[134].call(select0));
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-1annkyi");
 			option3.__value = "unfullscreen-only";
 			option3.value = option3.__value;
 			option4.__value = "exit-only";
@@ -6530,14 +6658,14 @@ function create_if_block_20(ctx) {
 			option5.value = option5.__value;
 			option6.__value = "nothing";
 			option6.value = option6.__value;
-			if (/*$options*/ ctx[1].app.escapeBehavior === void 0) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["add_render_callback"])(() => /*select1_change_handler*/ ctx[132].call(select1));
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label1, "class", "option svelte-178d3wd");
+			if (/*$options*/ ctx[1].app.escapeBehavior === void 0) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["add_render_callback"])(() => /*select1_change_handler*/ ctx[135].call(select1));
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label1, "class", "option svelte-1annkyi");
 			option7.__value = "default";
 			option7.value = option7.__value;
 			option8.__value = "frameless";
 			option8.value = option8.__value;
-			if (/*$options*/ ctx[1].app.windowControls === void 0) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["add_render_callback"])(() => /*select2_change_handler*/ ctx[133].call(select2));
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label2, "class", "option svelte-178d3wd");
+			if (/*$options*/ ctx[1].app.windowControls === void 0) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["add_render_callback"])(() => /*select2_change_handler*/ ctx[136].call(select2));
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label2, "class", "option svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, label0, anchor);
@@ -6578,9 +6706,9 @@ function create_if_block_20(ctx) {
 
 			if (!mounted) {
 				dispose = [
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(select0, "change", /*select0_change_handler*/ ctx[131]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(select1, "change", /*select1_change_handler*/ ctx[132]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(select2, "change", /*select2_change_handler*/ ctx[133])
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(select0, "change", /*select0_change_handler*/ ctx[134]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(select1, "change", /*select1_change_handler*/ ctx[135]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(select2, "change", /*select2_change_handler*/ ctx[136])
 				];
 
 				mounted = true;
@@ -6626,7 +6754,7 @@ function create_if_block_20(ctx) {
 	};
 }
 
-// (1394:54) 
+// (1423:54) 
 function create_if_block_19(ctx) {
 	let div;
 
@@ -6635,7 +6763,7 @@ function create_if_block_19(ctx) {
 			div = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("div");
 
 			div.innerHTML = `<h2>Linux</h2> 
-              <p class="svelte-178d3wd">Linux support is still experimental.</p>`;
+              <p class="svelte-1annkyi">Linux support is still experimental.</p>`;
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, div, anchor);
@@ -6646,7 +6774,7 @@ function create_if_block_19(ctx) {
 	};
 }
 
-// (1385:52) 
+// (1414:52) 
 function create_if_block_18(ctx) {
 	let div;
 
@@ -6655,7 +6783,7 @@ function create_if_block_18(ctx) {
 			div = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("div");
 
 			div.innerHTML = `<h2>macOS</h2> 
-              <p class="svelte-178d3wd">Due to Apple policy, packaging for their platforms is troublesome. You either have to:</p> 
+              <p class="svelte-1annkyi">Due to Apple policy, packaging for their platforms is troublesome. You either have to:</p> 
               <ul><li>Instruct users to ignore scary Gatekeeper warnings by opening Finder &gt; Navigating to the application &gt; Right click &gt; Open &gt; Open. This website generates applications that require this workaround.</li> 
                 <li>Or pay Apple \$100/year for a developer account to sign and notarize the app (very involved process; reach out in feedback for more information)</li></ul>`;
 		},
@@ -6668,7 +6796,7 @@ function create_if_block_18(ctx) {
 	};
 }
 
-// (1379:10) {#if $options.target.includes('win')}
+// (1408:10) {#if $options.target.includes('win')}
 function create_if_block_17(ctx) {
 	let div;
 
@@ -6677,8 +6805,8 @@ function create_if_block_17(ctx) {
 			div = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("div");
 
 			div.innerHTML = `<h2>Windows</h2> 
-              <p class="svelte-178d3wd">All Windows applications generated by this site are unsigned, so users will see SmartScreen warnings when they try to run it for the first time. They can bypass these warnings by pressing &quot;More info&quot; then &quot;Run anyways&quot;.</p> 
-              <p class="svelte-178d3wd">To change the icon of the executable file or create an installer program, download and run <a href="https://github.com/TurboWarp/packager-extras/releases">TurboWarp Packager Extras</a> and select the output of this website.</p>`;
+              <p class="svelte-1annkyi">All Windows applications generated by this site are unsigned, so users will see SmartScreen warnings when they try to run it for the first time. They can bypass these warnings by pressing &quot;More info&quot; then &quot;Run anyways&quot;.</p> 
+              <p class="svelte-1annkyi">To change the icon of the executable file or create an installer program, download and run <a href="https://github.com/TurboWarp/packager-extras/releases">TurboWarp Packager Extras</a> and select the output of this website.</p>`;
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, div, anchor);
@@ -6689,7 +6817,7 @@ function create_if_block_17(ctx) {
 	};
 }
 
-// (1439:57) 
+// (1468:57) 
 function create_if_block_16(ctx) {
 	let div;
 
@@ -6698,18 +6826,18 @@ function create_if_block_16(ctx) {
 			div = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("div");
 
 			div.innerHTML = `<h2>Node.js CLI</h2> 
-              <p class="svelte-178d3wd">Node.js CLI runs your Scratch project directly in Node.js environment using scratch-vm. This is intended for server-side execution, automated testing, or batch processing tasks.</p> 
-              <p class="svelte-178d3wd"><strong>Advantages:</strong></p> 
+              <p class="svelte-1annkyi">Node.js CLI runs your Scratch project directly in Node.js environment using scratch-vm. This is intended for server-side execution, automated testing, or batch processing tasks.</p> 
+              <p class="svelte-1annkyi"><strong>Advantages:</strong></p> 
               <ul><li>Small file size (~20-30MB vs ~100MB for Electron)</li> 
                 <li>Fast startup (no browser overhead)</li> 
                 <li>No cache or GPU issues</li> 
                 <li>Direct event monitoring</li> 
                 <li>Stable and reliable</li></ul> 
-              <p class="svelte-178d3wd"><strong>Command Line Arguments:</strong></p> 
-              <p class="svelte-178d3wd">You can pass arguments to your application like this:</p> 
+              <p class="svelte-1annkyi"><strong>Command Line Arguments:</strong></p> 
+              <p class="svelte-1annkyi">You can pass arguments to your application like this:</p> 
               <pre><code>app.exe your-project.sb3 --arg1 value1 --arg2 value2 --flag</code></pre> 
-              <p class="svelte-178d3wd"><strong>CLI API Available:</strong></p> 
-              <p class="svelte-178d3wd">In CLI mode, you can use the following JavaScript functions in your Scratch project:</p> 
+              <p class="svelte-1annkyi"><strong>CLI API Available:</strong></p> 
+              <p class="svelte-1annkyi">In CLI mode, you can use the following JavaScript functions in your Scratch project:</p> 
               <ul><li><code>cli.log(message)</code> - Output text to console</li> 
                 <li><code>cli.error(message)</code> - Output error to console</li> 
                 <li><code>cli.warn(message)</code> - Output warning to console</li> 
@@ -6717,7 +6845,7 @@ function create_if_block_16(ctx) {
                 <li><code>cli.exit(code)</code> - Exit the application (0 = success, non-zero = error)</li> 
                 <li><code>cli.getArgs()</code> - Get all command line arguments as an object</li> 
                 <li><code>cli.getArg(key)</code> - Get a specific command line argument by key</li></ul> 
-              <p class="svelte-178d3wd"><strong>Example Usage:</strong></p> 
+              <p class="svelte-1annkyi"><strong>Example Usage:</strong></p> 
               <pre><code>// Get command line arguments
 const args = cli.getArgs();
 cli.log(&#39;Arguments:&#39;, args);
@@ -6730,8 +6858,8 @@ if (mode === &#39;test&#39;) {
 
 // Exit with success code
 cli.exit(0);</code></pre> 
-              <p class="svelte-178d3wd"><strong>Packaging Instructions:</strong></p> 
-              <p class="svelte-178d3wd">After downloading the package:</p> 
+              <p class="svelte-1annkyi"><strong>Packaging Instructions:</strong></p> 
+              <p class="svelte-1annkyi">After downloading the package:</p> 
               <ol><li>Extract the ZIP file to a folder</li> 
                 <li>Install <a href="https://nodejs.org/" target="_blank">Node.js</a> (version 18 or higher)</li> 
                 <li>Open a terminal/command prompt in the extracted folder</li> 
@@ -6739,7 +6867,7 @@ cli.exit(0);</code></pre>
                 <li>Run <code>npm run build</code> to create the executable</li> 
                 <li>The executable will be created in the same folder</li> 
                 <li><strong>Simply run the executable - no external SB3 file needed!</strong></li></ol> 
-              <p class="svelte-178d3wd"><strong>Important:</strong> Node.js CLI mode:</p> 
+              <p class="svelte-1annkyi"><strong>Important:</strong> Node.js CLI mode:</p> 
               <ul><li>No graphical output - project runs in headless mode</li> 
                 <li>Mouse and keyboard interactions will not work</li> 
                 <li>Audio playback may be limited</li> 
@@ -6756,7 +6884,7 @@ cli.exit(0);</code></pre>
 	};
 }
 
-// (1426:60) 
+// (1455:60) 
 function create_if_block_15(ctx) {
 	let div;
 
@@ -6765,13 +6893,13 @@ function create_if_block_15(ctx) {
 			div = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("div");
 
 			div.innerHTML = `<h2>WKWebView</h2> 
-              <p class="svelte-178d3wd">WKWebView is the preferred way to package for macOS. It will be hundreds of MB smaller than the other macOS-specific environments and typically run the fastest.</p> 
-              <p class="svelte-178d3wd">The app will run natively on both Intel and Apple silicon Macs running macOS 10.13 or later.</p> 
-              <p class="svelte-178d3wd">Note that:</p> 
+              <p class="svelte-1annkyi">WKWebView is the preferred way to package for macOS. It will be hundreds of MB smaller than the other macOS-specific environments and typically run the fastest.</p> 
+              <p class="svelte-1annkyi">The app will run natively on both Intel and Apple silicon Macs running macOS 10.13 or later.</p> 
+              <p class="svelte-1annkyi">Note that:</p> 
               <ul><li>Video sensing and loudness blocks will only work in macOS 12 or later.</li> 
                 <li>Pointer lock will not work.</li> 
                 <li>Extremely large projects might not work properly.</li></ul> 
-              <p class="svelte-178d3wd">Use the &quot;Electron macOS Application&quot; (inside Other environments) or &quot;Plain HTML&quot; environments instead if you encounter these issues.</p>`;
+              <p class="svelte-1annkyi">Use the &quot;Electron macOS Application&quot; (inside Other environments) or &quot;Plain HTML&quot; environments instead if you encounter these issues.</p>`;
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, div, anchor);
@@ -6783,7 +6911,7 @@ function create_if_block_15(ctx) {
 	};
 }
 
-// (1416:53) 
+// (1445:53) 
 function create_if_block_13(ctx) {
 	let div;
 	let h2;
@@ -6813,9 +6941,9 @@ function create_if_block_13(ctx) {
 			p2.innerHTML = `For further help and steps, see <a href="https://docs.nwjs.io/en/latest/For%20Users/Package%20and%20Distribute/#linux">NW.js Documentation</a>.`;
 			t9 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			if (if_block) if_block.c();
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p0, "class", "warning svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p1, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p2, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p0, "class", "warning svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p1, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p2, "class", "svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, div, anchor);
@@ -6852,7 +6980,7 @@ function create_if_block_13(ctx) {
 	};
 }
 
-// (1401:10) {#if $options.target.includes('electron')}
+// (1430:10) {#if $options.target.includes('electron')}
 function create_if_block_8(ctx) {
 	let div;
 	let h2;
@@ -6875,7 +7003,7 @@ function create_if_block_8(ctx) {
 		if (show_if_2) return create_if_block_12;
 	}
 
-	let current_block_type = select_block_type_6(ctx, [-1, -1, -1, -1, -1]);
+	let current_block_type = select_block_type_6(ctx, [-1, -1, -1, -1, -1, -1]);
 	let if_block = current_block_type && current_block_type(ctx);
 
 	return {
@@ -6888,7 +7016,7 @@ function create_if_block_8(ctx) {
 			p.textContent = "The Electron environment works by embedding a copy of Chromium (the open source part of Google Chrome) along with your project, which means the app will be very large.";
 			t3 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			if (if_block) if_block.c();
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, div, anchor);
@@ -6921,7 +7049,7 @@ function create_if_block_8(ctx) {
 	};
 }
 
-// (1422:14) {#if $options.target.includes('mac')}
+// (1451:14) {#if $options.target.includes('mac')}
 function create_if_block_14(ctx) {
 	let p;
 
@@ -6929,7 +7057,7 @@ function create_if_block_14(ctx) {
 		c() {
 			p = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("p");
 			p.textContent = "On macOS, the app will run using Rosetta on Apple Silicon Macs.";
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, p, anchor);
@@ -6940,7 +7068,7 @@ function create_if_block_14(ctx) {
 	};
 }
 
-// (1412:58) 
+// (1441:58) 
 function create_if_block_12(ctx) {
 	let p;
 
@@ -6948,7 +7076,7 @@ function create_if_block_12(ctx) {
 		c() {
 			p = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("p");
 			p.innerHTML = `On Linux, the application can be started by running <code>start.sh</code>`;
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, p, anchor);
@@ -6960,7 +7088,7 @@ function create_if_block_12(ctx) {
 	};
 }
 
-// (1410:56) 
+// (1439:56) 
 function create_if_block_11(ctx) {
 	let p;
 
@@ -6968,7 +7096,7 @@ function create_if_block_11(ctx) {
 		c() {
 			p = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("p");
 			p.textContent = "On macOS, the app will run natively on both Intel Silicon and Apple Silicon Macs.";
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, p, anchor);
@@ -6980,7 +7108,7 @@ function create_if_block_11(ctx) {
 	};
 }
 
-// (1406:14) {#if $options.target.includes('win')}
+// (1435:14) {#if $options.target.includes('win')}
 function create_if_block_9(ctx) {
 	let show_if = /*$options*/ ctx[1].target.includes('32');
 	let if_block_anchor;
@@ -7018,7 +7146,7 @@ function create_if_block_9(ctx) {
 	};
 }
 
-// (1407:16) {#if $options.target.includes('32')}
+// (1436:16) {#if $options.target.includes('32')}
 function create_if_block_10(ctx) {
 	let p;
 
@@ -7026,7 +7154,7 @@ function create_if_block_10(ctx) {
 		c() {
 			p = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("p");
 			p.textContent = "Note: You have selected the 32-bit or 64-bit mode. This maximizes device compatibility but limits the amount of memory the app can use. If you encounter crashes, try going into \"Other environments\" and using the 64-bit only mode instead.";
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, p, anchor);
@@ -7037,7 +7165,7 @@ function create_if_block_10(ctx) {
 	};
 }
 
-// (1245:4) <Section       accent="#FF661A"       reset={$options.target.startsWith('zip') ? null : () => {         resetOptions([           'app.packageName',           'app.windowMode',           'app.escapeBehavior'         ]);       }}     >
+// (1274:4) <Section       accent="#FF661A"       reset={$options.target.startsWith('zip') ? null : () => {         resetOptions([           'app.packageName',           'app.windowMode',           'app.escapeBehavior'         ]);       }}     >
 function create_default_slot_5(ctx) {
 	let div;
 	let show_if;
@@ -7049,7 +7177,7 @@ function create_default_slot_5(ctx) {
 		return create_else_block_1;
 	}
 
-	let current_block_type = select_block_type_1(ctx, [-1, -1, -1, -1, -1]);
+	let current_block_type = select_block_type_1(ctx, [-1, -1, -1, -1, -1, -1]);
 	let if_block = current_block_type(ctx);
 
 	return {
@@ -7081,7 +7209,7 @@ function create_default_slot_5(ctx) {
 	};
 }
 
-// (1505:0) {#if projectData.project.analysis.usesSteamworks}
+// (1534:0) {#if projectData.project.analysis.usesSteamworks}
 function create_if_block_3(ctx) {
 	let section;
 	let current;
@@ -7089,7 +7217,7 @@ function create_if_block_3(ctx) {
 	section = new _Section_svelte__WEBPACK_IMPORTED_MODULE_5__["default"]({
 			props: {
 				accent: "#136C9F",
-				reset: /*func_7*/ ctx[137],
+				reset: /*func_7*/ ctx[140],
 				$$slots: { default: [create_default_slot_4] },
 				$$scope: { ctx }
 			}
@@ -7106,7 +7234,7 @@ function create_if_block_3(ctx) {
 		p(ctx, dirty) {
 			const section_changes = {};
 
-			if (dirty[0] & /*$_, $options*/ 131074 | dirty[4] & /*$$scope*/ 536870912) {
+			if (dirty[0] & /*$_, $options*/ 131074 | dirty[5] & /*$$scope*/ 2) {
 				section_changes.$$scope = { dirty, ctx };
 			}
 
@@ -7127,7 +7255,7 @@ function create_if_block_3(ctx) {
 	};
 }
 
-// (1535:4) {:else}
+// (1564:4) {:else}
 function create_else_block(ctx) {
 	let p;
 	let t0_value = /*$_*/ ctx[17]('options.steamworksUnavailable') + "";
@@ -7169,7 +7297,7 @@ function create_else_block(ctx) {
 			t8 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			li2 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("li");
 			t9 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t9_value);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, p, anchor);
@@ -7204,7 +7332,7 @@ function create_else_block(ctx) {
 	};
 }
 
-// (1515:4) {#if ['electron-win64', 'electron-linux64', 'electron-mac'].includes($options.target)}
+// (1544:4) {#if ['electron-win64', 'electron-linux64', 'electron-mac'].includes($options.target)}
 function create_if_block_4(ctx) {
 	let p;
 	let t0_value = /*$_*/ ctx[17]('options.steamworksAvailable').replace('{n}', '480') + "";
@@ -7259,19 +7387,19 @@ function create_if_block_4(ctx) {
 			t10 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			if (if_block) if_block.c();
 			if_block_anchor = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["empty"])();
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input, "pattern", "\\d+");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input, "minlength", "1");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input, "class", "svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(input, "class", "svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label0, "class", "option svelte-1annkyi");
 			option0.__value = "ignore";
 			option0.value = option0.__value;
 			option1.__value = "warning";
 			option1.value = option1.__value;
 			option2.__value = "error";
 			option2.value = option2.__value;
-			if (/*$options*/ ctx[1].steamworks.onError === void 0) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["add_render_callback"])(() => /*select_change_handler_3*/ ctx[136].call(select));
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label1, "class", "option svelte-178d3wd");
+			if (/*$options*/ ctx[1].steamworks.onError === void 0) Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["add_render_callback"])(() => /*select_change_handler_3*/ ctx[139].call(select));
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(label1, "class", "option svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, p, anchor);
@@ -7300,8 +7428,8 @@ function create_if_block_4(ctx) {
 
 			if (!mounted) {
 				dispose = [
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input, "input", /*input_input_handler_1*/ ctx[135]),
-					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(select, "change", /*select_change_handler_3*/ ctx[136])
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(input, "input", /*input_input_handler_1*/ ctx[138]),
+					Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["listen"])(select, "change", /*select_change_handler_3*/ ctx[139])
 				];
 
 				mounted = true;
@@ -7352,7 +7480,7 @@ function create_if_block_4(ctx) {
 	};
 }
 
-// (1530:6) {#if $options.target === 'electron-mac'}
+// (1559:6) {#if $options.target === 'electron-mac'}
 function create_if_block_5(ctx) {
 	let p;
 	let t_value = /*$_*/ ctx[17]('options.steamworksMacWarning') + "";
@@ -7362,7 +7490,7 @@ function create_if_block_5(ctx) {
 		c() {
 			p = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("p");
 			t = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t_value);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "warning svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "warning svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, p, anchor);
@@ -7377,7 +7505,7 @@ function create_if_block_5(ctx) {
 	};
 }
 
-// (1506:2) <Section     accent="#136C9F"     reset={() => {       resetOptions([         'steamworks'       ]);     }}   >
+// (1535:2) <Section     accent="#136C9F"     reset={() => {       resetOptions([         'steamworks'       ]);     }}   >
 function create_default_slot_4(ctx) {
 	let h2;
 	let t0_value = /*$_*/ ctx[17]('options.steamworksExtension') + "";
@@ -7397,7 +7525,7 @@ function create_default_slot_4(ctx) {
 		return create_else_block;
 	}
 
-	let current_block_type = select_block_type_7(ctx, [-1, -1, -1, -1, -1]);
+	let current_block_type = select_block_type_7(ctx, [-1, -1, -1, -1, -1, -1]);
 	let if_block = current_block_type(ctx);
 
 	return {
@@ -7411,7 +7539,7 @@ function create_default_slot_4(ctx) {
 			a = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("a");
 			t3 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t3_value);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(a, "href", "https://extensions.turbowarp.org/steamworks");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, h2, anchor);
@@ -7450,7 +7578,7 @@ function create_default_slot_4(ctx) {
 	};
 }
 
-// (1555:2) <DropArea on:drop={(e) => importOptionsFromDataTransfer(e.detail)}>
+// (1584:2) <DropArea on:drop={(e) => importOptionsFromDataTransfer(e.detail)}>
 function create_default_slot_3(ctx) {
 	let div3;
 	let div0;
@@ -7501,10 +7629,10 @@ function create_default_slot_3(ctx) {
 			t1 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			div2 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("div");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["create_component"])(button2.$$.fragment);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "button svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div1, "class", "button svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "side-buttons svelte-178d3wd");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div3, "class", "buttons svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "button svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div1, "class", "button svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "side-buttons svelte-1annkyi");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div3, "class", "buttons svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, div3, anchor);
@@ -7551,7 +7679,7 @@ function create_default_slot_3(ctx) {
 	};
 }
 
-// (1554:0) <Section>
+// (1583:0) <Section>
 function create_default_slot_2(ctx) {
 	let droparea;
 	let current;
@@ -7563,7 +7691,7 @@ function create_default_slot_2(ctx) {
 			}
 		});
 
-	droparea.$on("drop", /*drop_handler*/ ctx[138]);
+	droparea.$on("drop", /*drop_handler*/ ctx[141]);
 
 	return {
 		c() {
@@ -7576,7 +7704,7 @@ function create_default_slot_2(ctx) {
 		p(ctx, dirty) {
 			const droparea_changes = {};
 
-			if (dirty[0] & /*$_*/ 131072 | dirty[4] & /*$$scope*/ 536870912) {
+			if (dirty[0] & /*$_*/ 131072 | dirty[5] & /*$$scope*/ 2) {
 				droparea_changes.$$scope = { dirty, ctx };
 			}
 
@@ -7597,7 +7725,7 @@ function create_default_slot_2(ctx) {
 	};
 }
 
-// (1579:2) {#if result && result.releaseSummary}
+// (1608:2) {#if result && result.releaseSummary}
 function create_if_block_2(ctx) {
 	let p;
 	let t_value = /*result*/ ctx[7].releaseSummary + "";
@@ -7608,7 +7736,7 @@ function create_if_block_2(ctx) {
 			p = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("p");
 			t = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t_value);
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "role", "status");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, p, anchor);
@@ -7623,7 +7751,7 @@ function create_if_block_2(ctx) {
 	};
 }
 
-// (1570:0) <Section>
+// (1599:0) <Section>
 function create_default_slot_1(ctx) {
 	let div2;
 	let div0;
@@ -7662,9 +7790,9 @@ function create_default_slot_1(ctx) {
 			t1 = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["space"])();
 			if (if_block) if_block.c();
 			if_block_anchor = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["empty"])();
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "button svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div0, "class", "button svelte-1annkyi");
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div1, "clas", "button");
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "buttons svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(div2, "class", "buttons svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, div2, anchor);
@@ -7721,7 +7849,7 @@ function create_default_slot_1(ctx) {
 	};
 }
 
-// (1590:29) 
+// (1619:29) 
 function create_if_block_1(ctx) {
 	let section;
 	let current;
@@ -7745,7 +7873,7 @@ function create_if_block_1(ctx) {
 		p(ctx, dirty) {
 			const section_changes = {};
 
-			if (dirty[0] & /*$_*/ 131072 | dirty[4] & /*$$scope*/ 536870912) {
+			if (dirty[0] & /*$_*/ 131072 | dirty[5] & /*$$scope*/ 2) {
 				section_changes.$$scope = { dirty, ctx };
 			}
 
@@ -7766,7 +7894,7 @@ function create_if_block_1(ctx) {
 	};
 }
 
-// (1584:0) {#if result}
+// (1613:0) {#if result}
 function create_if_block(ctx) {
 	let downloads;
 	let current;
@@ -7809,7 +7937,7 @@ function create_if_block(ctx) {
 	};
 }
 
-// (1591:2) <Section caption>
+// (1620:2) <Section caption>
 function create_default_slot(ctx) {
 	let p;
 	let t_value = /*$_*/ ctx[17]('options.downloadsWillAppearHere') + "";
@@ -7819,7 +7947,7 @@ function create_default_slot(ctx) {
 		c() {
 			p = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["element"])("p");
 			t = Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["text"])(t_value);
-			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-178d3wd");
+			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["attr"])(p, "class", "svelte-1annkyi");
 		},
 		m(target, anchor) {
 			Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["insert"])(target, p, anchor);
@@ -7909,7 +8037,7 @@ function create_fragment(ctx) {
 	section5 = new _Section_svelte__WEBPACK_IMPORTED_MODULE_5__["default"]({
 			props: {
 				accent: "#FF6680",
-				reset: /*func_4*/ ctx[105],
+				reset: /*func_4*/ ctx[108],
 				$$slots: { default: [create_default_slot_7] },
 				$$scope: { ctx }
 			}
@@ -7918,7 +8046,7 @@ function create_fragment(ctx) {
 	section6 = new _Section_svelte__WEBPACK_IMPORTED_MODULE_5__["default"]({
 			props: {
 				accent: "#0FBD8C",
-				reset: /*func_5*/ ctx[125],
+				reset: /*func_5*/ ctx[128],
 				$$slots: { default: [create_default_slot_6] },
 				$$scope: { ctx }
 			}
@@ -7950,7 +8078,7 @@ function create_fragment(ctx) {
 		return -1;
 	}
 
-	if (~(current_block_type_index = select_block_type_8(ctx, [-1, -1, -1, -1, -1]))) {
+	if (~(current_block_type_index = select_block_type_8(ctx, [-1, -1, -1, -1, -1, -1]))) {
 		if_block2 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
 	}
 
@@ -8015,14 +8143,14 @@ function create_fragment(ctx) {
 		p(ctx, dirty) {
 			const section0_changes = {};
 
-			if (dirty[0] & /*$_*/ 131072 | dirty[4] & /*$$scope*/ 536870912) {
+			if (dirty[0] & /*$_*/ 131072 | dirty[5] & /*$$scope*/ 2) {
 				section0_changes.$$scope = { dirty, ctx };
 			}
 
 			section0.$set(section0_changes);
 			const section1_changes = {};
 
-			if (dirty[0] & /*$_, $options, defaultOptions*/ 131138 | dirty[4] & /*$$scope*/ 536870912) {
+			if (dirty[0] & /*$_, $options, defaultOptions*/ 131138 | dirty[5] & /*$$scope*/ 2) {
 				section1_changes.$$scope = { dirty, ctx };
 			}
 
@@ -8030,7 +8158,7 @@ function create_fragment(ctx) {
 			const section2_changes = {};
 			if (dirty[0] & /*$icon, $loadingScreenImage*/ 20) section2_changes.reset = /*func_1*/ ctx[74];
 
-			if (dirty[0] & /*$_, $options, $loadingScreenImage, $icon*/ 131094 | dirty[4] & /*$$scope*/ 536870912) {
+			if (dirty[0] & /*$_, $options, $loadingScreenImage, $icon*/ 131094 | dirty[5] & /*$$scope*/ 2) {
 				section2_changes.$$scope = { dirty, ctx };
 			}
 
@@ -8038,28 +8166,28 @@ function create_fragment(ctx) {
 			const section3_changes = {};
 			if (dirty[0] & /*$customCursorIcon*/ 8) section3_changes.reset = /*func_2*/ ctx[83];
 
-			if (dirty[0] & /*$_, $options, $customCursorIcon*/ 131082 | dirty[4] & /*$$scope*/ 536870912) {
+			if (dirty[0] & /*$_, $options, $customCursorIcon*/ 131082 | dirty[5] & /*$$scope*/ 2) {
 				section3_changes.$$scope = { dirty, ctx };
 			}
 
 			section3.$set(section3_changes);
 			const section4_changes = {};
 
-			if (dirty[0] & /*$_, $options*/ 131074 | dirty[4] & /*$$scope*/ 536870912) {
+			if (dirty[0] & /*$_, $options*/ 131074 | dirty[5] & /*$$scope*/ 2) {
 				section4_changes.$$scope = { dirty, ctx };
 			}
 
 			section4.$set(section4_changes);
 			const section5_changes = {};
 
-			if (dirty[0] & /*advancedOptionsOpen, $_, $options, defaultOptions, projectData*/ 131395 | dirty[4] & /*$$scope*/ 536870912) {
+			if (dirty[0] & /*advancedOptionsOpen, $_, $options, defaultOptions, projectData*/ 131395 | dirty[5] & /*$$scope*/ 2) {
 				section5_changes.$$scope = { dirty, ctx };
 			}
 
 			section5.$set(section5_changes);
 			const section6_changes = {};
 
-			if (dirty[0] & /*$options, $_*/ 131074 | dirty[4] & /*$$scope*/ 536870912) {
+			if (dirty[0] & /*$options, $_*/ 131074 | dirty[5] & /*$$scope*/ 2) {
 				section6_changes.$$scope = { dirty, ctx };
 			}
 
@@ -8113,14 +8241,14 @@ function create_fragment(ctx) {
 
 			const section7_changes = {};
 
-			if (dirty[0] & /*$_*/ 131072 | dirty[4] & /*$$scope*/ 536870912) {
+			if (dirty[0] & /*$_*/ 131072 | dirty[5] & /*$$scope*/ 2) {
 				section7_changes.$$scope = { dirty, ctx };
 			}
 
 			section7.$set(section7_changes);
 			const section8_changes = {};
 
-			if (dirty[0] & /*result, $_*/ 131200 | dirty[4] & /*$$scope*/ 536870912) {
+			if (dirty[0] & /*result, $_*/ 131200 | dirty[5] & /*$$scope*/ 2) {
 				section8_changes.$$scope = { dirty, ctx };
 			}
 
@@ -8235,7 +8363,7 @@ function instance($$self, $$props, $$invalidate) {
 	let $customCursorIcon;
 	let $icon;
 	let $progress;
-	Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["component_subscribe"])($$self, _stores__WEBPACK_IMPORTED_MODULE_14__["error"], $$value => $$invalidate(139, $error = $$value));
+	Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["component_subscribe"])($$self, _stores__WEBPACK_IMPORTED_MODULE_14__["error"], $$value => $$invalidate(142, $error = $$value));
 	Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["component_subscribe"])($$self, _locales___WEBPACK_IMPORTED_MODULE_3__["_"], $$value => $$invalidate(17, $_ = $$value));
 	Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["component_subscribe"])($$self, _stores__WEBPACK_IMPORTED_MODULE_14__["progress"], $$value => $$invalidate(5, $progress = $$value));
 	let { projectData } = $$props;
@@ -8254,6 +8382,10 @@ function instance($$self, $$props, $$invalidate) {
 	const options = Object(_persistent_store__WEBPACK_IMPORTED_MODULE_12__["default"])(`PackagerOptions.${projectData.uniqueId}`, defaultOptions);
 	Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["component_subscribe"])($$self, options, value => $$invalidate(1, $options = value));
 	if (typeof $options.compiler.zeroBreach !== 'boolean') Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_store_value"])(options, $options.compiler.zeroBreach = false, $options);
+
+	for (const key of ['zeroOptimize', 'zeroPrecompute', 'zeroShare']) {
+		if (typeof $options.compiler[key] !== 'boolean') Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_store_value"])(options, $options.compiler[key] = true, $options);
+	}
 
 	// Compatibility with https://github.com/TurboWarp/packager/commit/f66199abd1c896c11aa69247275a1594fdfc95b8
 	Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_store_value"])(
@@ -8315,7 +8447,7 @@ function instance($$self, $$props, $$invalidate) {
 		'node-cli-linux64'
 	].includes($options.target);
 
-	const advancedOptionsInitiallyOpen = $options.compiler.enabled !== defaultOptions.compiler.enabled || $options.compiler.warpTimer !== defaultOptions.compiler.warpTimer || $options.compiler.compiledProject !== defaultOptions.compiler.compiledProject || $options.compiler.obfuscateCompiledProject !== defaultOptions.compiler.obfuscateCompiledProject || $options.compiler.obfuscateCompiledProjectLevel !== defaultOptions.compiler.obfuscateCompiledProjectLevel || $options.extensions.length !== 0 || $options.extensionsPrivateScratchContext !== defaultOptions.extensionsPrivateScratchContext || $options.bakeExtensions !== defaultOptions.bakeExtensions || $options.custom.css !== '' || $options.custom.js !== '' || $options.projectId !== defaultOptions.projectId || $options.packagedRuntime !== defaultOptions.packagedRuntime || $options.maxTextureDimension !== defaultOptions.maxTextureDimension;
+	const advancedOptionsInitiallyOpen = $options.compiler.enabled !== defaultOptions.compiler.enabled || $options.compiler.warpTimer !== defaultOptions.compiler.warpTimer || $options.compiler.zeroBreach || $options.compiler.compiledProject !== defaultOptions.compiler.compiledProject || $options.compiler.obfuscateCompiledProject !== defaultOptions.compiler.obfuscateCompiledProject || $options.compiler.obfuscateCompiledProjectLevel !== defaultOptions.compiler.obfuscateCompiledProjectLevel || $options.extensions.length !== 0 || $options.extensionsPrivateScratchContext !== defaultOptions.extensionsPrivateScratchContext || $options.bakeExtensions !== defaultOptions.bakeExtensions || $options.custom.css !== '' || $options.custom.js !== '' || $options.projectId !== defaultOptions.projectId || $options.packagedRuntime !== defaultOptions.packagedRuntime || $options.maxTextureDimension !== defaultOptions.maxTextureDimension;
 	let advancedOptionsOpen = advancedOptionsInitiallyOpen;
 
 	const scrollToZeroBreach = () => {
@@ -8420,7 +8552,9 @@ function instance($$self, $$props, $$invalidate) {
 
 		if (packager.releaseReport) {
 			const report = packager.releaseReport;
-			result.releaseSummary = $_('options.zeroBreachReport').replace('{scripts}', report.scripts).replace('{inlined}', report.inlinedCalls).replace('{kernels}', report.kernels).replace('{public}', report.publicVariables);
+			result.releaseSummary = $_('options.zeroBreachReport').replace('{scripts}', report.scripts).replace('{inlined}', report.inlinedCalls).replace('{kernels}', report.kernels).replace('{public}', report.publicVariables).replace('{assets}', report.assets).replace('{pages}', report.pages).replace('{shared}', report.sharedFactories).replace('{precomputed}', report.precomputed).replace('{removed}', report.removedAssets).replace('{variables}', report.removedVariables).replace('{bytes}', report.deduplicatedBytes + report.metadataBytes);
+			if (report.dynamicNames) result.releaseSummary += ' ' + $_('options.zeroNamesRetained');
+			if (report.externalContent) result.releaseSummary += ' ' + $_('options.zeroExternal');
 			addLog('info', result.releaseSummary);
 		}
 
@@ -8958,9 +9092,24 @@ function instance($$self, $$props, $$invalidate) {
 		options.set($options);
 	}
 
-	const change_handler_3 = e => Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_store_value"])(options, $options.compiler.enabled = e.target.checked, $options);
+	function input0_change_handler_5() {
+		$options.compiler.zeroOptimize = this.checked;
+		options.set($options);
+	}
+
+	function input1_change_handler_4() {
+		$options.compiler.zeroShare = this.checked;
+		options.set($options);
+	}
 
 	function input2_change_handler_2() {
+		$options.compiler.zeroPrecompute = this.checked;
+		options.set($options);
+	}
+
+	const change_handler_3 = e => Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["set_store_value"])(options, $options.compiler.enabled = e.target.checked, $options);
+
+	function input2_change_handler_3() {
 		$options.compiler.warpTimer = this.checked;
 		options.set($options);
 	}
@@ -9034,17 +9183,17 @@ function instance($$self, $$props, $$invalidate) {
 		]);
 	};
 
-	function input0_change_handler_5() {
+	function input0_change_handler_6() {
 		$options.target = this.__value;
 		options.set($options);
 	}
 
-	function input1_change_handler_4() {
+	function input1_change_handler_5() {
 		$options.target = this.__value;
 		options.set($options);
 	}
 
-	function input2_change_handler_3() {
+	function input2_change_handler_4() {
 		$options.target = this.__value;
 		options.set($options);
 	}
@@ -9315,8 +9464,11 @@ function instance($$self, $$props, $$invalidate) {
 		input1_change_handler_3,
 		func_3,
 		input0_change_handler_4,
-		change_handler_3,
+		input0_change_handler_5,
+		input1_change_handler_4,
 		input2_change_handler_2,
+		change_handler_3,
+		input2_change_handler_3,
 		change_handler_4,
 		input_change_handler,
 		select_change_handler_2,
@@ -9330,9 +9482,9 @@ function instance($$self, $$props, $$invalidate) {
 		change_handler_7,
 		details_toggle_handler,
 		func_4,
-		input0_change_handler_5,
-		input1_change_handler_4,
-		input2_change_handler_3,
+		input0_change_handler_6,
+		input1_change_handler_5,
+		input2_change_handler_4,
 		input3_change_handler_3,
 		input4_change_handler_2,
 		input5_change_handler_1,
@@ -9369,7 +9521,7 @@ function instance($$self, $$props, $$invalidate) {
 class PackagerOptions extends svelte_internal__WEBPACK_IMPORTED_MODULE_0__["SvelteComponent"] {
 	constructor(options) {
 		super();
-		Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["init"])(this, options, instance, create_fragment, svelte_internal__WEBPACK_IMPORTED_MODULE_0__["safe_not_equal"], { projectData: 0, title: 38 }, add_css, [-1, -1, -1, -1, -1]);
+		Object(svelte_internal__WEBPACK_IMPORTED_MODULE_0__["init"])(this, options, instance, create_fragment, svelte_internal__WEBPACK_IMPORTED_MODULE_0__["safe_not_equal"], { projectData: 0, title: 38 }, add_css, [-1, -1, -1, -1, -1, -1]);
 	}
 }
 
@@ -10544,7 +10696,7 @@ const pngToAppleICNS = async pngData => {
   const {
     Icns,
     Buffer
-  } = await Promise.all(/*! import() | icns */[__webpack_require__.e("vendors~headless-compiler~icns~scratch-vm-compiler~sha256"), __webpack_require__.e("vendors~headless-compiler~icns~scratch-vm-compiler~zero-compiler"), __webpack_require__.e("icns")]).then(__webpack_require__.bind(null, /*! ./icns-bundle */ "./src/packager/icns-bundle.js"));
+  } = await Promise.all(/*! import() | icns */[__webpack_require__.e("vendors~headless-compiler~icns~scratch-vm-compiler~sha256"), __webpack_require__.e("vendors~headless-compiler~icns~scratch-vm-compiler~zero-compiler"), __webpack_require__.e("vendors~icns~zero-compiler"), __webpack_require__.e("icns")]).then(__webpack_require__.bind(null, /*! ./icns-bundle */ "./src/packager/icns-bundle.js"));
   const FORMATS = [{
     type: 'ic04',
     size: 16
@@ -11018,6 +11170,7 @@ class Packager extends _common_event_target__WEBPACK_IMPORTED_MODULE_0__["EventT
     this._compiledProjectPromise = null;
     this._compiledProjectArchivePromise = null;
     this.releaseReport = null;
+    this._releaseKey = null;
   }
   abort() {
     if (!this.aborted) {
@@ -11389,7 +11542,10 @@ class Packager extends _common_event_target__WEBPACK_IMPORTED_MODULE_0__["EventT
         compression: 'STORE'
       });
     }
-    if (release) zip.file('zero-runtime.js', "'use strict';\n\n// This file is also shipped verbatim with Node CLI exports. Only use dependencies\n// declared by the CLI. Keep the VM boundary here, alongside the v2 format checks.\nconst JSZip = require('@turbowarp/jszip');\nconst sb3 = require('scratch-vm/src/serialization/sb3');\nconst execute = require('scratch-vm/src/compiler/jsexecute');\n\nconst check = condition => {\n  if (!condition) throw new Error('Invalid or unsupported ZeroBreach release (expected v2).');\n};\n\nconst register = (runtime, entries, factories) => {\n  const originals = runtime.targets.filter(t => t.isOriginal);\n  check(Array.isArray(entries) && entries.length === originals.length &&\n    Array.isArray(factories) && factories.length === originals.length);\n  const compiled = [];\n  const hats = new Map();\n  for (let i = 0; i < originals.length; i++) {\n    const target = originals[i];\n    const scripts = Object.create(null);\n    const [events, count] = entries[i];\n    const functions = factories[i];\n    check(Array.isArray(events) && Number.isSafeInteger(count) && count >= 0 &&\n      Array.isArray(functions) && functions.length === events.length + count &&\n      functions.every(f => typeof f === 'function'));\n    for (let k = 0; k < events.length; k++) {\n      const [opcode, fields, executableHat] = events[k];\n      check(typeof opcode === 'string' && typeof executableHat === 'boolean' && Array.isArray(fields));\n      const topBlockId = 's' + k;\n      scripts[topBlockId] = {startingFunction: functions[k], executableHat};\n      const fieldsOfInputs = Object.create(null);\n      for (const [key, value] of fields) fieldsOfInputs[key] = {value};\n      if (!hats.has(opcode)) hats.set(opcode, []);\n      hats.get(opcode).push({targetId: target.id, topBlockId, fieldsOfInputs});\n    }\n    compiled.push({scripts, procedures: functions.slice(events.length)});\n  }\n\n  // Use the VM's existing thread, restart and clone paths. No dispatch wrapper\n  // on each frame, and no reconstruction of blocks or per-script JS evaluation.\n  runtime.clearCompiledProjectData();\n  originals.forEach((target, i) => {\n    target.compiledScripts = compiled[i].scripts;\n    target.compiledProcedures = compiled[i].procedures;\n    runtime._compiledTargetScripts.set(target.id, compiled[i]);\n  });\n  for (const [opcode, value] of hats) runtime._compiledHats.set(opcode, value);\n};\n\nmodule.exports = async function loadRelease (vm, bytes) {\n  const zip = await JSZip.loadAsync(bytes);\n  const manifest = zip.file('state.json');\n  const program = zip.file('program.js');\n  check(manifest && program);\n  const {version, state, kernels} = JSON.parse(await manifest.async('string'));\n  check(version === 2 && state && Array.isArray(state.targets) && state.targets.length &&\n    Number.isSafeInteger(kernels) && kernels >= 0);\n  for (const target of state.targets) {\n    check(!target.blocks);\n    target.blocks = {};\n    target.comments = target.comments || {};\n  }\n  let math = null;\n  if (kernels) {\n    const wasm = zip.file('math.wasm');\n    check(wasm);\n    if (typeof WebAssembly === 'undefined') throw new Error('This release requires WebAssembly.');\n    const {instance} = await WebAssembly.instantiate(await wasm.async('uint8array'), {});\n    math = instance.exports;\n    check(Object.keys(math).length === kernels);\n  }\n  const link = execute.scopedEval(await program.async('string'));\n  check(typeof link === 'function');\n  const [entries, factories] = link(math);\n  vm.clear();\n  const runtime = vm.runtime;\n  const {targets, extensions} = await sb3.deserialize(state, runtime, zip);\n  for (const id of state.extensions || []) extensions.extensionIDs.add(id);\n  await vm.installTargets(targets, extensions, true);\n  register(runtime, entries, factories);\n  runtime.setCompilerOptions({enabled: false, warpTimer: runtime.compilerOptions.warpTimer});\n  runtime.handleProjectLoaded();\n};\n");
+    if (release) {
+      zip.file('zero-runtime.js', "'use strict';\n\n// Shipped verbatim with the Node CLI alongside zero-container.js.\nconst JSZip = require('@turbowarp/jszip');\nconst {openContainer} = require('./zero-container');\nconst sb3 = require('scratch-vm/src/serialization/sb3');\nconst execute = require('scratch-vm/src/compiler/jsexecute');\n\nconst check = condition => {\n  if (!condition) throw new Error('Invalid or unsupported ZeroBreach release.');\n};\n\nconst register = (runtime, entries, factories, version) => {\n  const originals = runtime.targets.filter(t => t.isOriginal);\n  check(Array.isArray(entries) && entries.length === originals.length &&\n    Array.isArray(factories) && (version === 3 || factories.length === originals.length));\n  const compiled = [];\n  const hats = new Map();\n  for (let i = 0; i < originals.length; i++) {\n    const target = originals[i];\n    const scripts = Object.create(null);\n    const [events, count, indices] = entries[i];\n    if (version === 3) check(Array.isArray(indices) && indices.every(n =>\n      Number.isSafeInteger(n) && n >= 0 && n < factories.length));\n    const functions = version === 3 ? indices.map(n => factories[n]) : factories[i];\n    check(Array.isArray(events) && Number.isSafeInteger(count) && count >= 0 &&\n      Array.isArray(functions) && functions.length === events.length + count &&\n      functions.every(f => typeof f === 'function'));\n    for (let k = 0; k < events.length; k++) {\n      const [opcode, fields, executableHat] = events[k];\n      check(typeof opcode === 'string' && typeof executableHat === 'boolean' && Array.isArray(fields));\n      const topBlockId = 's' + k;\n      scripts[topBlockId] = {startingFunction: functions[k], executableHat};\n      const fieldsOfInputs = Object.create(null);\n      for (const [key, value] of fields) fieldsOfInputs[key] = {value};\n      if (!hats.has(opcode)) hats.set(opcode, []);\n      hats.get(opcode).push({targetId: target.id, topBlockId, fieldsOfInputs});\n    }\n    compiled.push({scripts, procedures: functions.slice(events.length)});\n  }\n\n  // Use the VM's existing thread, restart and clone paths. No dispatch wrapper\n  // on each frame, and no reconstruction of blocks or per-script JS evaluation.\n  runtime.clearCompiledProjectData();\n  originals.forEach((target, i) => {\n    target.compiledScripts = compiled[i].scripts;\n    target.compiledProcedures = compiled[i].procedures;\n    runtime._compiledTargetScripts.set(target.id, compiled[i]);\n  });\n  for (const [opcode, value] of hats) runtime._compiledHats.set(opcode, value);\n};\n\nmodule.exports = async function loadRelease (vm, input, keyBytes) {\n  const bytes = ArrayBuffer.isView(input) ?\n    new Uint8Array(input.buffer, input.byteOffset, input.byteLength) : new Uint8Array(input);\n  // Only keyless legacy callers may select v2. A damaged v3 payload cannot\n  // cause a downgrade to the unencrypted format.\n  const legacy = !keyBytes && bytes[0] === 0x50 && bytes[1] === 0x4b;\n  const zip = legacy ? await JSZip.loadAsync(bytes) : await openContainer(bytes, keyBytes);\n  const manifest = zip.file('state.json');\n  const program = zip.file('program.js');\n  check(manifest && program);\n  const {version, state, kernels, entries: legacyEntries} = JSON.parse(await manifest.async('string'));\n  check(version === (legacy ? 2 : 3) && state && Array.isArray(state.targets) && state.targets.length &&\n    Number.isSafeInteger(kernels) && kernels >= 0);\n  for (const target of state.targets) {\n    check(!target.blocks);\n    target.blocks = {};\n    target.comments = target.comments || {};\n  }\n  let math = null;\n  if (kernels) {\n    const wasm = zip.file('math.wasm');\n    check(wasm);\n    if (typeof WebAssembly === 'undefined') throw new Error('This release requires WebAssembly.');\n    const {instance} = await WebAssembly.instantiate(await wasm.async('uint8array'), {});\n    math = instance.exports;\n    check(Object.keys(math).length === kernels);\n  }\n  const source = await program.async('string');\n  vm.clear();\n  const runtime = vm.runtime;\n  const {targets, extensions} = await sb3.deserialize(state, runtime, zip);\n  if (!legacy) await zip.verify();\n  const link = execute.scopedEval(source);\n  check(typeof link === 'function');\n  // Early v2 preview builds stored the event table in the manifest.\n  const linked = link(math);\n  const [entries, factories] = legacy && Array.isArray(legacyEntries) ? [legacyEntries, linked] : linked;\n  for (const id of state.extensions || []) extensions.extensionIDs.add(id);\n  await vm.installTargets(targets, extensions, true);\n  register(runtime, entries, factories, version);\n  runtime.setCompilerOptions({enabled: false, warpTimer: runtime.compilerOptions.warpTimer});\n  runtime.handleProjectLoaded();\n};\n");
+      zip.file('zero-container.js', "'use strict';\n\n// Shared by the web player and the standalone Node CLI. The offline launcher\n// supplies the key. The envelope authenticates data, not the author's identity.\nconst {Inflate} = require('pako');\nconst MAGIC = 0x4f325a33; // O2Z3\nconst HEADER = 24; // magic, 16-byte release ID, encrypted index size (big-endian)\nconst TAG = 16;\nconst PAGE = 256 * 1024;\nconst MAX_INDEX = 16 * 1024 * 1024;\nconst MAX_BYTES = 1024 * 1024 * 1024;\n\nconst check = ok => {\n  if (!ok) throw new Error('Invalid or unsupported ZeroBreach v3 container.');\n};\n\nconst getCrypto = () => {\n  if (typeof crypto === 'object' && crypto.subtle && crypto.getRandomValues) return crypto;\n  throw new Error('ZeroBreach requires Web Crypto. Use HTTPS, localhost or a supported offline browser.');\n};\n\n// IV 0 is reserved for the directory. A fresh key is generated for every build.\n// The directory authenticates the exact length and layout of every page.\nconst params = (header, ordinal, size, compressed) => {\n  const iv = new Uint8Array(12);\n  new DataView(iv.buffer).setUint32(8, ordinal);\n  let aad = header;\n  if (ordinal) {\n    aad = new Uint8Array(29);\n    aad.set(header.subarray(0, 20));\n    const view = new DataView(aad.buffer);\n    view.setUint32(20, ordinal);\n    view.setUint32(24, size);\n    aad[28] = compressed;\n  }\n  return {name: 'AES-GCM', iv, additionalData: aad, tagLength: 128};\n};\n\nconst inflatePage = (data, size) => {\n  const output = new Uint8Array(size);\n  const stream = new Inflate();\n  let pos = 0;\n  stream.onData = chunk => {\n    check(pos + chunk.length <= size);\n    output.set(chunk, pos);\n    pos += chunk.length;\n  };\n  check(stream.push(data, true) && !stream.err && pos === size);\n  return output;\n};\n\nconst openContainer = async (bytes, keyBytes) => {\n  const subtle = getCrypto().subtle;\n  check(bytes.byteLength >= HEADER + TAG && keyBytes && keyBytes.byteLength === 32);\n  const header = bytes.subarray(0, HEADER);\n  const view = new DataView(header.buffer, header.byteOffset, header.length);\n  const length = view.getUint32(20);\n  check(view.getUint32(0) === MAGIC && length > TAG && length <= MAX_INDEX && HEADER + length <= bytes.length);\n  const key = await subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['decrypt']);\n  const decrypt = async (settings, src) => {\n    try {\n      return new Uint8Array(await subtle.decrypt(settings, key, src));\n    } catch (e) {\n      throw new Error('ZeroBreach authentication failed. Check the release and its matching player.');\n    }\n  };\n  const directory = await decrypt(params(header, 0), bytes.subarray(HEADER, HEADER + length));\n  const {pages, files} = JSON.parse(new TextDecoder().decode(directory));\n  check(Array.isArray(files) && Array.isArray(pages) && pages.length && pages.length <= MAX_BYTES / PAGE);\n  let cursor = HEADER + length;\n  let total = 0;\n  const offsets = [];\n  for (let i = 0; i < pages.length; i++) {\n    const record = pages[i];\n    check(Array.isArray(record) && record.length === 3);\n    const [stored, size, compressed] = record;\n    check(Number.isInteger(size) && size > 0 && size <= PAGE && (size === PAGE || i === pages.length - 1));\n    check(Number.isInteger(stored) && stored > TAG &&\n      (compressed === 0 ? stored === size + TAG : compressed === 1 && stored < size + TAG));\n    offsets.push(cursor);\n    cursor += stored;\n    total += size;\n  }\n  check(cursor === bytes.length && total <= MAX_BYTES);\n  const objects = new Map();\n  let end = 0;\n  for (const item of files) {\n    check(Array.isArray(item) && item.length === 3);\n    const [name, offset, size] = item;\n    check(typeof name === 'string' && name.length && !objects.has(name));\n    check(offset === end && Number.isSafeInteger(size) && size >= 0 && offset + size <= total);\n    end += size;\n    objects.set(name, {offset, size});\n  }\n  check(end === total);\n\n  // A bounded cache coalesces simultaneous costume and sound requests.\n  // Keep pending loads until complete, and evict only settled buffers.\n  const cache = new Map();\n  const pending = new Map();\n  const verified = new Set();\n  const page = async i => {\n    if (cache.has(i)) return cache.get(i);\n    if (pending.has(i)) return pending.get(i);\n    const [stored, size, compressed] = pages[i];\n    const task = decrypt(params(header, i + 1, size, compressed), bytes.subarray(offsets[i], offsets[i] + stored))\n      .then(data => {\n        const plain = compressed ? inflatePage(data, size) : data;\n        verified.add(i);\n        if (cache.size >= 4) cache.delete(cache.keys().next().value);\n        cache.set(i, plain);\n        return plain;\n      });\n    pending.set(i, task);\n    try {\n      return await task;\n    } finally {\n      pending.delete(i);\n    }\n  };\n\n  const read = async ({offset, size}) => {\n    const result = new Uint8Array(size);\n    for (let written = 0; written < size;) {\n      const position = offset + written;\n      const data = await page(Math.floor(position / PAGE));\n      const start = position % PAGE;\n      const count = Math.min(size - written, data.length - start);\n      result.set(data.subarray(start, start + count), written);\n      written += count;\n    }\n    return result;\n  };\n\n  // sb3.deserialize and the VM's font manager only need file().async().\n  // Never write an intermediate ZIP or share mutable bytes between sprites.\n  return {\n    file (name) {\n      const item = objects.get(name);\n      if (!item) return null;\n      return {\n        async: async type => {\n          const data = await read(item);\n          return type === 'string' ? new TextDecoder().decode(data) : data;\n        }\n      };\n    },\n    async verify () {\n      // Verify each page before invoking VM code. Discard the temporary\n      // buffers as we go, even for formats the current VM does not request.\n      for (let i = 0; i < pages.length; i++) {\n        if (!verified.has(i)) await page(i);\n      }\n    }\n  };\n};\n\nmodule.exports = {openContainer, getCrypto, params, MAGIC, HEADER, TAG, PAGE, MAX_INDEX, MAX_BYTES};\n");
+    }
 
     // Determine pkg target based on user selection
     let pkgTarget;
@@ -11413,10 +11569,12 @@ class Packager extends _common_event_target__WEBPACK_IMPORTED_MODULE_0__["EventT
       scripts: {
         'build': 'pkg .'
       },
-      dependencies: _objectSpread(_objectSpread({
+      dependencies: _objectSpread(_objectSpread(_objectSpread({
         'scratch-vm': 'github:02engine/scratch-vm#a1f3a7dc894466d9b669397f2e1872e86c73935e'
       }, compiled ? {
         '@turbowarp/jszip': '3.12.0'
+      } : {}), release ? {
+        pako: '1.0.11'
       } : {}), {}, {
         '@turbowarp/scratch-storage': '^0.0.202505311821',
         'jsdom': '^24.0.0',
@@ -11430,7 +11588,7 @@ class Packager extends _common_event_target__WEBPACK_IMPORTED_MODULE_0__["EventT
     zip.file('package.json', JSON.stringify(packageJson, null, 2));
 
     // Create main.js with CLI API and scratch-vm integration
-    const mainJS = "#!/usr/bin/env node\nconst fs = require('fs');\nconst path = require('path');\nconst readline = require('readline');\nconst VirtualMachine = require('scratch-vm');\n\n// Create readline interface for user input\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\n// Parse command line arguments\nconst parseArgs = () => {\n  const args = process.argv.slice(2);\n  const parsed = {};\n  for (let i = 0; i < args.length; i++) {\n    if (args[i].startsWith('--')) {\n      const key = args[i].slice(2);\n      if (i + 1 < args.length && !args[i + 1].startsWith('--')) {\n        parsed[key] = args[i + 1];\n        i++;\n      } else {\n        parsed[key] = true;\n      }\n    }\n  }\n  return parsed;\n};\n\nconst commandLineArgs = parseArgs();\n\n// CLI API\nconst cli = {\n  log: (...args) => {\n    console.log(...args);\n  },\n  error: (...args) => {\n    console.error('[CLI ERROR]', ...args);\n  },\n  warn: (...args) => {\n    console.warn('[CLI WARNING]', ...args);\n  },\n  info: (...args) => {\n    console.info('[CLI INFO]', ...args);\n  },\n  exit: (code) => {\n    console.log('[CLI] Exiting with code:', code || 0);\n    rl.close();\n    process.exit(code || 0);\n  },\n  getArgs: () => {\n    return commandLineArgs;\n  },\n  getArg: (key) => {\n    return commandLineArgs[key];\n  }\n};\n\n// Expose CLI API globally for Scratch projects\nglobal.cli = cli;\n\n// Wait for all threads to complete\nconst waitForCompletion = (vm) => {\n  return new Promise((resolve) => {\n    const checkInterval = setInterval(() => {\n      const activeThreads = vm.runtime.threads.filter(thread => !thread.updateMonitor);\n      if (activeThreads.length === 0) {\n        clearInterval(checkInterval);\n        vm.stopAll();\n        vm.quit();\n        rl.close();\n        resolve();\n      }\n    }, 100);\n  });\n};\n\nasync function runProject() {\n  // Initialize VM\n  const vm = new VirtualMachine();\n\n  // Listen to Scratch events\n  vm.runtime.on('SAY', (target, type, text) => {\n    cli.log(`${text}`);\n  });\n\n  vm.runtime.on('QUESTION', (question) => {\n    // Green flag and stop emit null to dismiss the current prompt.\n    if (question === null) return;\n    rl.question(String(question), (answer) => {\n      vm.runtime.emit('ANSWER', answer);\n    });\n  });\n\n  // Load project\n  ".concat(compiled ? "\n  const Storage = require('@turbowarp/scratch-storage');\n  vm.attachStorage(new Storage());\n  const read = name => fs.readFileSync(path.join(__dirname, name));\n  ".concat(release ? "await require('./zero-runtime')(vm, read('release.o2'));" : "\n  const archive = await require('@turbowarp/jszip').loadAsync(read('project.zip'));\n  await vm.loadCompiledProject(JSON.parse(read('compiled-project.json').toString('utf8')), archive);", "\n  ") : "await vm.loadProject(Buffer.from('".concat(Buffer.from(this.project.arrayBuffer).toString('base64'), "', 'base64'));"), "\n\n  // Start VM and trigger green flag\n  vm.start();\n  vm.greenFlag();\n\n  // Wait for all threads to complete\n  await waitForCompletion(vm);\n}\n\nrunProject().catch(err => {\n  cli.error('Execution failed:', err);\n  rl.close();\n  cli.exit(1);\n});\n");
+    const mainJS = "#!/usr/bin/env node\nconst fs = require('fs');\nconst path = require('path');\nconst readline = require('readline');\nconst VirtualMachine = require('scratch-vm');\n\n// Create readline interface for user input\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\n// Parse command line arguments\nconst parseArgs = () => {\n  const args = process.argv.slice(2);\n  const parsed = {};\n  for (let i = 0; i < args.length; i++) {\n    if (args[i].startsWith('--')) {\n      const key = args[i].slice(2);\n      if (i + 1 < args.length && !args[i + 1].startsWith('--')) {\n        parsed[key] = args[i + 1];\n        i++;\n      } else {\n        parsed[key] = true;\n      }\n    }\n  }\n  return parsed;\n};\n\nconst commandLineArgs = parseArgs();\n\n// CLI API\nconst cli = {\n  log: (...args) => {\n    console.log(...args);\n  },\n  error: (...args) => {\n    console.error('[CLI ERROR]', ...args);\n  },\n  warn: (...args) => {\n    console.warn('[CLI WARNING]', ...args);\n  },\n  info: (...args) => {\n    console.info('[CLI INFO]', ...args);\n  },\n  exit: (code) => {\n    console.log('[CLI] Exiting with code:', code || 0);\n    rl.close();\n    process.exit(code || 0);\n  },\n  getArgs: () => {\n    return commandLineArgs;\n  },\n  getArg: (key) => {\n    return commandLineArgs[key];\n  }\n};\n\n// Expose CLI API globally for Scratch projects\nglobal.cli = cli;\n\n// Wait for all threads to complete\nconst waitForCompletion = (vm) => {\n  return new Promise((resolve) => {\n    const checkInterval = setInterval(() => {\n      const activeThreads = vm.runtime.threads.filter(thread => !thread.updateMonitor);\n      if (activeThreads.length === 0) {\n        clearInterval(checkInterval);\n        vm.stopAll();\n        vm.quit();\n        rl.close();\n        resolve();\n      }\n    }, 100);\n  });\n};\n\nasync function runProject() {\n  // Initialize VM\n  const vm = new VirtualMachine();\n\n  // Listen to Scratch events\n  vm.runtime.on('SAY', (target, type, text) => {\n    cli.log(`${text}`);\n  });\n\n  vm.runtime.on('QUESTION', (question) => {\n    // Green flag and stop emit null to dismiss the current prompt.\n    if (question === null) return;\n    rl.question(String(question), (answer) => {\n      vm.runtime.emit('ANSWER', answer);\n    });\n  });\n\n  // Load project\n  ".concat(compiled ? "\n  const Storage = require('@turbowarp/scratch-storage');\n  vm.attachStorage(new Storage());\n  const read = name => fs.readFileSync(path.join(__dirname, name));\n  ".concat(release ? "if (!globalThis.crypto) globalThis.crypto = require('crypto').webcrypto;\n  await require('./zero-runtime')(vm, read('release.o2'), new Uint8Array([".concat(this._releaseKey, "]));") : "\n  const archive = await require('@turbowarp/jszip').loadAsync(read('project.zip'));\n  await vm.loadCompiledProject(JSON.parse(read('compiled-project.json').toString('utf8')), archive);", "\n  ") : "await vm.loadProject(Buffer.from('".concat(Buffer.from(this.project.arrayBuffer).toString('base64'), "', 'base64'));"), "\n\n  // Start VM and trigger green flag\n  vm.start();\n  vm.greenFlag();\n\n  // Wait for all threads to complete\n  await waitForCompletion(vm);\n}\n\nrunProject().catch(err => {\n  cli.error('Execution failed:', err);\n  rl.close();\n  cli.exit(1);\n});\n");
     zip.file('main.js', mainJS);
 
     // Add README
@@ -11681,11 +11839,12 @@ class Packager extends _common_event_target__WEBPACK_IMPORTED_MODULE_0__["EventT
           if (this.options.compiler.zeroBreach) {
             const {
               compileRelease
-            } = await Promise.all(/*! import() | zero-compiler */[__webpack_require__.e("vendors~headless-compiler~jszip~scratch-vm-compiler~zero-compiler"), __webpack_require__.e("vendors~headless-compiler~icns~scratch-vm-compiler~zero-compiler"), __webpack_require__.e("vendors~headless-compiler~scratch-vm-compiler~zero-compiler"), __webpack_require__.e("zero-compiler")]).then(__webpack_require__.bind(null, /*! ./zero/compiler */ "./src/packager/zero/compiler.js"));
+            } = await Promise.all(/*! import() | zero-compiler */[__webpack_require__.e("vendors~headless-compiler~jszip~scratch-vm-compiler~zero-compiler"), __webpack_require__.e("vendors~headless-compiler~icns~scratch-vm-compiler~zero-compiler"), __webpack_require__.e("vendors~headless-compiler~scratch-vm-compiler~zero-compiler"), __webpack_require__.e("vendors~icns~zero-compiler"), __webpack_require__.e("zero-compiler")]).then(__webpack_require__.bind(null, /*! ./zero/compiler */ "./src/packager/zero/compiler.js"));
             const {
               bytes,
+              keyBytes,
               report
-            } = await compileRelease(vm, JSON.parse(JSON.stringify(projectJSON)), projectArchive, this.options, await getJSZip(), () => this.ensureNotAborted(), (current, total) => this.dispatchEvent(new _common_event_target__WEBPACK_IMPORTED_MODULE_0__["CustomEvent"]('compiling-release', {
+            } = await compileRelease(vm, JSON.parse(JSON.stringify(projectJSON)), projectArchive, this.options, () => this.ensureNotAborted(), (current, total) => this.dispatchEvent(new _common_event_target__WEBPACK_IMPORTED_MODULE_0__["CustomEvent"]('compiling-release', {
               detail: {
                 current,
                 total,
@@ -11693,6 +11852,7 @@ class Packager extends _common_event_target__WEBPACK_IMPORTED_MODULE_0__["EventT
               }
             })));
             this.releaseReport = report;
+            this._releaseKey = keyBytes;
             return bytes;
           }
           const compiledProject = await vm.compileProjectFromJSON(projectJSON, projectArchive);
@@ -11986,7 +12146,10 @@ class Packager extends _common_event_target__WEBPACK_IMPORTED_MODULE_0__["EventT
     await this.loadResources();
     this.ensureNotAborted();
     const projectDataLoader = await this.generateGetProjectData();
-    const html = Object(_encode_big_string__WEBPACK_IMPORTED_MODULE_13__["default"])(_templateObject || (_templateObject = _taggedTemplateLiteral(["<!DOCTYPE html>\n<!-- Created with ", " -->\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">\n  <!-- We only include this to explicitly loosen the CSP of various packager environments. It does not provide any security. -->\n  <meta http-equiv=\"Content-Security-Policy\" content=\"default-src * 'self' 'unsafe-inline' 'unsafe-eval' data: blob:\">\n  <title>", "</title>\n  <style>\n    body {\n      color: ", ";\n      font-family: sans-serif;\n      overflow: hidden;\n      margin: 0;\n      padding: 0;\n    }\n    :root, body.is-fullscreen {\n      background-color: ", ";\n    }\n    [hidden] {\n      display: none !important;\n    }\n    h1 {\n      font-weight: normal;\n    }\n    a {\n      color: inherit;\n      text-decoration: underline;\n      cursor: pointer;\n    }\n\n    #app, #loading, #error, #launch {\n      position: absolute;\n      top: 0;\n      left: 0;\n      width: 100%;\n      height: 100%;\n    }\n    .screen {\n      display: flex;\n      flex-direction: column;\n      align-items: center;\n      justify-content: center;\n      text-align: center;\n      cursor: default;\n      user-select: none;\n      -webkit-user-select: none;\n      background-color: ", ";\n    }\n    #launch {\n      background-color: rgba(0, 0, 0, 0.7);\n      cursor: pointer;\n    }\n    .green-flag {\n      width: 80px;\n      height: 80px;\n      padding: 16px;\n      border-radius: 100%;\n      background: rgba(255, 255, 255, 0.75);\n      border: 3px solid hsla(0, 100%, 100%, 1);\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      box-sizing: border-box;\n    }\n    #loading {\n      ", "\n    }\n    .progress-bar-outer {\n      border: 1px solid currentColor;\n      height: 10px;\n      width: 200px;\n      max-width: 200px;\n    }\n    .progress-bar-inner {\n      height: 100%;\n      width: 0;\n      background-color: currentColor;\n    }\n    .loading-text, noscript {\n      font-weight: normal;\n      font-size: 36px;\n      margin: 0 0 16px;\n    }\n    .loading-image {\n      margin: 0 0 16px;\n    }\n    #error-message, #error-stack {\n      font-family: monospace;\n      max-width: 600px;\n      white-space: pre-wrap;\n      user-select: text;\n      -webkit-user-select: text;\n    }\n    #error-stack {\n      text-align: left;\n      max-height: 200px;\n      overflow: auto;\n    }\n    .control-button {\n      width: 2rem;\n      height: 2rem;\n      padding: 0.375rem;\n      margin-top: 0.5rem;\n      margin-bottom: 0.5rem;\n      user-select: none;\n      -webkit-user-select: none;\n      cursor: pointer;\n      border: 0;\n      border-radius: 4px;\n    }\n    .control-button-highlight:hover {\n      background: ", "26;\n    }\n    .control-button-highlight.active {\n      background: ", "59;\n    }\n    .fullscreen-button {\n      background: white;\n    }\n    .standalone-fullscreen-button {\n      position: absolute;\n      top: 0;\n      right: 0;\n      background-color: rgba(0, 0, 0, 0.5);\n      border-radius: 0 0 0 4px;\n      padding: 4px;\n      cursor: pointer;\n    }\n    .sc-canvas {\n      cursor: ", ";\n    }\n    .sc-monitor-root[data-opcode^=\"data_\"] .sc-monitor-value-color {\n      background-color: ", ";\n    }\n    .sc-monitor-row-value-outer {\n      background-color: ", ";\n    }\n    .sc-monitor-row-value-editing .sc-monitor-row-value-outer {\n      background-color: ", ";\n    }\n    ", "\n  </style>\n  <meta name=\"theme-color\" content=\"", "\">\n  ", "\n</head>\n<body>\n  <div id=\"app\"></div>\n\n  <div id=\"launch\" class=\"screen\" hidden title=\"Click to start\">\n    <div class=\"green-flag\">\n      <svg viewBox=\"0 0 16.63 17.5\" width=\"42\" height=\"44\">\n        <defs><style>.cls-1,.cls-2{fill:#4cbf56;stroke:#45993d;stroke-linecap:round;stroke-linejoin:round;}.cls-2{stroke-width:1.5px;}</style></defs>\n        <path class=\"cls-1\" d=\"M.75,2A6.44,6.44,0,0,1,8.44,2h0a6.44,6.44,0,0,0,7.69,0V12.4a6.44,6.44,0,0,1-7.69,0h0a6.44,6.44,0,0,0-7.69,0\"/>\n        <line class=\"cls-2\" x1=\"0.75\" y1=\"16.75\" x2=\"0.75\" y2=\"0.75\"/>\n      </svg>\n    </div>\n  </div>\n\n  <div id=\"loading\" class=\"screen\">\n    <noscript>Enable JavaScript</noscript>\n    ", "\n    ", "\n    ", "\n  </div>\n\n  <div id=\"error\" class=\"screen\" hidden>\n    <h1>Error</h1>\n    <details>\n      <summary id=\"error-message\"></summary>\n      <p id=\"error-stack\"></p>\n    </details>\n  </div>\n\n  ", "\n  ", "\n  <script>", "</script>\n</body>\n</html>\n"])), _brand__WEBPACK_IMPORTED_MODULE_9__["WEBSITE"], Object(_common_escape_xml__WEBPACK_IMPORTED_MODULE_2__["default"])(this.options.app.windowTitle), this.options.appearance.foreground, this.options.appearance.background, this.options.appearance.background, this.options.loadingScreen.image && this.options.loadingScreen.imageMode === 'stretch' ? "background-image: url(".concat(await _adapter__WEBPACK_IMPORTED_MODULE_12__["Adapter"].readAsURL(this.options.loadingScreen.image, 'stretched loading screen'), ");\n      background-repeat: no-repeat;\n      background-size: contain;\n      background-position: center;") : '', this.options.appearance.accent, this.options.appearance.accent, await this.generateCursor(), this.options.monitors.variableColor, this.options.monitors.listColor, Object(_colors__WEBPACK_IMPORTED_MODULE_11__["darken"])(this.options.monitors.listColor), this.options.custom.css, this.options.appearance.background, await this.generateFavicon(), this.options.loadingScreen.text ? "<h1 class=\"loading-text\">".concat(Object(_common_escape_xml__WEBPACK_IMPORTED_MODULE_2__["default"])(this.options.loadingScreen.text), "</h1>") : '', this.options.loadingScreen.image && this.options.loadingScreen.imageMode === 'normal' ? "<div class=\"loading-image\"><img src=\"".concat(await _adapter__WEBPACK_IMPORTED_MODULE_12__["Adapter"].readAsURL(this.options.loadingScreen.image, 'loading-screen'), "\"></div>") : '', this.options.loadingScreen.progressBar ? '<div class="progress-bar-outer"><div class="progress-bar-inner" id="loading-inner"></div></div>' : '', this.options.target === 'html' ? "<script>".concat(this.script, "</script>") : '<script src="script.js"></script>', projectDataLoader.leadingHTML || '', removeUnnecessaryEmptyLines("\n    (".concat(this.options.compiler.zeroBreach ? 'async ' : '', "() => {\n    const appElement = document.getElementById('app');\n    const launchScreen = document.getElementById('launch');\n    const loadingScreen = document.getElementById('loading');\n    const loadingInner = document.getElementById('loading-inner');\n    const errorScreen = document.getElementById('error');\n    const errorScreenMessage = document.getElementById('error-message');\n    const errorScreenStack = document.getElementById('error-stack');\n\n    const handleError = (error) => {\n      console.error(error);\n      if (!errorScreen.hidden) return;\n      errorScreen.hidden = false;\n      errorScreenMessage.textContent = '' + error;\n      let debug = error && error.stack || 'no stack';\n      debug += '\\nUser agent: ' + navigator.userAgent;\n      errorScreenStack.textContent = debug;\n    };\n    const setProgress = (progress) => {\n      if (loadingInner) loadingInner.style.width = progress * 100 + '%';\n    };\n    const interpolate = (a, b, t) => a + t * (b - a);\n    let scaffolding;\n    let vm;\n    let getProjectData;\n\n    try {\n      setProgress(").concat(PROGRESS_LOADED_SCRIPTS, ");\n\n      scaffolding = new Scaffolding.Scaffolding();\n      scaffolding.width = ").concat(this.options.stageWidth, ";\n      scaffolding.height = ").concat(this.options.stageHeight, ";\n      scaffolding.resizeMode = ").concat(JSON.stringify(this.options.resizeMode), ";\n      scaffolding.editableLists = ").concat(this.options.monitors.editableLists, ";\n      scaffolding.usePackagedRuntime = ").concat(this.options.packagedRuntime, ";\n      scaffolding.setup();\n      scaffolding.appendTo(appElement);\n\n      vm = scaffolding.vm;\n      ").concat(this.options.extensionsPrivateScratchContext ? "" : "\n      window.scaffolding = scaffolding;\n      window.vm = scaffolding.vm;\n      window.Scratch = {\n        vm,\n        renderer: vm.renderer,\n        audioEngine: vm.runtime.audioEngine,\n        bitmapAdapter: vm.runtime.v2BitmapAdapter,\n        videoProvider: vm.runtime.ioDevices.video.provider\n      };", "\n\n      scaffolding.setUsername(").concat(JSON.stringify(this.options.username), ".replace(/#/g, () => Math.floor(Math.random() * 10)));\n      scaffolding.setAccentColor(").concat(JSON.stringify(this.options.appearance.accent), ");\n\n      try {\n        ").concat(this.options.cloudVariables.mode === 'ws' ? "scaffolding.addCloudProvider(".concat(this.makeWebSocketProvider(), ")") : this.options.cloudVariables.mode === 'local' ? "scaffolding.addCloudProvider(".concat(this.makeLocalStorageProvider(), ")") : this.options.cloudVariables.mode === 'custom' ? this.makeCustomProvider() : '', ";\n      } catch (error) {\n        console.error(error);\n      }\n\n      ").concat(this.options.controls.greenFlag.enabled ? "\n      const greenFlagButton = document.createElement('img');\n      greenFlagButton.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16.63 17.5\"><path d=\"M.75 2a6.44 6.44 0 017.69 0h0a6.44 6.44 0 007.69 0v10.4a6.44 6.44 0 01-7.69 0h0a6.44 6.44 0 00-7.69 0\" fill=\"#4cbf56\" stroke=\"#45993d\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path stroke-width=\"1.5\" fill=\"#4cbf56\" stroke=\"#45993d\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M.75 16.75v-16\"/></svg>');\n      greenFlagButton.className = 'control-button control-button-highlight green-flag-button';\n      greenFlagButton.draggable = false;\n      greenFlagButton.addEventListener('click', () => {\n        scaffolding.greenFlag();\n      });\n      scaffolding.addEventListener('PROJECT_RUN_START', () => {\n        greenFlagButton.classList.add('active');\n      });\n      scaffolding.addEventListener('PROJECT_RUN_STOP', () => {\n        greenFlagButton.classList.remove('active');\n      });\n      scaffolding.addControlButton({\n        element: greenFlagButton,\n        where: 'top-left'\n      });" : '', "\n\n      ").concat(this.options.controls.pause.enabled ? "\n      const pauseButton = document.createElement('img');\n      pauseButton.className = 'control-button control-button-highlight pause-button';\n      pauseButton.draggable = false;\n      let isPaused = false;\n      pauseButton.addEventListener('click', () => {\n        vm.setPaused(!isPaused);\n      });\n      const updatePause = () => {\n        if (isPaused) {\n          pauseButton.src = 'data:image/svg+xml,' + encodeURIComponent('<svg width=\"16\" height=\"16\" viewBox=\"0 0 4.2333332 4.2333335\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m3.95163484 2.02835365-1.66643921.9621191-1.66643913.96211911V.10411543l1.66643922.9621191z\" fill=\"#ffae00\"/></svg>');\n        } else {\n          pauseButton.src = 'data:image/svg+xml,' + encodeURIComponent('<svg width=\"16\" height=\"16\" viewBox=\"0 0 4.2333332 4.2333335\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"#ffae00\"><path d=\"M.389.19239126h1.2631972v3.8485508H.389zM2.5810001.19239126h1.2631972v3.8485508H2.5810001z\"/></g></svg>');\n        }\n      };\n      vm.runtime.on('RUNTIME_PAUSED', () => {\n        isPaused = true;\n        updatePause();\n      });\n      vm.runtime.on('RUNTIME_UNPAUSED', () => {\n        isPaused = false;\n        updatePause();\n      });\n      updatePause();\n      scaffolding.addControlButton({\n        element: pauseButton,\n        where: 'top-left'\n      });" : '', "\n\n      ").concat(this.options.controls.stopAll.enabled ? "\n      const stopAllButton = document.createElement('img');\n      stopAllButton.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 14 14\"><path fill=\"#ec5959\" stroke=\"#b84848\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"10\" d=\"M4.3.5h5.4l3.8 3.8v5.4l-3.8 3.8H4.3L.5 9.7V4.3z\"/></svg>');\n      stopAllButton.className = 'control-button control-button-highlight stop-all-button';\n      stopAllButton.draggable = false;\n      stopAllButton.addEventListener('click', () => {\n        scaffolding.stopAll();\n      });\n      scaffolding.addControlButton({\n        element: stopAllButton,\n        where: 'top-left'\n      });" : '', "\n\n      ").concat(this.options.controls.fullscreen.enabled ? "\n      if (document.fullscreenEnabled || document.webkitFullscreenEnabled) {\n        let isFullScreen = !!(document.fullscreenElement || document.webkitFullscreenElement);\n        const fullscreenButton = document.createElement('img');\n        fullscreenButton.draggable = false;\n        fullscreenButton.className = 'control-button fullscreen-button';\n        fullscreenButton.addEventListener('click', () => {\n          if (isFullScreen) {\n            if (document.exitFullscreen) {\n              document.exitFullscreen();\n            } else if (document.webkitExitFullscreen) {\n              document.webkitExitFullscreen();\n            }\n          } else {\n            if (document.body.requestFullscreen) {\n              document.body.requestFullscreen();\n            } else if (document.body.webkitRequestFullscreen) {\n              document.body.webkitRequestFullscreen();\n            }\n          }\n        });\n        const otherControlsExist = ".concat(this.options.controls.greenFlag.enabled || this.options.controls.stopAll.enabled, ";\n        const fillColor = otherControlsExist ? '#575E75' : '").concat(this.options.appearance.foreground, "';\n        const updateFullScreen = () => {\n          isFullScreen = !!(document.fullscreenElement || document.webkitFullscreenElement);\n          document.body.classList.toggle('is-fullscreen', isFullScreen);\n          if (isFullScreen) {\n            fullscreenButton.src = 'data:image/svg+xml,' + encodeURIComponent('<svg width=\"20\" height=\"20\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"' + fillColor + '\" fill-rule=\"evenodd\"><path d=\"M12.662 3.65l.89.891 3.133-2.374a.815.815 0 011.15.165.819.819 0 010 .986L15.467 6.46l.867.871c.25.25.072.664-.269.664L12.388 8A.397.397 0 0112 7.611V3.92c0-.341.418-.514.662-.27M7.338 16.35l-.89-.89-3.133 2.374a.817.817 0 01-1.15-.166.819.819 0 010-.985l2.37-3.143-.87-.871a.387.387 0 01.27-.664L7.612 12a.397.397 0 01.388.389v3.692a.387.387 0 01-.662.27M7.338 3.65l-.89.891-3.133-2.374a.815.815 0 00-1.15.165.819.819 0 000 .986l2.37 3.142-.87.871a.387.387 0 00.27.664L7.612 8A.397.397 0 008 7.611V3.92a.387.387 0 00-.662-.27M12.662 16.35l.89-.89 3.133 2.374a.817.817 0 001.15-.166.819.819 0 000-.985l-2.368-3.143.867-.871a.387.387 0 00-.269-.664L12.388 12a.397.397 0 00-.388.389v3.692c0 .342.418.514.662.27\"/></g></svg>');\n          } else {\n            fullscreenButton.src = 'data:image/svg+xml,' + encodeURIComponent('<svg width=\"20\" height=\"20\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"' + fillColor + '\" fill-rule=\"evenodd\"><path d=\"M16.338 7.35l-.89-.891-3.133 2.374a.815.815 0 01-1.15-.165.819.819 0 010-.986l2.368-3.142-.867-.871a.387.387 0 01.269-.664L16.612 3a.397.397 0 01.388.389V7.08a.387.387 0 01-.662.27M3.662 12.65l.89.89 3.133-2.374a.817.817 0 011.15.166.819.819 0 010 .985l-2.37 3.143.87.871c.248.25.071.664-.27.664L3.388 17A.397.397 0 013 16.611V12.92c0-.342.418-.514.662-.27M3.662 7.35l.89-.891 3.133 2.374a.815.815 0 001.15-.165.819.819 0 000-.986L6.465 4.54l.87-.871a.387.387 0 00-.27-.664L3.388 3A.397.397 0 003 3.389V7.08c0 .341.418.514.662.27M16.338 12.65l-.89.89-3.133-2.374a.817.817 0 00-1.15.166.819.819 0 000 .985l2.368 3.143-.867.871a.387.387 0 00.269.664l3.677.005a.397.397 0 00.388-.389V12.92a.387.387 0 00-.662-.27\"/></g></svg>');\n          }\n        };\n        updateFullScreen();\n        document.addEventListener('fullscreenchange', updateFullScreen);\n        document.addEventListener('webkitfullscreenchange', updateFullScreen);\n        if (otherControlsExist) {\n          fullscreenButton.className = 'control-button fullscreen-button';\n          scaffolding.addControlButton({\n            element: fullscreenButton,\n            where: 'top-right'\n          });\n        } else {\n          fullscreenButton.className = 'standalone-fullscreen-button';\n          document.body.appendChild(fullscreenButton);\n        }\n      }") : '', "\n\n      vm.setTurboMode(").concat(this.options.turbo, ");\n      if (vm.setInterpolation) vm.setInterpolation(").concat(this.options.interpolation, ");\n      if (vm.setFramerate) vm.setFramerate(").concat(this.options.framerate, ");\n      if (vm.renderer.setUseHighQualityRender) vm.renderer.setUseHighQualityRender(").concat(this.options.highQualityPen, ");\n      if (vm.setRuntimeOptions) vm.setRuntimeOptions({\n        fencing: ").concat(this.options.fencing, ",\n        miscLimits: ").concat(this.options.miscLimits, ",\n        maxClones: ").concat(this.options.maxClones, ",\n      });\n      if (vm.setCompilerOptions) vm.setCompilerOptions({\n        enabled: ").concat(this.options.compiler.enabled, ",\n        warpTimer: ").concat(this.options.compiler.warpTimer, "\n      });\n      if (vm.renderer.setMaxTextureDimension) vm.renderer.setMaxTextureDimension(").concat(this.options.maxTextureDimension, ");\n\n      // enforcePrivacy threat model only makes sense in the editor\n      if (vm.runtime.setEnforcePrivacy) vm.runtime.setEnforcePrivacy(false);\n\n      if (typeof ScaffoldingAddons !== 'undefined') {\n        ScaffoldingAddons.run(scaffolding, ").concat(JSON.stringify(this.getAddonOptions()), ");\n      }\n\n      scaffolding.setExtensionSecurityManager({\n        getSandboxMode: () => 'unsandboxed',\n        canLoadExtensionFromProject: () => true,\n        usePrivateUnsandboxedExtensionAPI: () => ").concat(this.options.extensionsPrivateScratchContext, "\n      });\n      for (const extension of ").concat(JSON.stringify(await this.generateExtensionURLs()), ") {\n        ").concat(this.options.compiler.zeroBreach ? 'await ' : '', "vm.extensionManager.loadExtensionURL(extension);\n      }\n\n      ").concat(this.options.closeWhenStopped ? "\n      vm.runtime.on('PROJECT_RUN_STOP', () => {\n        if (!vm.isPaused || !vm.isPaused()) {\n          window.close();\n        }\n      });" : '', "\n\n      ").concat(this.options.target.startsWith('nwjs-') ? "\n      if (typeof nw !== 'undefined') {\n        const win = nw.Window.get();\n        win.on('new-win-policy', (frame, url, policy) => {\n          policy.ignore();\n          nw.Shell.openExternal(url);\n        });\n        win.on('navigation', (frame, url, policy) => {\n          policy.ignore();\n          nw.Shell.openExternal(url);\n        });\n        document.addEventListener('keydown', (e) => {\n          if (e.key === 'Escape' && document.fullscreenElement) {\n            document.exitFullscreen();\n          }\n        });\n      }" : '', "\n      ").concat(this.options.custom.js ? "\n      try {\n        ".concat(this.options.custom.js, "\n      } catch (e) {\n        handleError(e);\n      }") : '', "\n      ").concat(projectDataLoader.inlineCode, "\n      const run = async () => {\n        const projectData = await getProjectData();\n        await scaffolding.").concat(this.options.compiler.zeroBreach ? 'loadRelease' : this.options.compiler.compiledProject ? 'loadCompiledProject' : 'loadProject', "(projectData);\n        setProgress(1);\n        loadingScreen.hidden = true;\n        if (").concat(this.options.autoplay, ") {\n          scaffolding.start();\n        } else {\n          launchScreen.hidden = false;\n          launchScreen.addEventListener('click', () => {\n            launchScreen.hidden = true;\n            scaffolding.start();\n          });\n          launchScreen.focus();\n        }\n      };\n      run().catch(handleError);\n    } catch (e) {\n      handleError(e);\n    }\n    })();\n  ")));
+    // Multi-file and CLI exports also need the matching offline launcher key
+    // before generating their entry point. Never include it in the report.
+    if (this.options.compiler.zeroBreach) await this.getCompiledProjectData();
+    const html = Object(_encode_big_string__WEBPACK_IMPORTED_MODULE_13__["default"])(_templateObject || (_templateObject = _taggedTemplateLiteral(["<!DOCTYPE html>\n<!-- Created with ", " -->\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">\n  <!-- We only include this to explicitly loosen the CSP of various packager environments. It does not provide any security. -->\n  <meta http-equiv=\"Content-Security-Policy\" content=\"default-src * 'self' 'unsafe-inline' 'unsafe-eval' data: blob:\">\n  <title>", "</title>\n  <style>\n    body {\n      color: ", ";\n      font-family: sans-serif;\n      overflow: hidden;\n      margin: 0;\n      padding: 0;\n    }\n    :root, body.is-fullscreen {\n      background-color: ", ";\n    }\n    [hidden] {\n      display: none !important;\n    }\n    h1 {\n      font-weight: normal;\n    }\n    a {\n      color: inherit;\n      text-decoration: underline;\n      cursor: pointer;\n    }\n\n    #app, #loading, #error, #launch {\n      position: absolute;\n      top: 0;\n      left: 0;\n      width: 100%;\n      height: 100%;\n    }\n    .screen {\n      display: flex;\n      flex-direction: column;\n      align-items: center;\n      justify-content: center;\n      text-align: center;\n      cursor: default;\n      user-select: none;\n      -webkit-user-select: none;\n      background-color: ", ";\n    }\n    #launch {\n      background-color: rgba(0, 0, 0, 0.7);\n      cursor: pointer;\n    }\n    .green-flag {\n      width: 80px;\n      height: 80px;\n      padding: 16px;\n      border-radius: 100%;\n      background: rgba(255, 255, 255, 0.75);\n      border: 3px solid hsla(0, 100%, 100%, 1);\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      box-sizing: border-box;\n    }\n    #loading {\n      ", "\n    }\n    .progress-bar-outer {\n      border: 1px solid currentColor;\n      height: 10px;\n      width: 200px;\n      max-width: 200px;\n    }\n    .progress-bar-inner {\n      height: 100%;\n      width: 0;\n      background-color: currentColor;\n    }\n    .loading-text, noscript {\n      font-weight: normal;\n      font-size: 36px;\n      margin: 0 0 16px;\n    }\n    .loading-image {\n      margin: 0 0 16px;\n    }\n    #error-message, #error-stack {\n      font-family: monospace;\n      max-width: 600px;\n      white-space: pre-wrap;\n      user-select: text;\n      -webkit-user-select: text;\n    }\n    #error-stack {\n      text-align: left;\n      max-height: 200px;\n      overflow: auto;\n    }\n    .control-button {\n      width: 2rem;\n      height: 2rem;\n      padding: 0.375rem;\n      margin-top: 0.5rem;\n      margin-bottom: 0.5rem;\n      user-select: none;\n      -webkit-user-select: none;\n      cursor: pointer;\n      border: 0;\n      border-radius: 4px;\n    }\n    .control-button-highlight:hover {\n      background: ", "26;\n    }\n    .control-button-highlight.active {\n      background: ", "59;\n    }\n    .fullscreen-button {\n      background: white;\n    }\n    .standalone-fullscreen-button {\n      position: absolute;\n      top: 0;\n      right: 0;\n      background-color: rgba(0, 0, 0, 0.5);\n      border-radius: 0 0 0 4px;\n      padding: 4px;\n      cursor: pointer;\n    }\n    .sc-canvas {\n      cursor: ", ";\n    }\n    .sc-monitor-root[data-opcode^=\"data_\"] .sc-monitor-value-color {\n      background-color: ", ";\n    }\n    .sc-monitor-row-value-outer {\n      background-color: ", ";\n    }\n    .sc-monitor-row-value-editing .sc-monitor-row-value-outer {\n      background-color: ", ";\n    }\n    ", "\n  </style>\n  <meta name=\"theme-color\" content=\"", "\">\n  ", "\n</head>\n<body>\n  <div id=\"app\"></div>\n\n  <div id=\"launch\" class=\"screen\" hidden title=\"Click to start\">\n    <div class=\"green-flag\">\n      <svg viewBox=\"0 0 16.63 17.5\" width=\"42\" height=\"44\">\n        <defs><style>.cls-1,.cls-2{fill:#4cbf56;stroke:#45993d;stroke-linecap:round;stroke-linejoin:round;}.cls-2{stroke-width:1.5px;}</style></defs>\n        <path class=\"cls-1\" d=\"M.75,2A6.44,6.44,0,0,1,8.44,2h0a6.44,6.44,0,0,0,7.69,0V12.4a6.44,6.44,0,0,1-7.69,0h0a6.44,6.44,0,0,0-7.69,0\"/>\n        <line class=\"cls-2\" x1=\"0.75\" y1=\"16.75\" x2=\"0.75\" y2=\"0.75\"/>\n      </svg>\n    </div>\n  </div>\n\n  <div id=\"loading\" class=\"screen\">\n    <noscript>Enable JavaScript</noscript>\n    ", "\n    ", "\n    ", "\n  </div>\n\n  <div id=\"error\" class=\"screen\" hidden>\n    <h1>Error</h1>\n    <details>\n      <summary id=\"error-message\"></summary>\n      <p id=\"error-stack\"></p>\n    </details>\n  </div>\n\n  ", "\n  ", "\n  <script>", "</script>\n</body>\n</html>\n"])), _brand__WEBPACK_IMPORTED_MODULE_9__["WEBSITE"], Object(_common_escape_xml__WEBPACK_IMPORTED_MODULE_2__["default"])(this.options.app.windowTitle), this.options.appearance.foreground, this.options.appearance.background, this.options.appearance.background, this.options.loadingScreen.image && this.options.loadingScreen.imageMode === 'stretch' ? "background-image: url(".concat(await _adapter__WEBPACK_IMPORTED_MODULE_12__["Adapter"].readAsURL(this.options.loadingScreen.image, 'stretched loading screen'), ");\n      background-repeat: no-repeat;\n      background-size: contain;\n      background-position: center;") : '', this.options.appearance.accent, this.options.appearance.accent, await this.generateCursor(), this.options.monitors.variableColor, this.options.monitors.listColor, Object(_colors__WEBPACK_IMPORTED_MODULE_11__["darken"])(this.options.monitors.listColor), this.options.custom.css, this.options.appearance.background, await this.generateFavicon(), this.options.loadingScreen.text ? "<h1 class=\"loading-text\">".concat(Object(_common_escape_xml__WEBPACK_IMPORTED_MODULE_2__["default"])(this.options.loadingScreen.text), "</h1>") : '', this.options.loadingScreen.image && this.options.loadingScreen.imageMode === 'normal' ? "<div class=\"loading-image\"><img src=\"".concat(await _adapter__WEBPACK_IMPORTED_MODULE_12__["Adapter"].readAsURL(this.options.loadingScreen.image, 'loading-screen'), "\"></div>") : '', this.options.loadingScreen.progressBar ? '<div class="progress-bar-outer"><div class="progress-bar-inner" id="loading-inner"></div></div>' : '', this.options.target === 'html' ? "<script>".concat(this.script, "</script>") : '<script src="script.js"></script>', projectDataLoader.leadingHTML || '', removeUnnecessaryEmptyLines("\n    (".concat(this.options.compiler.zeroBreach ? 'async ' : '', "() => {\n    const appElement = document.getElementById('app');\n    const launchScreen = document.getElementById('launch');\n    const loadingScreen = document.getElementById('loading');\n    const loadingInner = document.getElementById('loading-inner');\n    const errorScreen = document.getElementById('error');\n    const errorScreenMessage = document.getElementById('error-message');\n    const errorScreenStack = document.getElementById('error-stack');\n\n    const handleError = (error) => {\n      console.error(error);\n      if (!errorScreen.hidden) return;\n      errorScreen.hidden = false;\n      errorScreenMessage.textContent = '' + error;\n      let debug = error && error.stack || 'no stack';\n      debug += '\\nUser agent: ' + navigator.userAgent;\n      errorScreenStack.textContent = debug;\n    };\n    const setProgress = (progress) => {\n      if (loadingInner) loadingInner.style.width = progress * 100 + '%';\n    };\n    const interpolate = (a, b, t) => a + t * (b - a);\n    let scaffolding;\n    let vm;\n    let getProjectData;\n\n    try {\n      setProgress(").concat(PROGRESS_LOADED_SCRIPTS, ");\n\n      scaffolding = new Scaffolding.Scaffolding();\n      scaffolding.width = ").concat(this.options.stageWidth, ";\n      scaffolding.height = ").concat(this.options.stageHeight, ";\n      scaffolding.resizeMode = ").concat(JSON.stringify(this.options.resizeMode), ";\n      scaffolding.editableLists = ").concat(this.options.monitors.editableLists, ";\n      scaffolding.usePackagedRuntime = ").concat(this.options.packagedRuntime, ";\n      scaffolding.setup();\n      scaffolding.appendTo(appElement);\n\n      vm = scaffolding.vm;\n      ").concat(this.options.extensionsPrivateScratchContext ? "" : "\n      window.scaffolding = scaffolding;\n      window.vm = scaffolding.vm;\n      window.Scratch = {\n        vm,\n        renderer: vm.renderer,\n        audioEngine: vm.runtime.audioEngine,\n        bitmapAdapter: vm.runtime.v2BitmapAdapter,\n        videoProvider: vm.runtime.ioDevices.video.provider\n      };", "\n\n      scaffolding.setUsername(").concat(JSON.stringify(this.options.username), ".replace(/#/g, () => Math.floor(Math.random() * 10)));\n      scaffolding.setAccentColor(").concat(JSON.stringify(this.options.appearance.accent), ");\n\n      try {\n        ").concat(this.options.cloudVariables.mode === 'ws' ? "scaffolding.addCloudProvider(".concat(this.makeWebSocketProvider(), ")") : this.options.cloudVariables.mode === 'local' ? "scaffolding.addCloudProvider(".concat(this.makeLocalStorageProvider(), ")") : this.options.cloudVariables.mode === 'custom' ? this.makeCustomProvider() : '', ";\n      } catch (error) {\n        console.error(error);\n      }\n\n      ").concat(this.options.controls.greenFlag.enabled ? "\n      const greenFlagButton = document.createElement('img');\n      greenFlagButton.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16.63 17.5\"><path d=\"M.75 2a6.44 6.44 0 017.69 0h0a6.44 6.44 0 007.69 0v10.4a6.44 6.44 0 01-7.69 0h0a6.44 6.44 0 00-7.69 0\" fill=\"#4cbf56\" stroke=\"#45993d\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path stroke-width=\"1.5\" fill=\"#4cbf56\" stroke=\"#45993d\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M.75 16.75v-16\"/></svg>');\n      greenFlagButton.className = 'control-button control-button-highlight green-flag-button';\n      greenFlagButton.draggable = false;\n      greenFlagButton.addEventListener('click', () => {\n        scaffolding.greenFlag();\n      });\n      scaffolding.addEventListener('PROJECT_RUN_START', () => {\n        greenFlagButton.classList.add('active');\n      });\n      scaffolding.addEventListener('PROJECT_RUN_STOP', () => {\n        greenFlagButton.classList.remove('active');\n      });\n      scaffolding.addControlButton({\n        element: greenFlagButton,\n        where: 'top-left'\n      });" : '', "\n\n      ").concat(this.options.controls.pause.enabled ? "\n      const pauseButton = document.createElement('img');\n      pauseButton.className = 'control-button control-button-highlight pause-button';\n      pauseButton.draggable = false;\n      let isPaused = false;\n      pauseButton.addEventListener('click', () => {\n        vm.setPaused(!isPaused);\n      });\n      const updatePause = () => {\n        if (isPaused) {\n          pauseButton.src = 'data:image/svg+xml,' + encodeURIComponent('<svg width=\"16\" height=\"16\" viewBox=\"0 0 4.2333332 4.2333335\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m3.95163484 2.02835365-1.66643921.9621191-1.66643913.96211911V.10411543l1.66643922.9621191z\" fill=\"#ffae00\"/></svg>');\n        } else {\n          pauseButton.src = 'data:image/svg+xml,' + encodeURIComponent('<svg width=\"16\" height=\"16\" viewBox=\"0 0 4.2333332 4.2333335\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"#ffae00\"><path d=\"M.389.19239126h1.2631972v3.8485508H.389zM2.5810001.19239126h1.2631972v3.8485508H2.5810001z\"/></g></svg>');\n        }\n      };\n      vm.runtime.on('RUNTIME_PAUSED', () => {\n        isPaused = true;\n        updatePause();\n      });\n      vm.runtime.on('RUNTIME_UNPAUSED', () => {\n        isPaused = false;\n        updatePause();\n      });\n      updatePause();\n      scaffolding.addControlButton({\n        element: pauseButton,\n        where: 'top-left'\n      });" : '', "\n\n      ").concat(this.options.controls.stopAll.enabled ? "\n      const stopAllButton = document.createElement('img');\n      stopAllButton.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 14 14\"><path fill=\"#ec5959\" stroke=\"#b84848\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"10\" d=\"M4.3.5h5.4l3.8 3.8v5.4l-3.8 3.8H4.3L.5 9.7V4.3z\"/></svg>');\n      stopAllButton.className = 'control-button control-button-highlight stop-all-button';\n      stopAllButton.draggable = false;\n      stopAllButton.addEventListener('click', () => {\n        scaffolding.stopAll();\n      });\n      scaffolding.addControlButton({\n        element: stopAllButton,\n        where: 'top-left'\n      });" : '', "\n\n      ").concat(this.options.controls.fullscreen.enabled ? "\n      if (document.fullscreenEnabled || document.webkitFullscreenEnabled) {\n        let isFullScreen = !!(document.fullscreenElement || document.webkitFullscreenElement);\n        const fullscreenButton = document.createElement('img');\n        fullscreenButton.draggable = false;\n        fullscreenButton.className = 'control-button fullscreen-button';\n        fullscreenButton.addEventListener('click', () => {\n          if (isFullScreen) {\n            if (document.exitFullscreen) {\n              document.exitFullscreen();\n            } else if (document.webkitExitFullscreen) {\n              document.webkitExitFullscreen();\n            }\n          } else {\n            if (document.body.requestFullscreen) {\n              document.body.requestFullscreen();\n            } else if (document.body.webkitRequestFullscreen) {\n              document.body.webkitRequestFullscreen();\n            }\n          }\n        });\n        const otherControlsExist = ".concat(this.options.controls.greenFlag.enabled || this.options.controls.stopAll.enabled, ";\n        const fillColor = otherControlsExist ? '#575E75' : '").concat(this.options.appearance.foreground, "';\n        const updateFullScreen = () => {\n          isFullScreen = !!(document.fullscreenElement || document.webkitFullscreenElement);\n          document.body.classList.toggle('is-fullscreen', isFullScreen);\n          if (isFullScreen) {\n            fullscreenButton.src = 'data:image/svg+xml,' + encodeURIComponent('<svg width=\"20\" height=\"20\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"' + fillColor + '\" fill-rule=\"evenodd\"><path d=\"M12.662 3.65l.89.891 3.133-2.374a.815.815 0 011.15.165.819.819 0 010 .986L15.467 6.46l.867.871c.25.25.072.664-.269.664L12.388 8A.397.397 0 0112 7.611V3.92c0-.341.418-.514.662-.27M7.338 16.35l-.89-.89-3.133 2.374a.817.817 0 01-1.15-.166.819.819 0 010-.985l2.37-3.143-.87-.871a.387.387 0 01.27-.664L7.612 12a.397.397 0 01.388.389v3.692a.387.387 0 01-.662.27M7.338 3.65l-.89.891-3.133-2.374a.815.815 0 00-1.15.165.819.819 0 000 .986l2.37 3.142-.87.871a.387.387 0 00.27.664L7.612 8A.397.397 0 008 7.611V3.92a.387.387 0 00-.662-.27M12.662 16.35l.89-.89 3.133 2.374a.817.817 0 001.15-.166.819.819 0 000-.985l-2.368-3.143.867-.871a.387.387 0 00-.269-.664L12.388 12a.397.397 0 00-.388.389v3.692c0 .342.418.514.662.27\"/></g></svg>');\n          } else {\n            fullscreenButton.src = 'data:image/svg+xml,' + encodeURIComponent('<svg width=\"20\" height=\"20\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"' + fillColor + '\" fill-rule=\"evenodd\"><path d=\"M16.338 7.35l-.89-.891-3.133 2.374a.815.815 0 01-1.15-.165.819.819 0 010-.986l2.368-3.142-.867-.871a.387.387 0 01.269-.664L16.612 3a.397.397 0 01.388.389V7.08a.387.387 0 01-.662.27M3.662 12.65l.89.89 3.133-2.374a.817.817 0 011.15.166.819.819 0 010 .985l-2.37 3.143.87.871c.248.25.071.664-.27.664L3.388 17A.397.397 0 013 16.611V12.92c0-.342.418-.514.662-.27M3.662 7.35l.89-.891 3.133 2.374a.815.815 0 001.15-.165.819.819 0 000-.986L6.465 4.54l.87-.871a.387.387 0 00-.27-.664L3.388 3A.397.397 0 003 3.389V7.08c0 .341.418.514.662.27M16.338 12.65l-.89.89-3.133-2.374a.817.817 0 00-1.15.166.819.819 0 000 .985l2.368 3.143-.867.871a.387.387 0 00.269.664l3.677.005a.397.397 0 00.388-.389V12.92a.387.387 0 00-.662-.27\"/></g></svg>');\n          }\n        };\n        updateFullScreen();\n        document.addEventListener('fullscreenchange', updateFullScreen);\n        document.addEventListener('webkitfullscreenchange', updateFullScreen);\n        if (otherControlsExist) {\n          fullscreenButton.className = 'control-button fullscreen-button';\n          scaffolding.addControlButton({\n            element: fullscreenButton,\n            where: 'top-right'\n          });\n        } else {\n          fullscreenButton.className = 'standalone-fullscreen-button';\n          document.body.appendChild(fullscreenButton);\n        }\n      }") : '', "\n\n      vm.setTurboMode(").concat(this.options.turbo, ");\n      if (vm.setInterpolation) vm.setInterpolation(").concat(this.options.interpolation, ");\n      if (vm.setFramerate) vm.setFramerate(").concat(this.options.framerate, ");\n      if (vm.renderer.setUseHighQualityRender) vm.renderer.setUseHighQualityRender(").concat(this.options.highQualityPen, ");\n      if (vm.setRuntimeOptions) vm.setRuntimeOptions({\n        fencing: ").concat(this.options.fencing, ",\n        miscLimits: ").concat(this.options.miscLimits, ",\n        maxClones: ").concat(this.options.maxClones, ",\n      });\n      if (vm.setCompilerOptions) vm.setCompilerOptions({\n        enabled: ").concat(this.options.compiler.enabled, ",\n        warpTimer: ").concat(this.options.compiler.warpTimer, "\n      });\n      if (vm.renderer.setMaxTextureDimension) vm.renderer.setMaxTextureDimension(").concat(this.options.maxTextureDimension, ");\n\n      // enforcePrivacy threat model only makes sense in the editor\n      if (vm.runtime.setEnforcePrivacy) vm.runtime.setEnforcePrivacy(false);\n\n      if (typeof ScaffoldingAddons !== 'undefined') {\n        ScaffoldingAddons.run(scaffolding, ").concat(JSON.stringify(this.getAddonOptions()), ");\n      }\n\n      scaffolding.setExtensionSecurityManager({\n        getSandboxMode: () => 'unsandboxed',\n        canLoadExtensionFromProject: () => true,\n        usePrivateUnsandboxedExtensionAPI: () => ").concat(this.options.extensionsPrivateScratchContext, "\n      });\n      for (const extension of ").concat(JSON.stringify(await this.generateExtensionURLs()), ") {\n        ").concat(this.options.compiler.zeroBreach ? 'await ' : '', "vm.extensionManager.loadExtensionURL(extension);\n      }\n\n      ").concat(this.options.closeWhenStopped ? "\n      vm.runtime.on('PROJECT_RUN_STOP', () => {\n        if (!vm.isPaused || !vm.isPaused()) {\n          window.close();\n        }\n      });" : '', "\n\n      ").concat(this.options.target.startsWith('nwjs-') ? "\n      if (typeof nw !== 'undefined') {\n        const win = nw.Window.get();\n        win.on('new-win-policy', (frame, url, policy) => {\n          policy.ignore();\n          nw.Shell.openExternal(url);\n        });\n        win.on('navigation', (frame, url, policy) => {\n          policy.ignore();\n          nw.Shell.openExternal(url);\n        });\n        document.addEventListener('keydown', (e) => {\n          if (e.key === 'Escape' && document.fullscreenElement) {\n            document.exitFullscreen();\n          }\n        });\n      }" : '', "\n      ").concat(this.options.custom.js ? "\n      try {\n        ".concat(this.options.custom.js, "\n      } catch (e) {\n        handleError(e);\n      }") : '', "\n      ").concat(projectDataLoader.inlineCode, "\n      const run = async () => {\n        const projectData = await getProjectData();\n        await scaffolding.").concat(this.options.compiler.zeroBreach ? 'loadRelease' : this.options.compiler.compiledProject ? 'loadCompiledProject' : 'loadProject', "(projectData").concat(this.options.compiler.zeroBreach ? ", new Uint8Array([".concat(this._releaseKey, "])") : '', ");\n        setProgress(1);\n        loadingScreen.hidden = true;\n        if (").concat(this.options.autoplay, ") {\n          scaffolding.start();\n        } else {\n          launchScreen.hidden = false;\n          launchScreen.addEventListener('click', () => {\n            launchScreen.hidden = true;\n            scaffolding.start();\n          });\n          launchScreen.focus();\n        }\n      };\n      run().catch(handleError);\n    } catch (e) {\n      handleError(e);\n    }\n    })();\n  ")));
     //html=encodeBigString ` ${html} `;
 
     this.ensureNotAborted();
@@ -12124,6 +12287,9 @@ Packager.DEFAULT_OPTIONS = () => ({
     enabled: true,
     warpTimer: false,
     zeroBreach: false,
+    zeroOptimize: true,
+    zeroPrecompute: true,
+    zeroShare: true,
     compiledProject: false,
     obfuscateCompiledProject: false,
     obfuscateCompiledProjectLevel: 'balanced'
