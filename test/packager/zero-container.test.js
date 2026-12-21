@@ -83,7 +83,8 @@ test('shared assets keep per-use rotation centers, order and independent names',
   const files = [];
   await writeAssets(input, {add: async name => files.push(name)}, state, report, noop, true);
   expect(files).toHaveLength(1);
-  expect(report).toMatchObject({assets: 1, assetReferences: 3, deduplicatedBytes: 12});
+  expect(report).toMatchObject({assets: 1, assetReferences: 3, deduplicatedBytes: 6, sharedReferenceBytes: 6,
+    assetInputBytes: 12, assetOutputBytes: 6});
   expect(costumes.map(c => c.rotationCenterX)).toEqual([0, 1, 2]);
   expect(costumes.map(c => c.name)).toEqual(['sprite0', 'sprite1', 'sprite2']);
   expect(costumes.every(c => c.md5ext === files[0] && c.md5ext === c.assetId + '.svg')).toBe(true);

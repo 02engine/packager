@@ -61,7 +61,7 @@ const references = state => {
   return refs;
 };
 
-export const writeAssets = async (source, writer, state, report, checkAbort, optimize) => {
+export const indexAssets = source => {
   const byName = new Map();
   for (const [path, file] of Object.entries(source.files)) {
     if (file.dir) continue;
@@ -70,6 +70,11 @@ export const writeAssets = async (source, writer, state, report, checkAbort, opt
     const name = parts.pop();
     if (!byName.has(name) || path === name) byName.set(name, file);
   }
+  return byName;
+};
+
+export const writeAssets = async (source, writer, state, report, checkAbort, optimize) => {
+  const byName = source instanceof Map ? source : indexAssets(source);
   const refs = references(state);
   const shared = new Map();
   const used = new Set(refs.keys());
@@ -84,6 +89,9 @@ export const writeAssets = async (source, writer, state, report, checkAbort, opt
   report.assetReferences = 0;
   report.deduplicatedBytes = 0;
   report.metadataBytes = 0;
+  report.sharedReferenceBytes = 0;
+  report.assetInputBytes = 0;
+  report.assetOutputBytes = 0;
   for (const [name, items] of shuffle(Array.from(refs))) {
     checkAbort();
     if (typeof name !== 'string' || !/^[^/\\:]+\.(png|svg|jpg|jpeg|bmp|gif|wav|mp3|ogg|flac|m4a|webp|ttf|otf|woff2?)$/i.test(name) ||
@@ -95,7 +103,8 @@ export const writeAssets = async (source, writer, state, report, checkAbort, opt
     const {data, removed} = await load(name, minimize && rename);
     report.assetReferences += items.length;
     report.metadataBytes += removed;
-    report.deduplicatedBytes += (items.length - 1) * data.length;
+    report.assetInputBytes += data.length + removed;
+    report.sharedReferenceBytes += (items.length - 1) * data.length;
     let output = name;
     let write = true;
     if (rename) {
@@ -124,6 +133,7 @@ export const writeAssets = async (source, writer, state, report, checkAbort, opt
     }
     if (write) {
       await writer.add(output, data);
+      report.assetOutputBytes += data.length;
       report.assets++;
     }
   }

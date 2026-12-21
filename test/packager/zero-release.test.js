@@ -96,6 +96,27 @@ test('HTML selects the v3 loader even if legacy compiler flags were off', async 
   expect(() => new Function(boot)).not.toThrow();
 });
 
+test('HTML compiles once, retains segments until requested and keeps the source JSON intact', async () => {
+  const pack = new Packager();
+  pack.project = await downloadProject(sample);
+  pack.options.target = 'html';
+  pack.options.compiler.zeroBreach = true;
+  pack.loadResources = async () => { pack.script = ''; };
+  const original = JSON.stringify(await pack.getProjectJSON());
+  await pack.package();
+  expect(JSON.stringify(await pack.getProjectJSON())).toEqual(original);
+  const parts = await pack._compiledProjectPromise;
+  expect(Array.isArray(parts)).toBe(true);
+  const contiguous = await pack.getCompiledProjectData();
+  expect(contiguous.byteLength).toBe(pack.releaseReport.releaseBytes);
+  expect(Buffer.from(contiguous)).toEqual(Buffer.concat(parts));
+  expect(await pack.getCompiledProjectData()).toBe(contiguous);
+  await withVM(async vm => {
+    await loadRelease(vm, contiguous, pack._releaseKey);
+    expect(run(vm)).toEqual([10001, 80083]);
+  });
+});
+
 test('standard archive tools see the shell only, without the original SB3, raw images or asset names', async () => {
   const project = await JSZip.loadAsync(sample);
   const originalName = Object.keys(project.files).find(name => name.endsWith('.svg'));

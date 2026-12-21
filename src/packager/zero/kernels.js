@@ -5,6 +5,10 @@ import {InputOpcode as I, InputType} from 'scratch-vm/src/compiler/enums';
 const operators = new Map([
   [I.OP_ADD, 0xa0], [I.OP_SUBTRACT, 0xa1], [I.OP_MULTIPLY, 0xa2], [I.OP_DIVIDE, 0xa3]
 ]);
+const unary = new Map([
+  [I.OP_ABS, 0x99], [I.OP_CEILING, 0x9b], [I.OP_FLOOR, 0x9c], [I.OP_SQRT, 0x9f]
+]);
+const arithmetic = opcode => operators.has(opcode) || unary.has(opcode);
 const u32 = n => {
   const bytes = [];
   do {
@@ -34,7 +38,11 @@ const plan = root => {
       if (!visit(inputs.left) || !visit(inputs.right)) return false;
       ops++;
       code.push(operators.get(opcode));
-    } else if (opcode === I.CAST_NUMBER && operators.has(inputs.target.opcode)) {
+    } else if (unary.has(opcode)) {
+      if (!visit(inputs.value)) return false;
+      ops++;
+      code.push(unary.get(opcode));
+    } else if (opcode === I.CAST_NUMBER && arithmetic(inputs.target.opcode)) {
       if (!visit(inputs.target)) return false;
       // local.tee 0 (temporary), f64.const 0, x == x, select.
       code.push(0x22, 0, ...f64(0), 0x20, 0, 0x20, 0, 0x61, 0x1b);
@@ -61,7 +69,7 @@ export default class MathKernels {
   }
 
   emit (input, generate, bind) {
-    if (!operators.has(input.opcode)) return null;
+    if (!arithmetic(input.opcode)) return null;
     const result = plan(input);
     if (!result) return null;
     const {args, code} = result;

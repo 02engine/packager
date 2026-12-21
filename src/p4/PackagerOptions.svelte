@@ -45,7 +45,7 @@
   defaultOptions.extensions = projectData.project.analysis.extensions;
   const options = writablePersistentStore(`PackagerOptions.${projectData.uniqueId}`, defaultOptions);
   if (typeof $options.compiler.zeroBreach !== 'boolean') $options.compiler.zeroBreach = false;
-  for (const key of ['zeroOptimize', 'zeroPrecompute', 'zeroShare']) {
+  for (const key of ['zeroOptimize', 'zeroPrecompute', 'zeroShare', 'zeroBake']) {
     if (typeof $options.compiler[key] !== 'boolean') $options.compiler[key] = true;
   }
 
@@ -229,9 +229,22 @@
         .replace('{pages}', report.pages)
         .replace('{shared}', report.sharedFactories)
         .replace('{precomputed}', report.precomputed)
+        .replace('{skipped}', report.disconnectedBlocks)
         .replace('{removed}', report.removedAssets)
         .replace('{variables}', report.removedVariables)
-        .replace('{bytes}', report.deduplicatedBytes + report.metadataBytes);
+        .replace('{bytes}', report.deduplicatedBytes + report.metadataBytes)
+        .replace('{repeated}', report.assetReferences - report.assets)
+        .replace('{layers}', report.bakedLayers)
+        .replace('{merged}', report.mergedSprites)
+        .replace('{branches}', report.removedBranches)
+        .replace('{stores}', report.eliminatedStores)
+        .replace('{size}', report.releaseBytes.toLocaleString());
+      if (report.dynamicAssets) result.releaseSummary += ' ' + $_('options.zeroDynamicAssets')
+        .replace('{count}', report.dynamicAssets);
+      if (report.bakeSkippedReason === 'dynamicLayers' || report.bakeSkippedReason === 'invalidOrder') {
+        result.releaseSummary += '\n' + $_('options.zeroPreservedLayers');
+      }
+      if (report.svgSeparations) result.releaseSummary += '\n' + $_('options.zeroSeparatedSVG');
       if (report.dynamicNames) result.releaseSummary += ' ' + $_('options.zeroNamesRetained');
       if (report.externalContent) result.releaseSummary += ' ' + $_('options.zeroExternal');
       addLog('info', result.releaseSummary);
@@ -544,6 +557,10 @@
     gap: 6px;
     margin: 12px 0 0 24px;
     font-size: 0.92em;
+  }
+  .release-summary {
+    white-space: pre-line;
+    line-height: 1.55;
   }
   .buttons {
     display: flex;
@@ -1038,6 +1055,8 @@
             {$_('options.zeroShare')}</label>
           <label><input type="checkbox" bind:checked={$options.compiler.zeroPrecompute}>
             {$_('options.zeroPrecompute')}</label>
+          <label><input type="checkbox" bind:checked={$options.compiler.zeroBake}>
+            {$_('options.zeroBake')}</label>
         </div>
       {/if}
     </div>
@@ -1606,7 +1625,7 @@ cli.exit(0);</code></pre>
     </div>
   </div>
   {#if result && result.releaseSummary}
-    <p role="status">{result.releaseSummary}</p>
+    <p class="release-summary" role="status">{result.releaseSummary}</p>
   {/if}
 </Section>
 

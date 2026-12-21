@@ -1,3 +1,12 @@
+// Large generated sections can be sized up front and written directly into
+// the final HTML buffer instead of materializing a second UTF-8 copy.
+export class EncodedSection {
+  constructor (byteLength, writeTo) {
+    this.byteLength = byteLength;
+    this.writeTo = writeTo;
+  }
+}
+
 /**
  * @template T
  * @param {T[]} destination
@@ -10,10 +19,11 @@ const concatInPlace = (destination, newItems) => {
 };
 
 /**
- * @param {unknown} value String, number, Uint8Array, etc. or a recursive array of them
- * @returns {Uint8Array[]} UTF-8 arrays, in order
+ * @param {unknown} value Text, primitive value, encoded section, or a recursive array of them
+ * @returns {(Uint8Array|EncodedSection)[]} UTF-8 chunks in order
  */
 const encodeComponent = (value) => {
+  if (value instanceof EncodedSection) return [value];
   if (typeof value === 'string') {
     return [
       new TextEncoder().encode(value)
@@ -41,7 +51,7 @@ const encodeComponent = (value) => {
  * @returns {Uint8Array}
  */
 const encodeBigString = (strings, ...values) => {
-  /** @type {Uint8Array[]} */
+  /** @type {(Uint8Array|EncodedSection)[]} */
   const encodedChunks = [];
 
   for (let i = 0; i < strings.length - 1; i++) {
@@ -57,7 +67,9 @@ const encodeBigString = (strings, ...values) => {
 
   const resultBuffer = new Uint8Array(totalByteLength);
   for (let i = 0, j = 0; i < encodedChunks.length; i++) {
-    resultBuffer.set(encodedChunks[i], j);
+    const chunk = encodedChunks[i];
+    if (chunk instanceof EncodedSection) chunk.writeTo(resultBuffer.subarray(j, j + chunk.byteLength));
+    else resultBuffer.set(chunk, j);
     j += encodedChunks[i].byteLength;
   }
   return resultBuffer;

@@ -13,9 +13,9 @@ const getBase85EncodeCharacter = (n) => {
 
 /**
  * @param {Uint8Array} uint8 The data to encode. No assumptions made about backing buffer.
- * @returns {string} Base 85 encoding
+ * @param {Uint8Array} result Exact output buffer for the ASCII encoding.
  */
-export const encode = (uint8) => {
+export const encodeInto = (uint8, result) => {
   const originalLength = uint8.length;
 
   // Data length needs to be a multiple of 4 so we can use getUint32.
@@ -31,9 +31,8 @@ export const encode = (uint8) => {
     dataView = new DataView(uint8.buffer, uint8.byteOffset, uint8.byteLength);
   }
 
-  // Pre-allocating buffer and using TextDecoder at the end is faster than string concatenation
   // Each set of 4 bytes is represented by 5 characters. Pad with zeros if needed.
-  const result = new Uint8Array(Math.ceil(originalLength / 4) * 5);
+  if (result.length !== Math.ceil(originalLength / 4) * 5) throw new RangeError('Incorrect base85 output size');
   let resultIndex = 0;
 
   for (let i = 0; i < dataView.byteLength; i += 4) {
@@ -48,7 +47,11 @@ export const encode = (uint8) => {
     n = Math.floor(n / 85);
     result[resultIndex++] = getBase85EncodeCharacter(n % 85);
   }
+};
 
+export const encode = uint8 => {
+  const result = new Uint8Array(Math.ceil(uint8.length / 4) * 5);
+  encodeInto(uint8, result);
   return new TextDecoder().decode(result);
 };
 

@@ -1,3 +1,5 @@
+import {analyzeReferences, trimResources, customAccess} from './references';
+import StringUtil from 'scratch-vm/src/util/string-util';
 import * as ExtendedJSON from '@turbowarp/json';
 
 const pick = (object, keys) => {
@@ -34,41 +36,6 @@ const snapshot = target => ({
   variables: Object.create(null),
   lists: Object.create(null)
 });
-
-// Keep every observable name and index. This pass deliberately gives up on
-// unknown blocks, custom scripts, extensions and reflective access.
-const trimDefaults = (targets, state, report) => {
-  const monitors = state.monitors;
-  const all = targets.flatMap(t => Object.values(t.blocks || {}));
-  const uses = (items, pattern) => items.some(b => pattern.test(b.opcode));
-  const stageSwitches = uses(all, /^(looks_(nextbackdrop|switchbackdrop)|event_whenbackdropswitchesto)/);
-  const sharedNames = monitors.length || uses(all,
-    /^(sensing_|motion_(goto|glideto|pointtowards)|control_create_clone|data_(show|hide)|looks_(say|think)|event_whentouching|event_touching)/);
-  for (let i = 0; i < targets.length; i++) {
-    const t = state.targets[i];
-    const blocks = Object.values(targets[i].blocks || {});
-    if (!sharedNames && !t.isStage) {
-      t.name = 'r' + i;
-      report.hiddenNames++;
-    }
-    const switches = (t.isStage && stageSwitches) || uses(blocks, /^looks_(nextcostume|switchcostume)/);
-    const nameRead = monitors.length || uses(t.isStage ? all : blocks, /^looks_(backdrop|costume)numbername$/);
-    if (!switches && !nameRead) {
-      if (t.currentCostume === 0 && t.costumes.length > 1) {
-        report.removedAssets += t.costumes.length - 1;
-        t.costumes.length = 1;
-      }
-      t.costumes.forEach((c, j) => {
-        c.name = 'c' + j;
-        report.hiddenNames++;
-      });
-    }
-    if (!uses(blocks, /^sound_/) && !uses(monitors, /^sound_/)) {
-      report.removedAssets += t.sounds.length;
-      t.sounds.length = 0;
-    }
-  }
-};
 
 // Do not change the name contract when authors can construct names at runtime.
 // For literal-only broadcasts, change definitions and all referenced menus as a unit.
@@ -128,25 +95,13 @@ export const prepareState = (project, options, report) => {
   const blocks = targets.flatMap(t => Object.values(t.blocks || {}));
   const monitors = project.monitors || [];
   const watched = new Set(monitors.map(m => m.id));
-  const coreBlock = /^(event|looks|sensing|control|operator|motion|procedures|argument|data|sound|math|text|colour)_/;
-  const builtins = new Set(['pen', 'music', 'videoSensing', 'text2speech', 'translate']);
-  const dynamic = !!(options.custom.js || options.extensions.length ||
-    (project.extensions || []).some(id => !builtins.has(id)) ||
-    blocks.some(b => b.opcode && !coreBlock.test(b.opcode) && !builtins.has(b.opcode.split('_')[0])) ||
-    Object.keys(project.extensionURLs || {}).length || targets.some(t =>
-      Object.values(t.comments || {}).some(c => c.text.includes('#code'))));
-  const properties = new Set();
-  let unknownProperty = dynamic;
-  for (const block of blocks) {
-    if (block.opcode !== 'sensing_of') continue;
-    const field = block.fields && block.fields.PROPERTY;
-    if (!field || typeof field[0] !== 'string' || (block.inputs && block.inputs.PROPERTY)) {
-      unknownProperty = true;
-    } else {
-      properties.add(field[0]);
-    }
-  }
-  const reflective = unknownProperty || properties.size > 0;
+  const dynamic = customAccess(project, options, blocks);
+  const analysis = analyzeReferences(targets, monitors);
+  const unknownProperty = dynamic || analysis.unknownProperty;
+  const opaque = unknownProperty || [project, ...targets].some(t =>
+    t.extensionStorage && Object.keys(t.extensionStorage).length);
+  const reflective = opaque || analysis.reflective;
+  const properties = analysis.variableNames;
   for (const block of blocks) {
     if (/^data_(show|hide)(variable|list)$/.test(block.opcode)) {
       const fields = block.fields || {};
@@ -155,7 +110,8 @@ export const prepareState = (project, options, report) => {
     }
   }
   report.dynamicNames = reflective;
-  report.customAccess = dynamic;
+  report.customAccess = opaque;
+  report.dynamicAssets = 0;
   report.removedAssets = 0;
   report.hiddenNames = 0;
   report.externalContent = !!(options.custom.js || options.custom.css || options.app.icon ||
@@ -174,11 +130,7 @@ export const prepareState = (project, options, report) => {
     extensionStorage: project.extensionStorage,
     customFonts: (project.customFonts || []).map(font => pick(font, 'system family fallback md5ext'))
   };
-  if (!reflective && !state.extensions.length && !project.extensionStorage &&
-      !blocks.some(b => b.opcode && !coreBlock.test(b.opcode)) &&
-      !targets.some(t => t.extensionStorage) && options.compiler.zeroOptimize !== false) {
-    trimDefaults(targets, state, report);
-  }
+  if (!opaque && options.compiler.zeroOptimize !== false) trimResources(state, analysis, report);
   // IDs must be unique across the stage and sprites. Preserve public IDs, even
   // if the corresponding variable has no direct reference in a compiled script.
   const reserved = new Set(properties);
@@ -195,15 +147,18 @@ export const prepareState = (project, options, report) => {
     const slots = new Map();
     for (const kind of ['variables', 'lists']) {
       for (const [id, data] of Object.entries(target[kind] || {})) {
-        const visible = unknownProperty || properties.has(data[0]) || watched.has(id) || data[2] ||
-          String(data[0]).startsWith('☁');
+        // sb3.deserialize normalizes both the definitions and the block IDs
+        // before the IR generator sees them. Use the same ID in our lookup.
+        const runtimeId = StringUtil.replaceUnsafeChars(id);
+        const visible = opaque || analysis.uses[i].properties.has(data[0]) || analysis.dynamicProperties.has(data[0]) ||
+          watched.has(id) || watched.has(runtimeId) || data[2] || String(data[0]).startsWith('☁');
         if (visible) {
           state.targets[i][kind][id] = data;
           report.publicVariables++;
         } else {
           let slot;
           do { slot = 'v' + next++; } while (reserved.has(slot));
-          slots.set(id, {slot, kind, data});
+          slots.set(runtimeId, {slot, kind, data});
         }
       }
     }
@@ -222,5 +177,15 @@ export const prepareState = (project, options, report) => {
     return slot;
   };
   const unreferenced = () => maps.reduce((n, map) => n + map.size, 0) - report.privateVariables;
-  return {state, slotFor, unreferenced};
+  const constantFor = (index, variable) => {
+    const owner = variable.scope === 'target' ? index : 0;
+    if (opaque || variable.isCloud || analysis.unknownWrites || analysis.writes[owner].has(variable.id)) return;
+    const slot = maps[owner].get(variable.id);
+    if (!slot || slot.kind !== 'variables') return;
+    const value = slot.data[1];
+    if (typeof value === 'string' || typeof value === 'boolean' || Number.isFinite(value)) return value;
+  };
+  const isPrivate = (index, variable) => !variable.isCloud &&
+    maps[variable.scope === 'target' ? index : 0].has(variable.id);
+  return {state, slotFor, unreferenced, constantFor, isPrivate, analysis};
 };

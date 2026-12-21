@@ -432,13 +432,25 @@
       "string": "Share identical script factories while keeping sprite state separate"
     },
     "zeroPrecompute": {
-      "string": "Precompute literal text joins and lengths"
+      "string": "Precompute fixed expressions and remove dead branches and redundant assignments"
+    },
+    "zeroBake": {
+      "string": "Merge adjacent static SVG or PNG decorations in layer order"
+    },
+    "zeroPreservedLayers": {
+      "string": "Kept the original layers because their order can change or is uncertain."
+    },
+    "zeroSeparatedSVG": {
+      "string": "Kept overlapping SVGs on separate layers to preserve occlusion and edge smoothing."
+    },
+    "zeroDynamicAssets": {
+      "string": "Preserved asset order for {count} targets with dynamic or sequential access."
     },
     "zeroBreachProgress": {
       "string": "Building ZeroBreach release ({current}/{total})"
     },
     "zeroBreachReport": {
-      "string": "ZeroBreach compiled {scripts} scripts, inlined {inlined} calls and emitted {kernels} Wasm functions. Shared script definitions ({shared}) · Precomputed expressions ({precomputed}) · Encrypted assets ({assets}) · Release pages ({pages}) · Removed asset references ({removed}) · Removed variables or lists ({variables}) · Bytes saved by cleanup and deduplication ({bytes}) · Retained variable or list names ({public})"
+      "string": "ZeroBreach · Compiled scripts ({scripts}) · Inlined calls ({inlined}) · Wasm functions ({kernels}) · Encrypted assets ({assets}) · Release pages ({pages}) · Payload bytes ({size})\nUnreachable blocks skipped ({skipped}) · Shared scripts ({shared}) · Precomputed expressions ({precomputed}) · Removed branches or loops ({branches}) · Redundant writes ({stores})\nStatic layers ({layers}) · Sprites removed by merging ({merged}) · Removed asset references ({removed}) · Removed variables or lists ({variables}) · Retained names ({public})\nShared references ({repeated}) · Uncompressed bytes saved by file deduplication and metadata cleanup ({bytes})"
     },
     "zeroNamesRetained": {
       "string": "Dynamic access requires some names to be retained."
@@ -468,7 +480,7 @@
       "string": "New in {version}"
     },
     "zeroBreachAnnouncement": {
-      "string": "ZeroBreach protects offline SB3 releases by precompiling scripts, encrypting bundled assets and removing editor data. Sprites can share identical scripts and assets. Eligible calculations compile to WebAssembly."
+      "string": "ZeroBreach protects offline SB3 releases by precompiling scripts, encrypting bundled assets and removing editor data. It trims unused assets, reuses identical scripts, precomputes fixed expressions and merges eligible static decorations. It can also compile arithmetic expressions to WebAssembly."
     },
     "jumpToZeroBreach": {
       "string": "Go to ZeroBreach"

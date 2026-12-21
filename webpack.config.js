@@ -195,8 +195,8 @@ const makeWebsite = () => ({
   },
   plugins: [
     ...commonFrontendPlugins(),
-    // The extension loader's jsdom fallback is only used by the Node API.
-    new webpack.IgnorePlugin(/^jsdom$/, /src[\\/]packager$/),
+    // The extension loader and static SVG baking use jsdom only in Node.
+    new webpack.IgnorePlugin(/^jsdom$/, /src[\\/]packager(?:[\\/]zero)?$/),
     new CopyWebpackPlugin({
       patterns: [
         {

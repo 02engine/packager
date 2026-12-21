@@ -4,7 +4,18 @@
 
 Set `packager.options.compiler.zeroBreach = true` before calling `await packager.package()` on an SB3 project. This selects v3 authenticated encryption, private extension context and embedded extensions. Distribute the matching launcher and payload together. Keep the original SB3 separately. A failed release build rejects the promise without distributing the source.
 
-The compiler options `zeroOptimize` (asset cleanup), `zeroShare` (script factory reuse) and `zeroPrecompute` (literal text folding) default to true for ZeroBreach. Disabling these optimizations leaves the encrypted release format enabled. Read `packager.releaseReport` for build counts, asset savings and indicators for dynamic names or external content. Use Node.js 22 or newer with Web Crypto. See [ZeroBreach](https://github.com/02engine/packager/blob/main/ZeroBreach.md) for compatibility limits.
+Four compiler options default to true for ZeroBreach. Disabling individual optimizations keeps the encrypted release format enabled.
+
+| Option | Effect |
+| --- | --- |
+| `zeroOptimize` | Trace reachable scripts and per-target asset references, trim unused costumes and sounds, clean PNG tool metadata and deduplicate files. |
+| `zeroShare` | Reuse compiled script factories across sprites with independent state. |
+| `zeroPrecompute` | Fold fixed expressions and private scalar reads, remove dead branches and eliminate redundant writes. |
+| `zeroBake` | Combine decorations with consecutive draw orders, keeping active or hidden sprites as boundaries. Overlapping SVGs stay separate. Binary-alpha 2× PNGs are drawn back to front. Projects with clicks, collisions, cloning, dragging, layer changes, uncertain layer order or extensions skip this pass. |
+
+Read `packager.releaseReport` after packaging. `releaseBytes` measures the protected payload before HTML encoding. `assetInputBytes - assetOutputBytes` measures the physical bytes saved by file deduplication and metadata cleanup after pruning and baking. `sharedReferenceBytes` describes existing file reuse and is excluded from that saving.
+
+`bakedLayers` counts combined layers and `mergedSprites` counts removed sprites. Check `bakeSkippedReason` for a project-wide compatibility decision and `svgSeparations` for splits due to overlapping vectors. `metadataOnly` indicates that the compiler VM skipped media decoding. Use Node.js 22 or newer with Web Crypto. See [ZeroBreach](https://github.com/02engine/packager/blob/main/ZeroBreach.md) for compatibility limits.
 
 ## Installing
 

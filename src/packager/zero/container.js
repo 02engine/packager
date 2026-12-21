@@ -49,7 +49,7 @@ export const createContainer = async (checkAbort, report) => {
         if (used === PAGE) await flush();
       }
     },
-    async finish () {
+    async finish (segmented = false) {
       if (closed || !total) throw new Error('ZeroBreach: invalid container state.');
       closed = true;
       await flush();
@@ -58,17 +58,21 @@ export const createContainer = async (checkAbort, report) => {
       view.setUint32(20, index.length + TAG);
       const directory = await encrypt(params(header, 0), index);
       checkAbort();
-      const bytes = new Uint8Array(HEADER + directory.length + stored);
+      report.pages = pages.length;
+      report.releaseBytes = HEADER + directory.length + stored;
+      report.payloadBytes = total;
+      report.directoryBytes = directory.length;
+      report.compressedPages = pages.filter(record => record[2]).length;
+      if (segmented) return {parts: [header, directory, ...chunks], keyBytes};
+      const bytes = new Uint8Array(report.releaseBytes);
       bytes.set(header);
       bytes.set(directory, HEADER);
       let offset = HEADER + directory.length;
-      for (const chunk of chunks) {
-        bytes.set(chunk, offset);
-        offset += chunk.length;
+      for (let i = 0; i < chunks.length; i++) {
+        bytes.set(chunks[i], offset);
+        offset += chunks[i].length;
+        chunks[i] = null;
       }
-      report.pages = pages.length;
-      report.releaseBytes = bytes.length;
-      report.payloadBytes = total;
       return {bytes, keyBytes};
     }
   };

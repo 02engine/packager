@@ -12,6 +12,8 @@ import {OutdatedPackagerError} from '../common/errors';
 import {darken} from './colors';
 import {Adapter} from './adapter';
 import encodeBigString from './encode-big-string';
+import {inlinePayload} from './zero/inline';
+import {metadataOnly} from './zero/references';
 const javaScriptObfuscatorModule = require('javascript-obfuscator');
 
 const PROGRESS_LOADED_SCRIPTS = 0.1;
@@ -1503,25 +1505,25 @@ For detailed setup instructions, refer to the Cordova documentation.`;
     return this._projectArchivePromise;
   }
 
+  async _readProjectJSON () {
+    const zip = await this.getProjectArchive();
+    const projectFile = zip.file('project.json') || zip.file(/^([^/]*\/)?project\.json$/)[0];
+    if (!projectFile) throw new Error('project.json is not in zip');
+    return JSON.parse(await projectFile.async('text'));
+  }
+
   async getProjectJSON () {
-    if (!this._projectJSONPromise) {
-      this._projectJSONPromise = (async () => {
-        const zip = await this.getProjectArchive();
-        const projectFile = zip.file('project.json') || zip.file(/^([^/]*\/)?project\.json$/)[0];
-        if (!projectFile) {
-          throw new Error('project.json is not in zip');
-        }
-        return JSON.parse(await projectFile.async('text'));
-      })();
-    }
+    if (!this._projectJSONPromise) this._projectJSONPromise = this._readProjectJSON();
     return this._projectJSONPromise;
   }
 
-  async getCompiledProjectData () {
+  async getCompiledProjectData (segmented = false) {
     if (!this._compiledProjectPromise) {
       this._compiledProjectPromise = (async () => {
         const [projectJSON, projectArchive, scratchLibrariesModule] = await Promise.all([
-          this.getProjectJSON(),
+          // The release compiler consumes its input. Give it a fresh parse so
+          // the public JSON cache stays pristine without a stringify/parse copy.
+          this.options.compiler.zeroBreach ? this._readProjectJSON() : this.getProjectJSON(),
           this.getProjectArchive(),
           typeof document === 'undefined' ?
             import(/* webpackChunkName: "headless-compiler" */ './node/compiler-libraries') :
@@ -1545,6 +1547,7 @@ For detailed setup instructions, refer to the Cordova documentation.`;
           }
         }
 
+        const skipMedia = this.options.compiler.zeroBreach && metadataOnly(projectJSON, this.options);
         const vm = new VM();
         let renderer = null;
         let audioEngine = null;
@@ -1555,7 +1558,7 @@ For detailed setup instructions, refer to the Cordova documentation.`;
           if (typeof vm.attachStorage === 'function') {
             vm.attachStorage(new ScratchStorage());
           }
-          if (typeof document !== 'undefined' && typeof vm.attachRenderer === 'function' && Renderer) {
+          if (!skipMedia && typeof document !== 'undefined' && typeof vm.attachRenderer === 'function' && Renderer) {
             compileCanvas = document.createElement('canvas');
             compileCanvas.width = 480;
             compileCanvas.height = 360;
@@ -1563,7 +1566,7 @@ For detailed setup instructions, refer to the Cordova documentation.`;
             renderer = new Renderer(compileCanvas, -240, 240, -180, 180);
             vm.attachRenderer(renderer);
           }
-          if (typeof vm.attachAudioEngine === 'function' && AudioEngine && (typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined')) {
+          if (!skipMedia && typeof vm.attachAudioEngine === 'function' && AudioEngine && (typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined')) {
             audioEngine = new AudioEngine();
             vm.attachAudioEngine(audioEngine);
           }
@@ -1589,16 +1592,17 @@ For detailed setup instructions, refer to the Cordova documentation.`;
 
           if (this.options.compiler.zeroBreach) {
             const {compileRelease} = await import(/* webpackChunkName: "zero-compiler" */ './zero/compiler');
-            const {bytes, keyBytes, report} = await compileRelease(
-              vm, JSON.parse(JSON.stringify(projectJSON)), projectArchive, this.options,
+            const {bytes, parts, keyBytes, report} = await compileRelease(
+              vm, projectJSON, projectArchive, this.options,
               () => this.ensureNotAborted(),
               (current, total) => this.dispatchEvent(new CustomEvent('compiling-release', {
                 detail: {current, total, progress: current / total}
-              }))
+              })),
+              segmented
             );
             this.releaseReport = report;
             this._releaseKey = keyBytes;
-            return bytes;
+            return parts || bytes;
           }
           const compiledProject = await vm.compileProjectFromJSON(projectJSON, projectArchive);
           if (this.options.compiler.obfuscateCompiledProject) {
@@ -1625,7 +1629,18 @@ For detailed setup instructions, refer to the Cordova documentation.`;
       })();
     }
 
-    return this._compiledProjectPromise;
+    const data = await this._compiledProjectPromise;
+    if (this.options.compiler.zeroBreach && !segmented && Array.isArray(data)) {
+      const bytes = new Uint8Array(this.releaseReport.releaseBytes);
+      let offset = 0;
+      for (const part of data) {
+        bytes.set(part, offset);
+        offset += part.length;
+      }
+      this._compiledProjectPromise = Promise.resolve(bytes);
+      return bytes;
+    }
+    return data;
   }
 
   async obfuscateCompiledProject (compiledProject) {
@@ -1901,7 +1916,8 @@ For detailed setup instructions, refer to the Cordova documentation.`;
       storageProgressStart = PROGRESS_FETCHED_COMPRESSED;
       storageProgressEnd = PROGRESS_EXTRACTED_COMPRESSED;
 
-      const projectData = release ? await this.getCompiledProjectData() : new Uint8Array(this.project.arrayBuffer);
+      const payload = release ? await this.getCompiledProjectData(true) : new Uint8Array(this.project.arrayBuffer);
+      const projectData = release ? {length: this.releaseReport.releaseBytes} : payload;
 
       // keep this up-to-date with base85.js
       inlineCode.push(`
@@ -1936,13 +1952,15 @@ For detailed setup instructions, refer to the Cordova documentation.`;
         }
       }`);
 
-      // To avoid unnecessary padding, this should be a multiple of 4.
-      const CHUNK_SIZE = 1024 * 64;
-
-      for (let i = 0; i < projectData.length; i += CHUNK_SIZE) {
-        const projectChunk = projectData.subarray(i, i + CHUNK_SIZE);
-        const base85 = encode(projectChunk);
-        leadingHTML.push(`<script type="application/x-o2-project-chunk" data-size="${projectChunk.length}">${base85}</script>\n`);
+      if (release) {
+        leadingHTML.push(inlinePayload(Array.isArray(payload) ? payload : [payload]));
+      } else {
+        const CHUNK_SIZE = 1024 * 64;
+        for (let i = 0; i < projectData.length; i += CHUNK_SIZE) {
+          const projectChunk = projectData.subarray(i, i + CHUNK_SIZE);
+          const base85 = encode(projectChunk);
+          leadingHTML.push(`<script type="application/x-o2-project-chunk" data-size="${projectChunk.length}">${base85}</script>\n`);
+        }
       }
 
       getProjectDataFunction = `() => {
@@ -2038,7 +2056,7 @@ For detailed setup instructions, refer to the Cordova documentation.`;
 
     return {
       inlineCode: inlineCode.join('\n'),
-      leadingHTML: leadingHTML.join('')
+      leadingHTML: release ? leadingHTML : leadingHTML.join('')
     };
   }
 
@@ -2137,7 +2155,7 @@ For detailed setup instructions, refer to the Cordova documentation.`;
     const projectDataLoader = await this.generateGetProjectData();
     // Multi-file and CLI exports also need the matching offline launcher key
     // before generating their entry point. Never include it in the report.
-    if (this.options.compiler.zeroBreach) await this.getCompiledProjectData();
+    if (this.options.compiler.zeroBreach && this.options.target !== 'html') await this.getCompiledProjectData();
     const html =encodeBigString `<!DOCTYPE html>
 <!-- Created with ${WEBSITE} -->
 <html>
@@ -2733,6 +2751,7 @@ Packager.DEFAULT_OPTIONS = () => ({
     zeroOptimize: true,
     zeroPrecompute: true,
     zeroShare: true,
+    zeroBake: true,
     compiledProject: false,
     obfuscateCompiledProject: false,
     obfuscateCompiledProjectLevel: 'balanced'

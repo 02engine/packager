@@ -4,11 +4,15 @@ import {IRGenerator} from 'scratch-vm/src/compiler/irgen';
 import sb3 from 'scratch-vm/src/serialization/sb3';
 import {IROptimizer} from 'scratch-vm/src/compiler/iroptimizer';
 import JSGenerator from 'scratch-vm/src/compiler/jsgen';
-import {InputOpcode as I, StackOpcode as S} from 'scratch-vm/src/compiler/enums';
+import {InputOpcode as I, StackOpcode as S, InputType} from 'scratch-vm/src/compiler/enums';
+import {IntermediateInput} from 'scratch-vm/src/compiler/intermediate';
+import {fold, foldAssignments, literalSource} from './fold';
 import {minify} from 'terser';
 import MathKernels from './kernels';
 import {prepareState} from './state';
-import {writeAssets} from './assets';
+import {metadataOnly, pruneDisconnected} from './references';
+import {indexAssets, writeAssets} from './assets';
+import {bakeScene} from './scene';
 import {createContainer, shuffle} from './container';
 const Obfuscator = require('javascript-obfuscator');
 
@@ -43,20 +47,7 @@ const canInline = (proc, reporter) => {
       proc.dependedProcedures.length) return false;
   const blocks = proc.stack.blocks;
   if (reporter) return blocks.length === 1 && blocks[0].opcode === S.PROCEDURE_RETURN;
-  return blocks.length > 0 && blocks.length <= 3 && blocks.every(b => b.opcode === S.VAR_SET);
-};
-
-// Only inspect literal text trees. Never run project code at build time.
-// VM arithmetic folding remains in the VM's own optimizer.
-const literalText = (input, depth = 0) => {
-  if (!input || depth > 16 || input.yields) return null;
-  const node = input.inputs;
-  if (input.opcode === I.CONSTANT && typeof node.value === 'string') return node.value;
-  if (input.opcode === I.CAST_STRING) return literalText(node.target, depth + 1);
-  if (input.opcode !== I.OP_JOIN) return null;
-  const a = literalText(node.left, depth + 1);
-  const b = literalText(node.right, depth + 1);
-  return a === null || b === null || a.length + b.length > 8192 ? null : a + b;
+  return blocks.length > 0 && blocks.length <= 8 && blocks.every(b => b.opcode === S.VAR_SET);
 };
 
 class ReleaseGenerator extends JSGenerator {
@@ -66,6 +57,8 @@ class ReleaseGenerator extends JSGenerator {
     super(script, {...ir, procedures: Object.create(ir.procedures)}, link.target);
     this.link = link;
     this.inlineArgs = null;
+    this.constantArgs = null;
+    this.resolve = variable => link.constantFor(link.index, variable);
   }
 
   getScriptName () { return ''; }
@@ -98,6 +91,7 @@ class ReleaseGenerator extends JSGenerator {
     const args = node.arguments.map(arg => this.descendInput(arg));
     const locals = args.map(() => this.localVariables.next());
     this.inlineArgs = locals;
+    if (this.link.precompute) this.constantArgs = node.arguments.map(arg => fold(arg, this.resolve));
     this.link.report.inlinedCalls++;
     try {
       if (reporter) {
@@ -113,6 +107,7 @@ class ReleaseGenerator extends JSGenerator {
       return true;
     } finally {
       this.inlineArgs = null;
+      this.constantArgs = null;
     }
   }
 
@@ -124,12 +119,12 @@ class ReleaseGenerator extends JSGenerator {
 
   descendInput (input) {
     if (input.opcode === I.CONSTANT && typeof input.inputs.value === 'string') return this.literal(input.inputs.value);
-    if (this.link.precompute && (input.opcode === I.OP_JOIN || input.opcode === I.OP_LENGTH)) {
-      const length = input.opcode === I.OP_LENGTH;
-      const text = literalText(length ? input.inputs.string : input);
-      if (text !== null) {
+    if (this.link.precompute && input.opcode !== I.CONSTANT) {
+      const result = input.releaseValue === undefined ?
+        fold(input, this.resolve, this.constantArgs) : input.releaseValue;
+      if (result !== undefined) {
         this.link.report.precomputed++;
-        return length ? '(' + text.length + ')' : this.literal(text);
+        return literalSource(result, value => this.literal(value));
       }
     }
     if (this.inlineArgs && input.opcode === I.PROCEDURE_ARGUMENT) {
@@ -144,7 +139,28 @@ class ReleaseGenerator extends JSGenerator {
     return kernel || super.descendInput(input);
   }
 
+  descendStack (stack, frame) {
+    const optimized = this.link.precompute && stack.blocks.length > 1 ?
+      foldAssignments(stack, this.link) : stack;
+    return super.descendStack(optimized, frame);
+  }
+
   descendStackedBlock (block) {
+    if (this.link.precompute && block.opcode === S.CONTROL_IF_ELSE) {
+      const value = block.releaseTest === undefined ? fold(block.inputs.condition, this.resolve) : block.releaseTest;
+      if (typeof value === 'boolean') {
+        const condition = new IntermediateInput(I.CONSTANT, InputType.BOOLEAN, {value});
+        this.link.report.removedBranches++;
+        return super.descendStackedBlock({...block, inputs: {...block.inputs, condition}});
+      }
+    }
+    if (this.link.precompute && block.opcode === S.CONTROL_REPEAT) {
+      const times = block.releaseTest === undefined ? fold(block.inputs.times, this.resolve) : block.releaseTest;
+      if (typeof times === 'number' && times < 0.5) {
+        this.link.report.removedBranches++;
+        return;
+      }
+    }
     if (block.opcode === S.PROCEDURE_CALL) {
       if (this.inline(block, false)) return;
       return super.descendStackedBlock(this.bindCall(block));
@@ -209,18 +225,35 @@ const linkFactories = (groups, share, report) => {
   return {programs, entries};
 };
 
-export const compileRelease = async (vm, project, archive, options, checkAbort, progress) => {
+export const compileRelease = async (vm, project, archive, options, checkAbort, progress, segmented = false) => {
   const report = {
     version: 3, scripts: 0, procedures: 0, inlinedCalls: 0, privateVariables: 0, publicVariables: 0,
-    sharedFactories: 0, precomputed: 0
+    sharedFactories: 0, precomputed: 0, removedBranches: 0, eliminatedStores: 0
   };
   const writer = await createContainer(checkAbort, report);
   const optimize = options.compiler.zeroOptimize !== false;
   const precompute = options.compiler.zeroPrecompute !== false;
-  const {state, slotFor, unreferenced} = prepareState(project, options, report);
+  report.metadataOnly = !vm.runtime.renderer && metadataOnly(project, options);
+  report.disconnectedBlocks = 0;
+  if (report.metadataOnly && optimize) {
+    for (const target of project.targets) report.disconnectedBlocks += pruneDisconnected(target, vm.runtime);
+  }
+  const {state, slotFor, unreferenced, constantFor, isPrivate, analysis} = prepareState(project, options, report);
   project.projectVersion = 3;
   vm.clear();
-  const decoded = await sb3.deserialize(project, vm.runtime, archive);
+  const input = report.metadataOnly ? {
+    ...project, customFonts: [],
+    targets: project.targets.map(t => ({...t, costumes: [], sounds: [], currentCostume: 0}))
+  } : project;
+  const decoded = await sb3.deserialize(input, vm.runtime, archive);
+  if (report.metadataOnly) {
+    decoded.targets.forEach((target, i) => {
+      const source = project.targets[i];
+      target.sprite.costumes = (source.costumes || []).map(c => ({name: c.name}));
+      target.sprite.sounds = (source.sounds || []).map(s => ({name: s.name}));
+      target.currentCostume = source.currentCostume || 0;
+    });
+  }
   await vm.installTargets(decoded.targets, decoded.extensions, true);
   // Some valid projects omit extensions from the root list. Once blocks are
   // removed, the runtime cannot infer those IDs a second time.
@@ -234,11 +267,13 @@ export const compileRelease = async (vm, project, archive, options, checkAbort, 
   const groups = [];
   for (let i = 0; i < targets.length; i++) {
     checkAbort();
-    groups.push(compileTarget(targets[i], i, {report, slotFor, kernels, literals, precompute}));
+    groups.push(compileTarget(targets[i], i, {report, slotFor, kernels, literals, precompute, constantFor, isPrivate}));
     progress(i + 1, targets.length + 3);
     if (i % 8 === 0) await new Promise(resolve => setTimeout(resolve, 0));
   }
 
+  const files = indexAssets(archive);
+  await bakeScene(state, groups, analysis, files, options, report, checkAbort);
   // Link once. Minification and constant/dead-code folding run at build time.
   // Free VM helper names must stay visible to jsexecute.insertRuntime().
   const {entries, programs} = linkFactories(groups, options.compiler.zeroShare !== false && !report.customAccess, report);
@@ -262,10 +297,10 @@ export const compileRelease = async (vm, project, archive, options, checkAbort, 
     await writer.add('math.wasm', wasm);
   }
   await writer.add('program.js', encode(linkProgram(result.code, entries, literals)));
-  await writeAssets(archive, writer, state, report, checkAbort, optimize);
+  await writeAssets(files, writer, state, report, checkAbort, optimize);
   await writer.add('state.json', encode(JSON.stringify({version: 3, state, kernels: report.kernels})));
   progress(targets.length + 2, targets.length + 3);
-  const resultBytes = await writer.finish();
+  const resultBytes = await writer.finish(segmented);
   progress(targets.length + 3, targets.length + 3);
   return {...resultBytes, report};
 };
