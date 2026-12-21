@@ -15,6 +15,7 @@
         "javascript-obfuscator": "^4.1.1",
         "jsdom": "^22.0.0",
         "node-fetch": "^2.6.7",
+        "pako": "1.0.11",
         "scratch-render-fonts": "github:02engine/scratch-render-fonts#main",
         "scratch-vm": "github:02engine/scratch-vm#a1f3a7dc894466d9b669397f2e1872e86c73935e",
         "sha.js": "^2.4.11",

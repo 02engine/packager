@@ -21,7 +21,7 @@ async function measure (zeroBreach) {
   vm.attachStorage(new Storage());
   try {
     if (zeroBreach) {
-      await loadRelease(vm, await zip.file('release.o2').async('uint8array'));
+      await loadRelease(vm, await zip.file('release.o2').async('uint8array'), pack._releaseKey);
     } else {
       const project = JSON.parse(await zip.file('compiled-project.json').async('string'));
       const archive = await JSZip.loadAsync(await zip.file('project.zip').async('uint8array'));

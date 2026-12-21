@@ -45,6 +45,9 @@
   defaultOptions.extensions = projectData.project.analysis.extensions;
   const options = writablePersistentStore(`PackagerOptions.${projectData.uniqueId}`, defaultOptions);
   if (typeof $options.compiler.zeroBreach !== 'boolean') $options.compiler.zeroBreach = false;
+  for (const key of ['zeroOptimize', 'zeroPrecompute', 'zeroShare']) {
+    if (typeof $options.compiler[key] !== 'boolean') $options.compiler[key] = true;
+  }
 
   // Compatibility with https://github.com/TurboWarp/packager/commit/f66199abd1c896c11aa69247275a1594fdfc95b8
   $options.extensions = $options.extensions.map(i => {
@@ -111,6 +114,7 @@
   const advancedOptionsInitiallyOpen = (
     $options.compiler.enabled !== defaultOptions.compiler.enabled ||
     $options.compiler.warpTimer !== defaultOptions.compiler.warpTimer ||
+    $options.compiler.zeroBreach ||
     $options.compiler.compiledProject !== defaultOptions.compiler.compiledProject ||
     $options.compiler.obfuscateCompiledProject !== defaultOptions.compiler.obfuscateCompiledProject ||
     $options.compiler.obfuscateCompiledProjectLevel !== defaultOptions.compiler.obfuscateCompiledProjectLevel ||
@@ -220,7 +224,16 @@
         .replace('{scripts}', report.scripts)
         .replace('{inlined}', report.inlinedCalls)
         .replace('{kernels}', report.kernels)
-        .replace('{public}', report.publicVariables);
+        .replace('{public}', report.publicVariables)
+        .replace('{assets}', report.assets)
+        .replace('{pages}', report.pages)
+        .replace('{shared}', report.sharedFactories)
+        .replace('{precomputed}', report.precomputed)
+        .replace('{removed}', report.removedAssets)
+        .replace('{variables}', report.removedVariables)
+        .replace('{bytes}', report.deduplicatedBytes + report.metadataBytes);
+      if (report.dynamicNames) result.releaseSummary += ' ' + $_('options.zeroNamesRetained');
+      if (report.externalContent) result.releaseSummary += ' ' + $_('options.zeroExternal');
       addLog('info', result.releaseSummary);
     }
     result.blob = new Blob([result.data], {
@@ -524,6 +537,12 @@
   .release-option p {
     margin: 6px 0 0 24px;
     line-height: 1.5;
+    font-size: 0.92em;
+  }
+  .release-options {
+    display: grid;
+    gap: 6px;
+    margin: 12px 0 0 24px;
     font-size: 0.92em;
   }
   .buttons {
@@ -1011,6 +1030,16 @@
         {$_('options.zeroBreachLabel')}
       </label>
       <p id="zero-breach-description">{$_('options.zeroBreachDescription')}</p>
+      {#if $options.compiler.zeroBreach}
+        <div class="release-options">
+          <label><input type="checkbox" bind:checked={$options.compiler.zeroOptimize}>
+            {$_('options.zeroOptimize')}</label>
+          <label><input type="checkbox" bind:checked={$options.compiler.zeroShare}>
+            {$_('options.zeroShare')}</label>
+          <label><input type="checkbox" bind:checked={$options.compiler.zeroPrecompute}>
+            {$_('options.zeroPrecompute')}</label>
+        </div>
+      {/if}
     </div>
     <details bind:open={advancedOptionsOpen}>
       <summary>{$_('options.advancedSummary')}</summary>

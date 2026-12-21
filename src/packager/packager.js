@@ -326,6 +326,7 @@ class Packager extends EventTarget {
     this._compiledProjectPromise = null;
     this._compiledProjectArchivePromise = null;
     this.releaseReport = null;
+    this._releaseKey = null;
   }
 
   abort () {
@@ -1057,7 +1058,10 @@ cd "$(dirname "$0")"
       if (!file) throw new Error('Missing compiled Node CLI resource: ' + name);
       zip.file(name, await file.async('uint8array'), {compression: 'STORE'});
     }
-    if (release) zip.file('zero-runtime.js', __ZERO_RUNTIME_SOURCE__);
+    if (release) {
+      zip.file('zero-runtime.js', __ZERO_RUNTIME_SOURCE__);
+      zip.file('zero-container.js', __ZERO_CONTAINER_SOURCE__);
+    }
 
     // Determine pkg target based on user selection
     let pkgTarget;
@@ -1084,6 +1088,7 @@ cd "$(dirname "$0")"
       dependencies: {
         'scratch-vm': 'github:02engine/scratch-vm#a1f3a7dc894466d9b669397f2e1872e86c73935e',
         ...(compiled ? {'@turbowarp/jszip': '3.12.0'} : {}),
+        ...(release ? {pako: '1.0.11'} : {}),
         '@turbowarp/scratch-storage': '^0.0.202505311821',
         'jsdom': '^24.0.0',
         'pkg': '^5.8.1'
@@ -1196,7 +1201,8 @@ async function runProject() {
   const Storage = require('@turbowarp/scratch-storage');
   vm.attachStorage(new Storage());
   const read = name => fs.readFileSync(path.join(__dirname, name));
-  ${release ? `await require('./zero-runtime')(vm, read('release.o2'));` : `
+  ${release ? `if (!globalThis.crypto) globalThis.crypto = require('crypto').webcrypto;
+  await require('./zero-runtime')(vm, read('release.o2'), new Uint8Array([${this._releaseKey}]));` : `
   const archive = await require('@turbowarp/jszip').loadAsync(read('project.zip'));
   await vm.loadCompiledProject(JSON.parse(read('compiled-project.json').toString('utf8')), archive);`}
   ` : `await vm.loadProject(Buffer.from('${Buffer.from(this.project.arrayBuffer).toString('base64')}', 'base64'));`}
@@ -1583,14 +1589,15 @@ For detailed setup instructions, refer to the Cordova documentation.`;
 
           if (this.options.compiler.zeroBreach) {
             const {compileRelease} = await import(/* webpackChunkName: "zero-compiler" */ './zero/compiler');
-            const {bytes, report} = await compileRelease(
-              vm, JSON.parse(JSON.stringify(projectJSON)), projectArchive, this.options, await getJSZip(),
+            const {bytes, keyBytes, report} = await compileRelease(
+              vm, JSON.parse(JSON.stringify(projectJSON)), projectArchive, this.options,
               () => this.ensureNotAborted(),
               (current, total) => this.dispatchEvent(new CustomEvent('compiling-release', {
                 detail: {current, total, progress: current / total}
               }))
             );
             this.releaseReport = report;
+            this._releaseKey = keyBytes;
             return bytes;
           }
           const compiledProject = await vm.compileProjectFromJSON(projectJSON, projectArchive);
@@ -2128,6 +2135,9 @@ For detailed setup instructions, refer to the Cordova documentation.`;
     await this.loadResources();
     this.ensureNotAborted();
     const projectDataLoader = await this.generateGetProjectData();
+    // Multi-file and CLI exports also need the matching offline launcher key
+    // before generating their entry point. Never include it in the report.
+    if (this.options.compiler.zeroBreach) await this.getCompiledProjectData();
     const html =encodeBigString `<!DOCTYPE html>
 <!-- Created with ${WEBSITE} -->
 <html>
@@ -2550,7 +2560,7 @@ For detailed setup instructions, refer to the Cordova documentation.`;
       const run = async () => {
         const projectData = await getProjectData();
         await scaffolding.${this.options.compiler.zeroBreach ? 'loadRelease' :
-          this.options.compiler.compiledProject ? 'loadCompiledProject' : 'loadProject'}(projectData);
+          this.options.compiler.compiledProject ? 'loadCompiledProject' : 'loadProject'}(projectData${this.options.compiler.zeroBreach ? `, new Uint8Array([${this._releaseKey}])` : ''});
         setProgress(1);
         loadingScreen.hidden = true;
         if (${this.options.autoplay}) {
@@ -2720,6 +2730,9 @@ Packager.DEFAULT_OPTIONS = () => ({
     enabled: true,
     warpTimer: false,
     zeroBreach: false,
+    zeroOptimize: true,
+    zeroPrecompute: true,
+    zeroShare: true,
     compiledProject: false,
     obfuscateCompiledProject: false,
     obfuscateCompiledProjectLevel: 'balanced'

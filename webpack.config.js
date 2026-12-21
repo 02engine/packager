@@ -127,6 +127,9 @@ const commonFrontendPlugins = () => [
     __ZERO_RUNTIME_SOURCE__: JSON.stringify(require('fs').readFileSync(
       path.join(__dirname, 'src/common/zero-runtime.js'), 'utf8'
     )),
+    __ZERO_CONTAINER_SOURCE__: JSON.stringify(require('fs').readFileSync(
+      path.join(__dirname, 'src/common/zero-container.js'), 'utf8'
+    )),
     'process.env.SCAFFOLDING_BUILD_ID': buildId ? JSON.stringify(buildId) : '("development-" + Math.random().toString().substring(2))',
     'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'development')
   })

@@ -35,6 +35,41 @@ const snapshot = target => ({
   lists: Object.create(null)
 });
 
+// Keep every observable name and index. This pass deliberately gives up on
+// unknown blocks, custom scripts, extensions and reflective access.
+const trimDefaults = (targets, state, report) => {
+  const monitors = state.monitors;
+  const all = targets.flatMap(t => Object.values(t.blocks || {}));
+  const uses = (items, pattern) => items.some(b => pattern.test(b.opcode));
+  const stageSwitches = uses(all, /^(looks_(nextbackdrop|switchbackdrop)|event_whenbackdropswitchesto)/);
+  const sharedNames = monitors.length || uses(all,
+    /^(sensing_|motion_(goto|glideto|pointtowards)|control_create_clone|data_(show|hide)|looks_(say|think)|event_whentouching|event_touching)/);
+  for (let i = 0; i < targets.length; i++) {
+    const t = state.targets[i];
+    const blocks = Object.values(targets[i].blocks || {});
+    if (!sharedNames && !t.isStage) {
+      t.name = 'r' + i;
+      report.hiddenNames++;
+    }
+    const switches = (t.isStage && stageSwitches) || uses(blocks, /^looks_(nextcostume|switchcostume)/);
+    const nameRead = monitors.length || uses(t.isStage ? all : blocks, /^looks_(backdrop|costume)numbername$/);
+    if (!switches && !nameRead) {
+      if (t.currentCostume === 0 && t.costumes.length > 1) {
+        report.removedAssets += t.costumes.length - 1;
+        t.costumes.length = 1;
+      }
+      t.costumes.forEach((c, j) => {
+        c.name = 'c' + j;
+        report.hiddenNames++;
+      });
+    }
+    if (!uses(blocks, /^sound_/) && !uses(monitors, /^sound_/)) {
+      report.removedAssets += t.sounds.length;
+      t.sounds.length = 0;
+    }
+  }
+};
+
 // Do not change the name contract when authors can construct names at runtime.
 // For literal-only broadcasts, change definitions and all referenced menus as a unit.
 const compactBroadcasts = (targets, blocks) => {
@@ -100,7 +135,18 @@ export const prepareState = (project, options, report) => {
     blocks.some(b => b.opcode && !coreBlock.test(b.opcode) && !builtins.has(b.opcode.split('_')[0])) ||
     Object.keys(project.extensionURLs || {}).length || targets.some(t =>
       Object.values(t.comments || {}).some(c => c.text.includes('#code'))));
-  const reflective = dynamic || blocks.some(block => block.opcode === 'sensing_of');
+  const properties = new Set();
+  let unknownProperty = dynamic;
+  for (const block of blocks) {
+    if (block.opcode !== 'sensing_of') continue;
+    const field = block.fields && block.fields.PROPERTY;
+    if (!field || typeof field[0] !== 'string' || (block.inputs && block.inputs.PROPERTY)) {
+      unknownProperty = true;
+    } else {
+      properties.add(field[0]);
+    }
+  }
+  const reflective = unknownProperty || properties.size > 0;
   for (const block of blocks) {
     if (/^data_(show|hide)(variable|list)$/.test(block.opcode)) {
       const fields = block.fields || {};
@@ -109,6 +155,12 @@ export const prepareState = (project, options, report) => {
     }
   }
   report.dynamicNames = reflective;
+  report.customAccess = dynamic;
+  report.removedAssets = 0;
+  report.hiddenNames = 0;
+  report.externalContent = !!(options.custom.js || options.custom.css || options.app.icon ||
+    options.loadingScreen.image || options.cursor.custom || options.extensions.length ||
+    Object.keys(project.extensionURLs || {}).length);
   report.staticBroadcasts = !dynamic && compactBroadcasts(targets, blocks);
   const state = {
     projectVersion: 3,
@@ -122,9 +174,14 @@ export const prepareState = (project, options, report) => {
     extensionStorage: project.extensionStorage,
     customFonts: (project.customFonts || []).map(font => pick(font, 'system family fallback md5ext'))
   };
+  if (!reflective && !state.extensions.length && !project.extensionStorage &&
+      !blocks.some(b => b.opcode && !coreBlock.test(b.opcode)) &&
+      !targets.some(t => t.extensionStorage) && options.compiler.zeroOptimize !== false) {
+    trimDefaults(targets, state, report);
+  }
   // IDs must be unique across the stage and sprites. Preserve public IDs, even
   // if the corresponding variable has no direct reference in a compiled script.
-  const reserved = new Set();
+  const reserved = new Set(properties);
   for (const t of targets) {
     for (const dict of [t.variables, t.lists, t.broadcasts]) {
       for (const [id, data] of Object.entries(dict || {})) {
@@ -138,7 +195,8 @@ export const prepareState = (project, options, report) => {
     const slots = new Map();
     for (const kind of ['variables', 'lists']) {
       for (const [id, data] of Object.entries(target[kind] || {})) {
-        const visible = reflective || watched.has(id) || data[2] || String(data[0]).startsWith('☁');
+        const visible = unknownProperty || properties.has(data[0]) || watched.has(id) || data[2] ||
+          String(data[0]).startsWith('☁');
         if (visible) {
           state.targets[i][kind][id] = data;
           report.publicVariables++;
@@ -163,40 +221,6 @@ export const prepareState = (project, options, report) => {
     }
     return slot;
   };
-  return {state, slotFor};
-};
-
-const assetNames = function * (state) {
-  for (const target of state.targets) {
-    for (const asset of [...target.costumes, ...target.sounds]) {
-      yield asset.md5ext || (asset.assetId + '.' + asset.dataFormat);
-      if (asset.textLayerMD5) yield asset.textLayerMD5;
-    }
-  }
-  for (const font of state.customFonts) {
-    if (!font.system) yield font.md5ext;
-  }
-};
-
-// Start from an empty archive. Never copy unknown files, an old project.json,
-// editor extras, or a second project from a subdirectory.
-export const copyAssets = async (source, destination, state, checkAbort) => {
-  const byName = new Map();
-  for (const [path, file] of Object.entries(source.files)) {
-    if (file.dir) continue;
-    const parts = path.split('/');
-    if (parts.length > 2) continue;
-    const name = parts.pop();
-    if (!byName.has(name) || path === name) byName.set(name, file);
-  }
-  const names = new Set(assetNames(state));
-  for (const name of names) {
-    checkAbort();
-    if (typeof name !== 'string' || !/^[^/\\:]+\.(png|svg|jpg|jpeg|bmp|gif|wav|mp3|ogg|flac|m4a|webp|ttf|otf|woff2?)$/i.test(name) ||
-        !byName.has(name)) {
-      throw new Error('ZeroBreach: missing or invalid referenced asset: ' + name);
-    }
-    destination.file(name, await byName.get(name).async('uint8array'));
-  }
-  return names.size;
+  const unreferenced = () => maps.reduce((n, map) => n + map.size, 0) - report.privateVariables;
+  return {state, slotFor, unreferenced};
 };

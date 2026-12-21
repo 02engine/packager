@@ -6,7 +6,7 @@ Converts Scratch projects into HTML files, zip archives, or executable programs 
 
 ## ZeroBreach
 
-For an SB3 project, enable **ZeroBreach** in Advanced Options to build a v2 release. The switch overrides legacy compiler and extension settings for this build. Turning it off restores the earlier selections. Keep the original project separately. Offline code and assets can still be inspected.
+For SB3 projects, enable **ZeroBreach** in Advanced Options to build a v3 offline release. ZeroBreach removes editor data, encrypts compiled scripts and bundled assets, and lets sprites share identical resources and script definitions.
 
 See [implementation details, dependencies and tests](ZeroBreach.md).
 

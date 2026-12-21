@@ -2,7 +2,9 @@
 
 ## 02Engine ZeroBreach
 
-Set `packager.options.compiler.zeroBreach = true` before calling `await packager.package()` on an SB3 project. This selects the optimized v2 release loader, private extension context and embedded extensions. A failed release build rejects the promise. There is no automatic fallback to distributing an SB3. Read `packager.releaseReport` after a successful build for counts of scripts, procedures, inlined calls, Wasm kernels, assets and retained names. Keep a separate source backup. Offline releases can still be inspected.
+Set `packager.options.compiler.zeroBreach = true` before calling `await packager.package()` on an SB3 project. This selects v3 authenticated encryption, private extension context and embedded extensions. Distribute the matching launcher and payload together. Keep the original SB3 separately. A failed release build rejects the promise without distributing the source.
+
+The compiler options `zeroOptimize` (asset cleanup), `zeroShare` (script factory reuse) and `zeroPrecompute` (literal text folding) default to true for ZeroBreach. Disabling these optimizations leaves the encrypted release format enabled. Read `packager.releaseReport` for build counts, asset savings and indicators for dynamic names or external content. Use Node.js 22 or newer with Web Crypto. See [ZeroBreach](https://github.com/02engine/packager/blob/main/ZeroBreach.md) for compatibility limits.
 
 ## Installing
 

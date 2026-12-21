@@ -423,13 +423,28 @@
       "string": "Maximum offline protection"
     },
     "zeroBreachDescription": {
-      "string": "For SB3 projects. Replaces standard precompilation and obfuscation with an optimized release. Removes editor data and compiles eligible calculations to WebAssembly. Assets, extensions and some runtime names remain accessible. Offline builds can still be analyzed."
+      "string": "Encrypt compiled scripts and bundled assets, remove editor data and trim duplicate resources for offline SB3 releases."
+    },
+    "zeroOptimize": {
+      "string": "Trim unused assets and names, remove PNG tool metadata and deduplicate files"
+    },
+    "zeroShare": {
+      "string": "Share identical script factories while keeping sprite state separate"
+    },
+    "zeroPrecompute": {
+      "string": "Precompute literal text joins and lengths"
     },
     "zeroBreachProgress": {
       "string": "Building ZeroBreach release ({current}/{total})"
     },
     "zeroBreachReport": {
-      "string": "ZeroBreach compiled {scripts} scripts, inlined {inlined} calls, emitted {kernels} Wasm functions and retained {public} variable or list names."
+      "string": "ZeroBreach compiled {scripts} scripts, inlined {inlined} calls and emitted {kernels} Wasm functions. Shared script definitions ({shared}) · Precomputed expressions ({precomputed}) · Encrypted assets ({assets}) · Release pages ({pages}) · Removed asset references ({removed}) · Removed variables or lists ({variables}) · Bytes saved by cleanup and deduplication ({bytes}) · Retained variable or list names ({public})"
+    },
+    "zeroNamesRetained": {
+      "string": "Dynamic access requires some names to be retained."
+    },
+    "zeroExternal": {
+      "string": "Shell images, custom code or extensions may be outside the encrypted payload."
     },
     "compiledProject": {
       "string": "Precompile scripts into package (experimental)"
@@ -453,7 +468,7 @@
       "string": "New in {version}"
     },
     "zeroBreachAnnouncement": {
-      "string": "ZeroBreach adds offline protection for SB3 projects. It precompiles scripts and removes editor data to make the original blocks harder to reconstruct. It also compiles selected calculations to WebAssembly."
+      "string": "ZeroBreach protects offline SB3 releases by precompiling scripts, encrypting bundled assets and removing editor data. Sprites can share identical scripts and assets. Eligible calculations compile to WebAssembly."
     },
     "jumpToZeroBreach": {
       "string": "Go to ZeroBreach"

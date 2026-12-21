@@ -449,8 +449,8 @@ class Scaffolding extends EventTarget {
     return this.vm.loadProject(data).then(() => this._projectReady());
   }
 
-  loadRelease (bytes) {
-    return loadRelease(this.vm, bytes).then(() => this._projectReady());
+  loadRelease (bytes, keyBytes) {
+    return loadRelease(this.vm, bytes, keyBytes).then(() => this._projectReady());
   }
 
   _projectReady () {

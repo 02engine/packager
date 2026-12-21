@@ -1,26 +1,28 @@
 'use strict';
 
-// This file is also shipped verbatim with Node CLI exports. Only use dependencies
-// declared by the CLI. Keep the VM boundary here, alongside the v2 format checks.
+// Shipped verbatim with the Node CLI alongside zero-container.js.
 const JSZip = require('@turbowarp/jszip');
+const {openContainer} = require('./zero-container');
 const sb3 = require('scratch-vm/src/serialization/sb3');
 const execute = require('scratch-vm/src/compiler/jsexecute');
 
 const check = condition => {
-  if (!condition) throw new Error('Invalid or unsupported ZeroBreach release (expected v2).');
+  if (!condition) throw new Error('Invalid or unsupported ZeroBreach release.');
 };
 
-const register = (runtime, entries, factories) => {
+const register = (runtime, entries, factories, version) => {
   const originals = runtime.targets.filter(t => t.isOriginal);
   check(Array.isArray(entries) && entries.length === originals.length &&
-    Array.isArray(factories) && factories.length === originals.length);
+    Array.isArray(factories) && (version === 3 || factories.length === originals.length));
   const compiled = [];
   const hats = new Map();
   for (let i = 0; i < originals.length; i++) {
     const target = originals[i];
     const scripts = Object.create(null);
-    const [events, count] = entries[i];
-    const functions = factories[i];
+    const [events, count, indices] = entries[i];
+    if (version === 3) check(Array.isArray(indices) && indices.every(n =>
+      Number.isSafeInteger(n) && n >= 0 && n < factories.length));
+    const functions = version === 3 ? indices.map(n => factories[n]) : factories[i];
     check(Array.isArray(events) && Number.isSafeInteger(count) && count >= 0 &&
       Array.isArray(functions) && functions.length === events.length + count &&
       functions.every(f => typeof f === 'function'));
@@ -48,13 +50,18 @@ const register = (runtime, entries, factories) => {
   for (const [opcode, value] of hats) runtime._compiledHats.set(opcode, value);
 };
 
-module.exports = async function loadRelease (vm, bytes) {
-  const zip = await JSZip.loadAsync(bytes);
+module.exports = async function loadRelease (vm, input, keyBytes) {
+  const bytes = ArrayBuffer.isView(input) ?
+    new Uint8Array(input.buffer, input.byteOffset, input.byteLength) : new Uint8Array(input);
+  // Only keyless legacy callers may select v2. A damaged v3 payload cannot
+  // cause a downgrade to the unencrypted format.
+  const legacy = !keyBytes && bytes[0] === 0x50 && bytes[1] === 0x4b;
+  const zip = legacy ? await JSZip.loadAsync(bytes) : await openContainer(bytes, keyBytes);
   const manifest = zip.file('state.json');
   const program = zip.file('program.js');
   check(manifest && program);
-  const {version, state, kernels} = JSON.parse(await manifest.async('string'));
-  check(version === 2 && state && Array.isArray(state.targets) && state.targets.length &&
+  const {version, state, kernels, entries: legacyEntries} = JSON.parse(await manifest.async('string'));
+  check(version === (legacy ? 2 : 3) && state && Array.isArray(state.targets) && state.targets.length &&
     Number.isSafeInteger(kernels) && kernels >= 0);
   for (const target of state.targets) {
     check(!target.blocks);
@@ -70,15 +77,19 @@ module.exports = async function loadRelease (vm, bytes) {
     math = instance.exports;
     check(Object.keys(math).length === kernels);
   }
-  const link = execute.scopedEval(await program.async('string'));
-  check(typeof link === 'function');
-  const [entries, factories] = link(math);
+  const source = await program.async('string');
   vm.clear();
   const runtime = vm.runtime;
   const {targets, extensions} = await sb3.deserialize(state, runtime, zip);
+  if (!legacy) await zip.verify();
+  const link = execute.scopedEval(source);
+  check(typeof link === 'function');
+  // Early v2 preview builds stored the event table in the manifest.
+  const linked = link(math);
+  const [entries, factories] = legacy && Array.isArray(legacyEntries) ? [legacyEntries, linked] : linked;
   for (const id of state.extensions || []) extensions.extensionIDs.add(id);
   await vm.installTargets(targets, extensions, true);
-  register(runtime, entries, factories);
+  register(runtime, entries, factories, version);
   runtime.setCompilerOptions({enabled: false, warpTimer: runtime.compilerOptions.warpTimer});
   runtime.handleProjectLoaded();
 };
