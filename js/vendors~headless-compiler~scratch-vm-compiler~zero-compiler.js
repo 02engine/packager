@@ -17553,7 +17553,9 @@ const InputType = {
   /** Any value type (a type a scratch variable can hold). Equal to NUMBER_OR_NAN | STRING | BOOLEAN */
   ANY: 0x1FFF,
   /** An array of values in the form [R, G, B] */
-  COLOR: 0x2000
+  COLOR: 0x2000,
+  /** A Gandi/CCW-style advanced value object which must preserve identity through compat-layer blocks. */
+  ADVANCED: 0x4000
 };
 
 /**
@@ -19517,7 +19519,7 @@ class ScriptTreeGenerator {
     for (const name of Object.keys(block.fields)) {
       fields[name] = block.fields[name].value;
     }
-    return new IntermediateInput(InputOpcode.COMPATIBILITY_LAYER, InputType.ANY, {
+    return new IntermediateInput(InputOpcode.COMPATIBILITY_LAYER, InputType.ADVANCED, {
       opcode: block.opcode,
       id: block.id,
       inputs,
@@ -20960,7 +20962,7 @@ runtimeFunctions.startHats = "const startHats = (requestedHat, optMatchFields) =
  * Implements "thread waiting", where scripts are halted until all the scripts have finished executing.
  * @param {Array} threads The list of threads.
  */
-runtimeFunctions.waitThreads = "const waitThreads = function*(threads) {\n    const thread = globalState.thread;\n    const runtime = thread.target.runtime;\n\n    while (true) {\n        // determine whether any threads are running\n        let anyRunning = false;\n        for (let i = 0; i < threads.length; i++) {\n            if (runtime.threads.indexOf(threads[i]) !== -1) {\n                anyRunning = true;\n                break;\n            }\n        }\n        if (!anyRunning) {\n            // all threads are finished, can resume\n            return;\n        }\n\n        let allWaiting = true;\n        for (let i = 0; i < threads.length; i++) {\n            if (!runtime.isWaitingThread(threads[i])) {\n                allWaiting = false;\n                break;\n            }\n        }\n        if (allWaiting) {\n            thread.status = 3; // STATUS_YIELD_TICK\n        }\n\n        yield;\n    }\n}";
+runtimeFunctions.waitThreads = "const waitThreads = function*(threads) {\n    const thread = globalState.thread;\n    const runtime = thread.target.runtime;\n\n    while (true) {\n        // determine whether any threads are running\n        let anyRunning = false;\n        for (let i = 0; i < threads.length; i++) {\n            if (runtime.isActiveThread(threads[i])) {\n                anyRunning = true;\n                break;\n            }\n        }\n        if (!anyRunning) {\n            // all threads are finished, can resume\n            return;\n        }\n\n        let allWaiting = true;\n        for (let i = 0; i < threads.length; i++) {\n            if (!runtime.isWaitingThread(threads[i])) {\n                allWaiting = false;\n                break;\n            }\n        }\n        if (allWaiting) {\n            thread.status = 3; // STATUS_YIELD_TICK\n        }\n\n        yield;\n    }\n}";
 
 /**
  * waitPromise: Wait until a Promise resolves or rejects before continuing.
@@ -21198,6 +21200,13 @@ const execute = thread => {
   globalState.thread = thread;
   thread.generator.next();
 };
+const executeWithPerf = thread => {
+  globalState.thread = thread;
+  const start = performance.now();
+  thread.generator.next();
+  const elapsed = performance.now() - start;
+  thread.target.runtime.recordThreadPerf(thread, elapsed);
+};
 const threadStack = [];
 const saveGlobalState = () => {
   threadStack.push(globalState.thread);
@@ -21234,6 +21243,7 @@ execute.scopedEval = scopedEval;
 execute.runtimeFunctions = runtimeFunctions;
 execute.saveGlobalState = saveGlobalState;
 execute.restoreGlobalState = restoreGlobalState;
+execute.withPerf = executeWithPerf;
 module.exports = execute;
 
 /***/ }),
@@ -21428,7 +21438,7 @@ class JSGenerator {
    */
   tryTrigLookup(input, table) {
     // For constant integer angles, use lookup table directly
-    if (input.opcode === InputOpcode.CONSTANT && input.isAlwaysType(InputType.NUMBER_INT)) {
+    if (input.opcode === InputOpcode.CONSTANT && input.isAlwaysType(InputType.NUMBER_INT) && !Object.is(input.inputs.value, -0)) {
       const angle = input.inputs.value;
       const normalizedAngle = (angle % 360 + 360) % 360;
       // Return the precomputed value directly
@@ -21438,11 +21448,9 @@ class JSGenerator {
         return this.formatNumber(Math.round(Math.cos(Math.PI * normalizedAngle / 180) * 1e10) / 1e10);
       }
     }
-    // For integer-typed inputs, use lookup table at runtime
-    if (input.isAlwaysType(InputType.NUMBER_INT)) {
-      const expr = this.descendInput(input);
-      return "(".concat(table, "[(").concat(expr, " | 0) % 360] || 0)");
-    }
+    // Do not use the table for non-constant values. Correctly preserving
+    // negative zero and integers outside the signed 32-bit range requires
+    // evaluating the input once and adds more overhead than Math.sin/cos.
     return null;
   }
 
@@ -22271,7 +22279,9 @@ class JSGenerator {
 
             // Check if we can unroll the loop (small constant iterations)
             const MAX_UNROLL_ITERATIONS = 3;
-            if (node.times.isAlwaysType(InputType.NUMBER_INT) && timesValue > 0 && timesValue <= MAX_UNROLL_ITERATIONS && !this.warpTimer &&
+            if (node.times.isAlwaysType(InputType.NUMBER_INT) && timesValue > 0 && timesValue <= MAX_UNROLL_ITERATIONS && this.isWarp &&
+            // normal-mode loops must yield between iterations
+            !this.warpTimer &&
             // Don't unroll if warp timer is needed
             node.do.blocks.length > 0) {
               // Unroll the loop
@@ -22592,7 +22602,7 @@ class JSGenerator {
           const value = this.localVariables.next();
           this.source += "const ".concat(value, " = ").concat(this.descendInput(node.input), ";");
           // blocks like legacy no-ops can return a literal `undefined`
-          this.source += "if (".concat(value, " !== undefined) runtime.visualReport(target, \"").concat(sanitize(this.script.topBlockId), "\", ").concat(value, ");\n");
+          this.source += "if (".concat(value, " !== undefined) runtime.visualReport(\"").concat(sanitize(this.script.topBlockId), "\", ").concat(value, ");\n");
           break;
         }
       default:
@@ -22747,7 +22757,8 @@ class JSGenerator {
     let result = 'yield* executeInCompatibilityLayer({';
     for (const inputName of Object.keys(node.inputs)) {
       const input = node.inputs[inputName];
-      const compiledInput = this.descendInput(input);
+      const compiledNode = this.descendInput(input);
+      const compiledInput = compiledNode && typeof compiledNode.asSafe === 'function' ? compiledNode.asSafe() : compiledNode;
       result += "\"".concat(sanitize(inputName), "\":").concat(compiledInput, ",");
     }
     for (const fieldName of Object.keys(node.fields)) {
@@ -23019,7 +23030,7 @@ class ScriptTreeGeneratorStub {
   descendInputFromNewCompiler(block) {
     const node = this.descendInput.call(this.fakeThis, block);
     if (node) {
-      return new IntermediateInput(InputOpcode.OLD_COMPILER_COMPATIBILITY_LAYER, InputType.ANY, {
+      return new IntermediateInput(InputOpcode.OLD_COMPILER_COMPATIBILITY_LAYER, InputType.ADVANCED, {
         oldNode: node
       }, true);
     }
@@ -23099,6 +23110,9 @@ class TypedInput {
     return this.source;
   }
   asSafe() {
+    if (this.intermediate && this.intermediate.type === InputType.ADVANCED) {
+      return this.source;
+    }
     return this.asUnknown();
   }
   isAlwaysNumber() {
@@ -24357,7 +24371,8 @@ class Blocks {
           break;
         }
       case 'comment_create':
-        this.resetCache(); // tw: comments can affect compilation
+        // Only attached comments can contain compiler directives.
+        if (e.blockId) this.resetCache();
         if (this.runtime.getEditingTarget()) {
           const currTarget = this.runtime.getEditingTarget();
           currTarget.createComment(e.commentId, e.blockId, e.text, e.xy.x, e.xy.y, e.width, e.height, e.minimized);
@@ -24375,7 +24390,6 @@ class Blocks {
         this.emitProjectChanged();
         break;
       case 'comment_change':
-        this.resetCache(); // tw: comments can affect compilation
         if (this.runtime.getEditingTarget()) {
           const currTarget = this.runtime.getEditingTarget();
           if (!Object.prototype.hasOwnProperty.call(currTarget.comments, e.commentId)) {
@@ -24384,6 +24398,9 @@ class Blocks {
           }
           const comment = currTarget.comments[e.commentId];
           const change = e.newContents_;
+          if (Object.prototype.hasOwnProperty.call(change, 'text') && comment.blockId) {
+            this.resetCache();
+          }
           if (Object.prototype.hasOwnProperty.call(change, 'minimized')) {
             comment.minimized = change.minimized;
           }
@@ -24412,7 +24429,7 @@ class Blocks {
         }
         break;
       case 'comment_delete':
-        this.resetCache(); // tw: comments can affect compilation
+        if (e.blockId) this.resetCache(); // attached comments can affect compilation
         if (this.runtime.getEditingTarget()) {
           const currTarget = this.runtime.getEditingTarget();
           if (!Object.prototype.hasOwnProperty.call(currTarget.comments, e.commentId)) {
@@ -24441,17 +24458,38 @@ class Blocks {
 
   /**
    * Reset all runtime caches.
+   * @param {boolean} preserveCompiled Keep compiled script and procedure results.
    */
   resetCache() {
+    let preserveCompiled = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+    const compiledScripts = preserveCompiled ? this._cache.compiledScripts : {};
+    const compiledProcedures = preserveCompiled ? this._cache.compiledProcedures : {};
     this._cache.inputs = {};
     this._cache.procedureParamNames = {};
     this._cache.procedureDefinitions = {};
     this._cache._executeCached = {};
     this._cache._monitored = null;
     this._cache.scripts = {};
-    this._cache.compiledScripts = {};
-    this._cache.compiledProcedures = {};
+    this._cache.compiledScripts = compiledScripts;
+    this._cache.compiledProcedures = compiledProcedures;
     this._cache.proceduresPopulated = false;
+  }
+
+  /**
+   * Reset runtime caches while invalidating only the compiled top-level
+   * script containing a changed block. Procedure definitions fall back to a
+   * full invalidation because any script may call them.
+   * @param {string} blockId Changed block ID.
+   */
+  resetCacheForScript(blockId) {
+    const topBlockId = this.getTopLevelScript(blockId);
+    const topBlock = topBlockId && this.getBlock(topBlockId);
+    if (!topBlockId || !topBlock || topBlock.opcode === 'procedures_definition') {
+      this.resetCache();
+      return;
+    }
+    this.resetCache(true);
+    delete this._cache.compiledScripts[topBlockId];
   }
 
   /**
@@ -24606,7 +24644,12 @@ class Blocks {
         }
     }
     this.emitProjectChanged();
-    this.resetCache();
+    if (args.element === 'checkbox') {
+      // Visibility changes affect monitor caches, not executable code.
+      this.resetCache(true);
+    } else {
+      this.resetCacheForScript(args.id);
+    }
   }
 
   /**
@@ -24618,10 +24661,12 @@ class Blocks {
       return;
     }
     const block = this._blocks[e.id];
+    const oldTopBlockId = this.getTopLevelScript(e.id);
     // Track whether a change actually occurred
     // ignoring changes like routine re-positioning
     // of a block when loading a workspace
     let didChange = false;
+    let structureChanged = false;
 
     // Move coordinate changes.
     if (e.newCoordinate) {
@@ -24642,6 +24687,7 @@ class Blocks {
       }
       this._blocks[e.id].parent = null;
       didChange = true;
+      structureChanged = true;
     }
 
     // Is this block a top-level block?
@@ -24674,8 +24720,13 @@ class Blocks {
       }
       this._blocks[e.id].parent = e.newParent;
       didChange = true;
+      structureChanged = true;
     }
-    this.resetCache();
+    if (structureChanged) {
+      const newTopBlockId = this.getTopLevelScript(e.id);
+      this.resetCacheForScript(oldTopBlockId);
+      if (newTopBlockId !== oldTopBlockId) this.resetCacheForScript(newTopBlockId);
+    }
     if (didChange) this.emitProjectChanged();
   }
 
@@ -25350,7 +25401,7 @@ const handleReport = function handleReport(resolvedValue, sequencer, thread, blo
     // at the top of the thread stack.
     if (lastOperation && typeof resolvedValue !== 'undefined' && thread.atStackTop()) {
       if (thread.stackClick) {
-        sequencer.runtime.visualReport(thread.target, currentBlockId, resolvedValue);
+        sequencer.runtime.visualReport(currentBlockId, resolvedValue);
       }
       if (thread.updateMonitor) {
         const targetId = sequencer.runtime.monitorBlocks.getBlock(currentBlockId).targetId;
@@ -26348,6 +26399,8 @@ const ScratchLinkWebSocket = __webpack_require__(/*! ../util/scratch-link-websoc
 const FontManager = __webpack_require__(/*! ./tw-font-manager */ "./node_modules/scratch-vm/src/engine/tw-font-manager.js");
 const fetchWithTimeout = __webpack_require__(/*! ../util/fetch-with-timeout */ "./node_modules/scratch-vm/src/util/fetch-with-timeout.js");
 const platform = __webpack_require__(/*! ./tw-platform.js */ "./node_modules/scratch-vm/src/engine/tw-platform.js");
+const globalFormatMessage = __webpack_require__(/*! format-message */ "./node_modules/format-message/index.js");
+const isAdvancedValue = __webpack_require__(/*! ../util/is-advanced-value */ "./node_modules/scratch-vm/src/util/is-advanced-value.js");
 
 // Virtual I/O devices.
 const Clock = __webpack_require__(/*! ../io/clock */ "./node_modules/scratch-vm/src/io/clock.js");
@@ -26539,7 +26592,11 @@ class Runtime extends EventEmitter {
      * @type {Array.<Thread>}
      */
     this.threads = [];
+
+    /** @type {Set<Thread>} */
+    this._activeThreads = new Set();
     this.threadMap = new Map();
+    this._monitorThreadMap = new Map();
 
     /**
      * Precompiled script bundles keyed by runtime target id.
@@ -26844,6 +26901,31 @@ class Runtime extends EventEmitter {
      * Responsible for managing custom fonts.
      */
     this.fontManager = new FontManager(this);
+    this.logSystem = {
+      info: function info() {
+        return console.info(...arguments);
+      },
+      log: function log() {
+        return console.log(...arguments);
+      },
+      warn: function warn() {
+        return console.warn(...arguments);
+      },
+      error: function error() {
+        return console.error(...arguments);
+      }
+    };
+    this.ccwAPI = {};
+    this.SafeObject = {
+      getActualObject: value => value
+    };
+    this.threadPerfEnabled = false;
+    this.threadPerfActive = false;
+    this.threadPerfExecute = compilerExecute;
+    this.threadPerfStats = new Map();
+    this.threadPerfTrackAll = true;
+    this.threadPerfSelectedKeys = new Set();
+    this.threadPerfExcludedKeys = new Set();
 
     /**
      * Maps extension ID to a JSON-serializable value.
@@ -26860,6 +26942,87 @@ class Runtime extends EventEmitter {
      * Total number of finished or errored scratch-storage load() requests since the runtime was created or cleared.
      */
     this.finishedAssetRequests = 0;
+    this.signature = null;
+  }
+  attachBlocks(scratchBlocks) {
+    this.scratchBlocks = scratchBlocks;
+  }
+  setThreadPerfEnabled(enabled) {
+    this.threadPerfEnabled = Boolean(enabled);
+    this.threadPerfActive = this._computeThreadPerfActive();
+    this.threadPerfExecute = this.threadPerfActive ? compilerExecute.withPerf : compilerExecute;
+  }
+  setThreadPerfSelection() {
+    let {
+      trackAll,
+      selectedKeys = [],
+      excludedKeys = []
+    } = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+    this.threadPerfTrackAll = trackAll !== false;
+    this.threadPerfSelectedKeys = new Set(selectedKeys);
+    this.threadPerfExcludedKeys = new Set(excludedKeys);
+    this.threadPerfActive = this._computeThreadPerfActive();
+    this.threadPerfExecute = this.threadPerfActive ? compilerExecute.withPerf : compilerExecute;
+  }
+  _computeThreadPerfActive() {
+    if (!this.threadPerfEnabled) {
+      return false;
+    }
+    if (this.threadPerfTrackAll) {
+      return true;
+    }
+    return this.threadPerfSelectedKeys.size > 0;
+  }
+  resetThreadPerfStats() {
+    this.threadPerfStats.clear();
+  }
+  recordThreadPerf(thread, elapsed) {
+    if (!this.threadPerfEnabled || !thread || !thread.target) {
+      return;
+    }
+    const key = "".concat(thread.target.id, ":").concat(thread.topBlock);
+    if (this.threadPerfTrackAll) {
+      if (this.threadPerfExcludedKeys.has(key)) {
+        return;
+      }
+    } else if (!this.threadPerfSelectedKeys.has(key)) {
+      return;
+    }
+    const targetName = typeof thread.target.getName === 'function' ? thread.target.getName() : '';
+    const previous = this.threadPerfStats.get(key) || {
+      key,
+      threadKey: key,
+      targetId: thread.target.id,
+      targetName,
+      topBlockId: thread.topBlock,
+      compiled: !!thread.isCompiled,
+      count: 0,
+      totalTime: 0,
+      maxTime: 0,
+      lastTime: 0
+    };
+    previous.count += 1;
+    previous.totalTime += elapsed;
+    previous.maxTime = Math.max(previous.maxTime, elapsed);
+    previous.lastTime = elapsed;
+    previous.avgTime = previous.totalTime / previous.count;
+    this.threadPerfStats.set(key, previous);
+  }
+  getThreadPerfSnapshot() {
+    return Array.from(this.threadPerfStats.values()).map(entry => Object.assign({}, entry));
+  }
+  setCCWAPI(ccwAPI) {
+    this.ccwAPI = ccwAPI;
+  }
+  getFormatMessage(message) {
+    const formatMessage = globalFormatMessage.namespace();
+    return function () {
+      formatMessage.setup({
+        locale: globalFormatMessage.setup().locale,
+        translations: message
+      });
+      return formatMessage(...arguments);
+    };
   }
   clearCompiledProjectData() {
     this._compiledTargetScripts.clear();
@@ -27209,6 +27372,14 @@ class Runtime extends EventEmitter {
   }
 
   /**
+   * Event name for sprite info changed (from sprite info panel or dragging).
+   * @const {string}
+   */
+  static get SPRITE_INFO_CHANGED() {
+    return 'SPRITE_INFO_CHANGED';
+  }
+
+  /**
    * Event name for monitors update.
    * @const {string}
    */
@@ -27538,6 +27709,49 @@ class Runtime extends EventEmitter {
   }
 
   /**
+   * Remove an extension's category and registered primitives from runtime block info.
+   * @param {string} extensionId - the extension ID
+   * @private
+   */
+  _unregisterExtensionPrimitives(extensionId) {
+    const categoryIndex = this._blockInfo.findIndex(info => info.id === extensionId);
+    if (categoryIndex !== -1) {
+      this._blockInfo.splice(categoryIndex, 1);
+    }
+    const opcodePrefix = "".concat(extensionId, "_");
+    const removeByPrefix = object => {
+      for (const key of Object.keys(object)) {
+        if (key.startsWith(opcodePrefix)) {
+          delete object[key];
+        }
+      }
+    };
+    removeByPrefix(this._primitives);
+    removeByPrefix(this._hats);
+    removeByPrefix(this._flowing);
+  }
+
+  /**
+   * Reorder extension categories inside runtime block info.
+   * @param {Array<string>} extensionIds Ordered extension IDs
+   * @private
+   */
+  _setExtensionOrder(extensionIds) {
+    const targetIds = new Set(extensionIds);
+    const reordered = [];
+    const preserved = [];
+    for (const info of this._blockInfo) {
+      if (info && targetIds.has(info.id)) {
+        reordered.push(info);
+      } else {
+        preserved.push(info);
+      }
+    }
+    const infoById = new Map(reordered.map(info => [info.id, info]));
+    this._blockInfo = preserved.concat(extensionIds.map(id => infoById.get(id)).filter(Boolean));
+  }
+
+  /**
    * Read extension information, convert menus, blocks and custom field types
    * and store the results in the provided category object.
    * @param {CategoryInfo} categoryInfo - the category to be filled
@@ -27627,7 +27841,7 @@ class Runtime extends EventEmitter {
           case 'string':
             return [formattedItem, formattedItem];
           case 'object':
-            return [maybeFormatMessage(item.text, extensionMessageContext), item.value];
+            return [maybeFormatMessage(item.text, extensionMessageContext), typeof item.value === 'string' ? item.value : String(item.value)];
           default:
             throw new Error("Can't interpret menu item: ".concat(JSON.stringify(item)));
         }
@@ -27719,7 +27933,7 @@ class Runtime extends EventEmitter {
    * @private
    */
   _convertForScratchBlocks(blockInfo, categoryInfo) {
-    if (blockInfo === '---') {
+    if (typeof blockInfo === 'string' && blockInfo.startsWith('---')) {
       return this._convertSeparatorForScratchBlocks(blockInfo);
     }
     if (blockInfo.blockType === BlockType.LABEL) {
@@ -28001,6 +28215,7 @@ class Runtime extends EventEmitter {
     // Determine whether the argument type is one of the known standard field types
     const argInfo = context.blockInfo.arguments[placeholder] || {};
     let argTypeInfo = ArgumentTypeMap[argInfo.type] || {};
+    const isDynamicPlaceholder = argInfo.type === null;
 
     // Field type not a standard field type, see if extension has registered custom field type
     if (!ArgumentTypeMap[argInfo.type] && context.categoryInfo.customFieldTypes[argInfo.type]) {
@@ -28023,7 +28238,7 @@ class Runtime extends EventEmitter {
         type: 'input_value',
         name: placeholder
       };
-      const defaultValue = typeof argInfo.defaultValue === 'undefined' ? null : maybeFormatMessage(argInfo.defaultValue, this.makeMessageContextForTarget()).toString();
+      const defaultValue = isDynamicPlaceholder || typeof argInfo.defaultValue === 'undefined' ? null : maybeFormatMessage(argInfo.defaultValue, this.makeMessageContextForTarget()).toString();
       if (argTypeInfo.check) {
         // Right now the only type of 'check' we have specifies that the
         // input slot on the block accepts Boolean reporters, so it should be
@@ -28050,6 +28265,11 @@ class Runtime extends EventEmitter {
         valueName = placeholder;
         shadowType = argTypeInfo.shadow && argTypeInfo.shadow.type || null;
         fieldName = argTypeInfo.shadow && argTypeInfo.shadow.fieldName || null;
+      }
+      if (isDynamicPlaceholder) {
+        valueName = placeholder;
+        shadowType = null;
+        fieldName = null;
       }
 
       // <value> is the ScratchBlocks name for a block input.
@@ -28318,9 +28538,8 @@ class Runtime extends EventEmitter {
     }
     if (this._coordinateSkinId === null) {
       this._createCoordinate();
-    } else {
-      this._setCoordinateVisible(visible);
     }
+    this._setCoordinateVisible(visible);
   }
 
   /**
@@ -28398,8 +28617,11 @@ class Runtime extends EventEmitter {
     thread.blockContainer = thread.updateMonitor ? this.monitorBlocks : target.blocks;
     thread.pushStack(id);
     this.threads.push(thread);
+    this._activeThreads.add(thread);
     if (!thread.stackClick && !thread.updateMonitor) {
       this.threadMap.set(thread.getId(), thread);
+    } else if (thread.updateMonitor) {
+      this._monitorThreadMap.set(thread.getId(), thread);
     }
 
     // tw: compile new threads. Do not attempt to compile monitor threads.
@@ -28416,6 +28638,12 @@ class Runtime extends EventEmitter {
   _stopThread(thread) {
     // Mark the thread for later removal
     thread.isKilled = true;
+    this._activeThreads.delete(thread);
+    if (!thread.stackClick && !thread.updateMonitor && this.threadMap.get(thread.getId()) === thread) {
+      this.threadMap.delete(thread.getId());
+    } else if (thread.updateMonitor && this._monitorThreadMap.get(thread.getId()) === thread) {
+      this._monitorThreadMap.delete(thread.getId());
+    }
     // Inform sequencer to stop executing that thread.
     this.sequencer.retireThread(thread);
   }
@@ -28434,20 +28662,24 @@ class Runtime extends EventEmitter {
     newThread.updateMonitor = thread.updateMonitor;
     newThread.blockContainer = thread.blockContainer;
     newThread.pushStack(thread.topBlock);
+    this._activeThreads.delete(thread);
+    this._activeThreads.add(newThread);
     // tw: when a thread is restarted, we have to check whether the previous script was attempted to be compiled.
     if (thread.triedToCompile && (this.compilerOptions.enabled || this.getCompiledScript(newThread.target, newThread.topBlock))) {
       newThread.tryCompile();
     }
     if (!newThread.stackClick && !newThread.updateMonitor) {
       this.threadMap.set(newThread.getId(), newThread);
+    } else if (newThread.updateMonitor) {
+      this._monitorThreadMap.set(newThread.getId(), newThread);
     }
     const i = this.threads.indexOf(thread);
     if (i > -1) {
       this.threads[i] = newThread;
       return newThread;
     }
-    this.threads.push(thread);
-    return thread;
+    this.threads.push(newThread);
+    return newThread;
   }
   emitCompileError(target, error) {
     this.emit(Runtime.COMPILE_ERROR, target, error);
@@ -28459,7 +28691,7 @@ class Runtime extends EventEmitter {
    * @return {boolean} True if the thread is active/running.
    */
   isActiveThread(thread) {
-    return thread.stack.length > 0 && thread.status !== Thread.STATUS_DONE && this.threads.indexOf(thread) > -1;
+    return thread.stack.length > 0 && thread.status !== Thread.STATUS_DONE && this._activeThreads.has(thread);
   }
 
   /**
@@ -28510,11 +28742,11 @@ class Runtime extends EventEmitter {
    */
   addMonitorScript(topBlockId, optTarget) {
     if (!optTarget) optTarget = this._editingTarget;
-    for (let i = 0; i < this.threads.length; i++) {
-      // Don't re-add the script if it's already running
-      if (this.threads[i].topBlock === topBlockId && this.threads[i].status !== Thread.STATUS_DONE && this.threads[i].updateMonitor) {
-        return;
-      }
+    const key = Thread.getIdFromTargetAndBlock(optTarget, topBlockId);
+    const existingThread = this._monitorThreadMap.get(key);
+    // Don't re-add asynchronous monitor reporters which are still running.
+    if (existingThread && existingThread.status !== Thread.STATUS_DONE) {
+      return;
     }
     // Otherwise add it.
     this._pushThread(topBlockId, optTarget, {
@@ -28595,10 +28827,6 @@ class Runtime extends EventEmitter {
       optMatchFields[opts] = optMatchFields[opts].toUpperCase();
     }
 
-    // tw: By assuming that all new threads will not interfere with eachother, we can optimize the loops
-    // inside the allScriptsByOpcodeDo callback below.
-    const startingThreadListLength = this.threads.length;
-
     // Consider all scripts, looking for hats with opcode `requestedHatOpcode`.
     this.allScriptsByOpcodeDo(requestedHatOpcode, (script, target) => {
       const {
@@ -28626,15 +28854,11 @@ class Runtime extends EventEmitter {
           return;
         }
       } else {
-        // If `restartExistingThreads` is false, we should
-        // give up if any threads with the top block are running.
-        for (let j = 0; j < startingThreadListLength; j++) {
-          if (this.threads[j].target === target && this.threads[j].topBlock === topBlockId &&
-          // stack click threads and hat threads can coexist
-          !this.threads[j].stackClick && this.threads[j].status !== Thread.STATUS_DONE) {
-            // Some thread is already running.
-            return;
-          }
+        // Stack-click and monitor threads are intentionally excluded
+        // from this index, matching the previous scan conditions.
+        const existingThread = this.threadMap.get(Thread.getIdFromTargetAndBlock(target, topBlockId));
+        if (existingThread && existingThread.status !== Thread.STATUS_DONE) {
+          return;
         }
       }
       // Start the thread with this top block.
@@ -28859,7 +29083,9 @@ class Runtime extends EventEmitter {
     }
     // Remove all remaining threads from executing in the next tick.
     this.threads = [];
+    this._activeThreads.clear();
     this.threadMap.clear();
+    this._monitorThreadMap.clear();
     this.resetRunId();
   }
   _renderInterpolatedPositions() {
@@ -28898,9 +29124,15 @@ class Runtime extends EventEmitter {
       this.profiler.start(stepProfilerId);
     }
 
-    // Clean up threads that were told to stop during or since the last step
-    this.threads = this.threads.filter(thread => !thread.isKilled);
-    this.updateThreadMap();
+    // Clean up killed threads in place to avoid allocating a new array each frame.
+    let activeThreadCount = 0;
+    for (let i = 0; i < this.threads.length; i++) {
+      const thread = this.threads[i];
+      if (!thread.isKilled) {
+        this.threads[activeThreadCount++] = thread;
+      }
+    }
+    this.threads.length = activeThreadCount;
 
     // Find all edge-activated hats, and add them to threads to be evaluated.
     for (const hatType in this._hats) {
@@ -28927,7 +29159,7 @@ class Runtime extends EventEmitter {
     this._updateGlows(doneThreads);
     // Add done threads so that even if a thread finishes within 1 frame, the green
     // flag will still indicate that a script ran.
-    this._emitProjectRunStatus(this.threads.length + doneThreads.length - this._getMonitorThreadCount([...this.threads, ...doneThreads]));
+    this._emitProjectRunStatus(this.threads.length + doneThreads.length - this._getMonitorThreadCount(this.threads) - this._getMonitorThreadCount(doneThreads));
     // Store threads that completed this iteration for testing and other
     // internal purposes.
     this._lastStepDoneThreads = doneThreads;
@@ -29313,18 +29545,12 @@ class Runtime extends EventEmitter {
    * @param {Array.<Thread>=} optExtraThreads Optional list of inactive threads.
    */
   _updateGlows(optExtraThreads) {
-    const searchThreads = [];
-    searchThreads.push(...this.threads);
-    if (optExtraThreads) {
-      searchThreads.push(...optExtraThreads);
-    }
     // Set of scripts that request a glow this frame.
     const requestedGlowsThisFrame = [];
+    const requestedGlowSet = new Set();
     // Final set of scripts glowing during this frame.
     const finalScriptGlows = [];
-    // Find all scripts that should be glowing.
-    for (let i = 0; i < searchThreads.length; i++) {
-      const thread = searchThreads[i];
+    const collectGlow = thread => {
       const target = thread.target;
       if (target === this._editingTarget) {
         const blockForThread = thread.blockGlowInFrame;
@@ -29334,16 +29560,27 @@ class Runtime extends EventEmitter {
             // Attempt to find in flyout blocks.
             script = this.flyoutBlocks.getTopLevelScript(blockForThread);
           }
-          if (script) {
+          if (script && !requestedGlowSet.has(script)) {
+            requestedGlowSet.add(script);
             requestedGlowsThisFrame.push(script);
           }
         }
       }
+    };
+    // Find all scripts that should be glowing without concatenating arrays.
+    for (let i = 0; i < this.threads.length; i++) {
+      collectGlow(this.threads[i]);
     }
+    if (optExtraThreads) {
+      for (let i = 0; i < optExtraThreads.length; i++) {
+        collectGlow(optExtraThreads[i]);
+      }
+    }
+    const previousGlowSet = new Set(this._scriptGlowsPreviousFrame);
     // Compare to previous frame.
     for (let j = 0; j < this._scriptGlowsPreviousFrame.length; j++) {
       const previousFrameGlow = this._scriptGlowsPreviousFrame[j];
-      if (requestedGlowsThisFrame.indexOf(previousFrameGlow) < 0) {
+      if (!requestedGlowSet.has(previousFrameGlow)) {
         // Glow turned off.
         this.glowScript(previousFrameGlow, false);
       } else {
@@ -29353,7 +29590,7 @@ class Runtime extends EventEmitter {
     }
     for (let k = 0; k < requestedGlowsThisFrame.length; k++) {
       const currentFrameGlow = requestedGlowsThisFrame[k];
-      if (this._scriptGlowsPreviousFrame.indexOf(currentFrameGlow) < 0) {
+      if (!previousGlowSet.has(currentFrameGlow)) {
         // Glow turned on.
         this.glowScript(currentFrameGlow, true);
         finalScriptGlows.push(currentFrameGlow);
@@ -29448,11 +29685,22 @@ class Runtime extends EventEmitter {
    * @param {string} blockId ID for the block.
    * @param {string} value Value to show associated with the block.
    */
-  visualReport(target, blockId, value) {
+  visualReport(targetOrBlockId, blockIdOrValue, optionalValue) {
+    let target = targetOrBlockId;
+    let blockId = blockIdOrValue;
+    let value = optionalValue;
+
+    // Gandi/CCW-style call signature: visualReport(blockId, value)
+    if (arguments.length === 2 || arguments.length >= 2 && typeof targetOrBlockId === 'string') {
+      target = this.getEditingTarget();
+      blockId = targetOrBlockId;
+      value = blockIdOrValue;
+    }
     if (target === this.getEditingTarget()) {
+      const visualValue = isAdvancedValue(value) ? value : String(value);
       this.emit(Runtime.VISUAL_REPORT, {
         id: blockId,
-        value: String(value)
+        value: visualValue
       });
     }
   }
@@ -29479,6 +29727,10 @@ class Runtime extends EventEmitter {
    * @return {boolean} true if monitor exists in the state and was updated, false if it did not exist.
    */
   requestUpdateMonitor(monitor) {
+    const advancedValue = monitor && typeof monitor.get === 'function' ? monitor.get('value') : null;
+    if (!Array.isArray(advancedValue) && isAdvancedValue(advancedValue) && typeof advancedValue.toString === 'function') {
+      monitor = monitor.set('value', advancedValue.toString());
+    }
     const id = monitor.get('id');
     if (this._monitorState.has(id)) {
       this._monitorState =
@@ -30054,7 +30306,13 @@ class Sequencer {
             this.runtime.threads[nextActiveThread] = thread;
             nextActiveThread++;
           } else {
-            this.runtime.threadMap.delete(thread.getId());
+            this.runtime._activeThreads.delete(thread);
+            if (this.runtime.threadMap.get(thread.getId()) === thread) {
+              this.runtime.threadMap.delete(thread.getId());
+            }
+            if (thread.updateMonitor && this.runtime._monitorThreadMap.get(thread.getId()) === thread) {
+              this.runtime._monitorThreadMap.delete(thread.getId());
+            }
             doneThreads.push(thread);
           }
         }
@@ -30074,7 +30332,7 @@ class Sequencer {
    */
   stepThread(thread) {
     if (thread.isCompiled) {
-      compilerExecute(thread);
+      thread.target.runtime.threadPerfExecute(thread);
       return;
     }
     let currentBlockId = thread.peekStack();
@@ -34840,6 +35098,17 @@ const serialize = function serialize(runtime, targetId) {
 
   // Assemble payload and return
   obj.meta = meta;
+  if (typeof runtime.signature !== 'undefined' && runtime.signature && (!Array.isArray(runtime.signature) || runtime.signature.length > 0)) {
+    obj.signature = runtime.signature;
+  } else {
+    let generatedUuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0,
+        v = c == 'x' ? r : r & 0x3 | 0x8;
+      return v.toString(16);
+    });
+    runtime.signature = generatedUuid;
+    obj.signature = generatedUuid;
+  }
   if (allowOptimization) {
     compress(obj);
   }
@@ -35530,6 +35799,18 @@ const checkPlatformCompatibility = (json, runtime) => {
  */
 const deserialize = async function deserialize(json, runtime, zip, isSingleSprite) {
   await checkPlatformCompatibility(json, runtime);
+  if (json && typeof json === 'object') {
+    if (!json.signature || Array.isArray(json.signature) && json.signature.length === 0) {
+      let generatedUuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+        var r = Math.random() * 16 | 0,
+          v = c == 'x' ? r : r & 0x3 | 0x8;
+        return v.toString(16);
+      });
+      json.signature = generatedUuid;
+      log.info("[Signature Injector] GeneratedUUID: ".concat(generatedUuid));
+    }
+    runtime.signature = json.signature;
+  }
   const extensions = {
     extensionIDs: new Set(),
     extensionURLs: new Map()
@@ -36657,7 +36938,7 @@ class RenderedTarget extends Target {
     // Filter out dragging targets. This means a sprite that is being dragged
     // can detect other sprites using touching <sprite>, but cannot be detected
     // by other sprites while it is being dragged. This matches Scratch 2.0 behavior.
-    const drawableCandidates = firstClone.sprite.clones.filter(clone => !clone.dragging).map(clone => clone.drawableID);
+    const drawableCandidates = firstClone.sprite.getDrawableCollisionCandidates();
     return this.renderer.isTouchingDrawables(this.drawableID, drawableCandidates);
   }
 
@@ -36900,6 +37181,7 @@ class RenderedTarget extends Target {
    */
   startDrag() {
     this.dragging = true;
+    this.sprite._drawableCollisionCandidates = null;
   }
 
   /**
@@ -36907,6 +37189,7 @@ class RenderedTarget extends Target {
    */
   stopDrag() {
     this.dragging = false;
+    this.sprite._drawableCollisionCandidates = null;
   }
 
   /**
@@ -37026,6 +37309,7 @@ class Sprite {
      * @type {Array.<!RenderedTarget>}
      */
     this.clones = [];
+    this._drawableCollisionCandidates = null;
     this.soundBank = null;
     if (this.runtime && this.runtime.audioEngine) {
       this.soundBank = this.runtime.audioEngine.createBank();
@@ -37086,6 +37370,7 @@ class Sprite {
     const newClone = new RenderedTarget(this, this.runtime);
     newClone.isOriginal = this.clones.length === 0;
     this.clones.push(newClone);
+    this._drawableCollisionCandidates = null;
     newClone.initAudio();
     if (newClone.isOriginal) {
       // Default to the sprite layer group if optLayerGroup is not provided
@@ -37108,7 +37393,14 @@ class Sprite {
     const cloneIndex = this.clones.indexOf(clone);
     if (cloneIndex >= 0) {
       this.clones.splice(cloneIndex, 1);
+      this._drawableCollisionCandidates = null;
     }
+  }
+  getDrawableCollisionCandidates() {
+    if (this._drawableCollisionCandidates === null) {
+      this._drawableCollisionCandidates = this.clones.filter(clone => !clone.dragging).map(clone => clone.drawableID);
+    }
+    return this._drawableCollisionCandidates;
   }
   duplicate() {
     const newSprite = new Sprite(null, this.runtime);
@@ -37804,6 +38096,18 @@ const getMonitorIdForBlockWithArgs = function getMonitorIdForBlockWithArgs(id, f
   return "".concat(id).concat(fieldString);
 };
 module.exports = getMonitorIdForBlockWithArgs;
+
+/***/ }),
+
+/***/ "./node_modules/scratch-vm/src/util/is-advanced-value.js":
+/*!***************************************************************!*\
+  !*** ./node_modules/scratch-vm/src/util/is-advanced-value.js ***!
+  \***************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports) {
+
+const isAdvancedValue = value => value && typeof value === 'object' && (typeof value.replace === 'function' || typeof value.valueOf === 'function' || typeof value.__ccwType === 'string');
+module.exports = isAdvancedValue;
 
 /***/ }),
 

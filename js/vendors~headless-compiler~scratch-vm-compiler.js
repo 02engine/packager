@@ -17900,9 +17900,10 @@ module.exports = SharedDispatch;
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-const dispatch = __webpack_require__(/*! ../dispatch/central-dispatch */ "./node_modules/scratch-vm/src/dispatch/central-dispatch.js");
+/* WEBPACK VAR INJECTION */(function(global) {const dispatch = __webpack_require__(/*! ../dispatch/central-dispatch */ "./node_modules/scratch-vm/src/dispatch/central-dispatch.js");
 const log = __webpack_require__(/*! ../util/log */ "./node_modules/scratch-vm/src/util/log.js");
 const maybeFormatMessage = __webpack_require__(/*! ../util/maybe-format-message */ "./node_modules/scratch-vm/src/util/maybe-format-message.js");
+const isAdvancedValue = __webpack_require__(/*! ../util/is-advanced-value */ "./node_modules/scratch-vm/src/util/is-advanced-value.js");
 const BlockType = __webpack_require__(/*! ./block-type */ "./node_modules/scratch-vm/src/extension-support/block-type.js");
 const SecurityManager = __webpack_require__(/*! ./tw-security-manager */ "./node_modules/scratch-vm/src/extension-support/tw-security-manager.js");
 
@@ -18107,8 +18108,7 @@ class ExtensionManager {
 
     //const sandboxMode = await this.securityManager.getSandboxMode(extensionURL);
     const sandboxMode = 'unsandboxed';
-    //const rewritten = await this.securityManager.rewriteExtensionURL(extensionURL);
-    const rewritten = extensionURL;
+    const rewritten = await this.securityManager.rewriteExtensionURL(extensionURL);
     if (sandboxMode === 'unsandboxed') {
       const {
         load
@@ -18116,12 +18116,57 @@ class ExtensionManager {
       const extensionObjects = await load(rewritten, this.vm).catch(error => this._failedLoadingExtensionScript(error));
       const fakeWorkerId = this.nextExtensionWorker++;
       this.workerURLs[fakeWorkerId] = extensionURL;
-      for (const extensionObject of extensionObjects) {
+      const registerUnsandboxedObject = extensionObject => {
         const extensionInfo = extensionObject.getInfo();
         const serviceName = "unsandboxed.".concat(fakeWorkerId, ".").concat(extensionInfo.id);
         dispatch.setServiceSync(serviceName, extensionObject);
         dispatch.callSync('extensions', 'registerExtensionServiceSync', serviceName);
         this._loadedExtensions.set(extensionInfo.id, serviceName);
+      };
+      if (!extensionObjects || extensionObjects.length === 0) {
+        if (global.IIFEExtensionInfoList) {
+          for (const item of global.IIFEExtensionInfoList) {
+            if (item && item.extensionInstance) {
+              registerUnsandboxedObject(item.extensionInstance);
+            }
+          }
+          delete global.IIFEExtensionInfoList;
+        }
+        if (global.ExtensionLib) {
+          for (const key of Object.keys(global.ExtensionLib)) {
+            const obj = global.ExtensionLib[key];
+            if (obj && obj.Extension) {
+              registerUnsandboxedObject(new obj.Extension(this.runtime));
+            }
+          }
+          delete global.ExtensionLib;
+        }
+        if (global.scratchExtensions && typeof global.scratchExtensions.default === 'function') {
+          const libModule = await global.scratchExtensions.default();
+          const lib = libModule && libModule.default ? libModule.default : libModule;
+          for (const key of Object.keys(lib || {})) {
+            const obj = lib[key];
+            if (!obj) continue;
+            if (obj.Extension) {
+              registerUnsandboxedObject(new obj.Extension(this.runtime));
+            }
+          }
+          delete global.scratchExtensions;
+        }
+        if (global.tempExt && global.tempExt.Extension) {
+          const tempExtensionInfo = global.tempExt.info || {};
+          const tempExtensionId = tempExtensionInfo.extensionId || tempExtensionInfo.id;
+          if (!tempExtensionId) {
+            throw new Error('tempExt is missing extension id');
+          }
+          registerUnsandboxedObject(new global.tempExt.Extension(this.runtime));
+          delete global.tempExt;
+        }
+        this._finishedLoadingExtensionScript();
+        return;
+      }
+      for (const extensionObject of extensionObjects) {
+        registerUnsandboxedObject(extensionObject);
       }
       this._finishedLoadingExtensionScript();
       return;
@@ -18146,6 +18191,52 @@ class ExtensionManager {
       });
       dispatch.addWorker(new ExtensionWorker());
     }).catch(error => this._failedLoadingExtensionScript(error));
+  }
+
+  /**
+   * Reorder an extension by its current index.
+   * @param {number} extensionIndex - the index of the extension to move
+   * @param {number} reorderIndex - the index to move the extension to
+   * @returns {Promise} resolved when runtime ordering has been updated
+   */
+  reorderExtension(extensionIndex, reorderIndex) {
+    const extensionIds = Array.from(this._loadedExtensions.keys());
+    if (extensionIndex < 0 || extensionIndex >= extensionIds.length) return Promise.resolve();
+    if (reorderIndex < 0 || reorderIndex >= extensionIds.length) return Promise.resolve();
+    const [moved] = extensionIds.splice(extensionIndex, 1);
+    extensionIds.splice(reorderIndex, 0, moved);
+    const nextLoadedExtensions = new Map();
+    for (const id of extensionIds) {
+      nextLoadedExtensions.set(id, this._loadedExtensions.get(id));
+    }
+    this._loadedExtensions = nextLoadedExtensions;
+    return dispatch.call('runtime', '_setExtensionOrder', extensionIds);
+  }
+
+  /**
+   * Unload an extension by URL or internal extension ID.
+   * @param {string} extensionURL - the URL for the extension to unload OR the ID of an internal extension
+   */
+  removeExtension(extensionURL) {
+    if (!this.isExtensionLoaded(extensionURL)) {
+      const message = "Rejecting attempt to remove an unloaded extension with ID ".concat(extensionURL);
+      log.warn(message);
+      return;
+    }
+    const serviceName = this._loadedExtensions.get(extensionURL);
+    delete dispatch.services[serviceName];
+    delete this.runtime["ext_".concat(extensionURL)];
+    this._loadedExtensions.delete(extensionURL);
+    const workerId = Number.parseInt(serviceName.split('.')[1], 10);
+    if (Number.isInteger(workerId)) {
+      delete this.workerURLs[workerId];
+      delete this.pendingWorkers[workerId];
+    }
+    dispatch.call('runtime', '_unregisterExtensionPrimitives', extensionURL);
+    // Notify listeners so extensions can release resources (e.g. Spine textures/skeletons / GPU memory).
+    this.runtime.emit('EXTENSION_DELETED', {
+      id: extensionURL
+    });
   }
 
   /**
@@ -18291,15 +18382,13 @@ class ExtensionManager {
     extensionInfo.blocks = extensionInfo.blocks.reduce((results, blockInfo) => {
       try {
         let result;
-        switch (blockInfo) {
-          case '---':
-            // separator
-            result = '---';
-            break;
-          default:
-            // an ExtensionBlockMetadata object
-            result = this._prepareBlockInfo(serviceName, blockInfo);
-            break;
+        // Gandi/CCW extensions may append a localized section label to a
+        // separator (for example, "---Drawing"). Scratch Blocks accepts
+        // these strings directly, so keep them out of block preparation.
+        if (typeof blockInfo === 'string' && blockInfo.startsWith('---')) {
+          result = blockInfo;
+        } else {
+          result = this._prepareBlockInfo(serviceName, blockInfo);
         }
         results.push(result);
       } catch (e) {
@@ -18430,8 +18519,17 @@ class ExtensionManager {
               return (args, util, realBlockInfo) => dispatch.call(serviceName, funcName, args, util, realBlockInfo).then(result => {
                 // Scratch is only designed to handle these types.
                 // If any other value comes in such as undefined, null, an object, etc.
-                // we'll convert it to a string to avoid undefined behavior.
+                // we'll normally convert it to a string to avoid undefined behavior.
+                // CCW/Gandi-style advanced data structures intentionally return rich objects
+                // (e.g. HTMLReport / Spine*Report) which must keep object identity so that
+                // follow-up blocks can inspect them with instanceof/valueOf.
                 if (typeof result === 'number' || typeof result === 'string' || typeof result === 'boolean') {
+                  return result;
+                }
+                if (isAdvancedValue(result)) {
+                  return result;
+                }
+                if (result && typeof result === 'object') {
                   return result;
                 }
                 return "".concat(result);
@@ -18477,6 +18575,7 @@ class ExtensionManager {
   }
 }
 module.exports = ExtensionManager;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../../../webpack/buildin/global.js */ "./node_modules/webpack/buildin/global.js")))
 
 /***/ }),
 
@@ -19096,11 +19195,19 @@ const parseURL = url => {
 const createUnsandboxedExtensionAPI = vm => {
   const extensionObjects = [];
   let resolveExtensionObjects;
+  let hasResolved = false;
   const promise = new Promise(resolve => {
     resolveExtensionObjects = resolve;
   });
   const register = extensionObject => {
     extensionObjects.push(extensionObject);
+    finalizeRegistration();
+  };
+  const finalizeRegistration = () => {
+    if (hasResolved) {
+      return;
+    }
+    hasResolved = true;
     resolveExtensionObjects(extensionObjects);
   };
 
@@ -19111,6 +19218,7 @@ const createUnsandboxedExtensionAPI = vm => {
     register
   };
   Scratch.vm = vm;
+  Scratch.runtime = vm.runtime;
   Scratch.renderer = vm.runtime.renderer;
   Scratch.canFetch = async url => {
     const parsed = parseURL(url);
@@ -19212,11 +19320,13 @@ const createUnsandboxedExtensionAPI = vm => {
   const ScratchExtensions = createScratchX(Scratch);
   vm.emit('CREATE_UNSANDBOXED_EXTENSION_API', Scratch);
   return {
+    finalizeRegistration,
     promise,
     Scratch,
     ScratchExtensions
   };
 };
+const hasLegacyExtensionArtifacts = () => Boolean(global.tempExt || global.ExtensionLib || global.scratchExtensions || global.IIFEExtensionInfoList);
 
 /**
  * Sets up the global.Scratch API for an unsandboxed extension.
@@ -19365,6 +19475,11 @@ const loadUnsandboxedExtensionWithPrivateScratch = async (extensionURL, vm) => {
   } catch (error) {
     throw new Error("Error in unsandboxed script ".concat(extensionURL, ". Check the console for more information."));
   }
+  await Promise.resolve();
+  await new Promise(resolve => setTimeout(resolve, 0));
+  if (hasLegacyExtensionArtifacts()) {
+    api.finalizeRegistration();
+  }
   return api.promise;
 };
 const loadUnsandboxedExtensionWithSharedGlobal = async (extensionURL, vm) => {
@@ -19381,6 +19496,11 @@ const loadUnsandboxedExtensionWithSharedGlobal = async (extensionURL, vm) => {
     executeUnsandboxedExtensionInSharedContext(source, extensionURL, api.Scratch, api.ScratchExtensions);
   } catch (error) {
     throw new Error("Error in unsandboxed script ".concat(extensionURL, ". Check the console for more information."));
+  }
+  await Promise.resolve();
+  await new Promise(resolve => setTimeout(resolve, 0));
+  if (hasLegacyExtensionArtifacts()) {
+    api.finalizeRegistration();
   }
   const objects = await api.promise;
   teardownUnsandboxedExtensionAPI();
@@ -35943,13 +36063,13 @@ class VirtualMachine extends EventEmitter {
     // Clear the current runtime
     this.clear();
 
-    // Clear Git data when loading new project to prevent data from previous project
-    if (this.runtime && this.runtime.platform && this.runtime.platform.git) {
-      this.runtime.platform.git = {
-        repository: null,
-        lastCommit: null,
-        lastFetch: null
-      };
+    // Reset platform data to default when loading new project to prevent
+    // data from previous project (e.g. platform.name) from leaking into
+    // the new runtime environment. This ensures checkPlatformCompatibility
+    // sees the correct default platform identity.
+    if (this.runtime) {
+      const defaultPlatform = __webpack_require__(/*! ./engine/tw-platform */ "./node_modules/scratch-vm/src/engine/tw-platform.js");
+      this.runtime.platform = Object.assign({}, defaultPlatform);
     }
     if (typeof performance !== 'undefined') {
       performance.mark('scratch-vm-deserialize-start');
@@ -37010,14 +37130,23 @@ class VirtualMachine extends EventEmitter {
    * @param {object} data An object with sprite info data to set.
    */
   postSpriteInfo(data) {
-    if (this._dragTarget) {
-      this._dragTarget.postSpriteInfo(data);
-    } else {
-      this.editingTarget.postSpriteInfo(data);
-    }
+    const target = this._dragTarget || this.editingTarget;
+    target.postSpriteInfo(data);
     // Post sprite info means the gui has changed something about a sprite,
     // either through the sprite info pane fields (e.g. direction, size) or
     // through dragging a sprite on the stage
+
+    const validProps = ['x', 'y', 'direction', 'size', 'visible', 'rotationStyle'];
+    const changedProps = {};
+    for (const prop of validProps) {
+      if (Object.prototype.hasOwnProperty.call(data, prop)) {
+        changedProps[prop] = data[prop];
+      }
+    }
+    if (target && Object.keys(changedProps).length > 0) {
+      this.runtime.emit(Runtime.SPRITE_INFO_CHANGED, target, changedProps);
+    }
+
     // Emit a project changed event.
     this.runtime.emitProjectChanged();
   }
@@ -37115,6 +37244,16 @@ class VirtualMachine extends EventEmitter {
       log.error('Failed to get compiled source for block', blockId, error);
       return null;
     }
+  }
+
+  /**
+   * Get the project's signature from the loaded project JSON.
+   * The signature is generated during project loading and stored on the runtime.
+   * It can be used to uniquely identify a project.
+   * @returns {?string|?Array} The project signature, or null if no project is loaded.
+   */
+  getProjectSignature() {
+    return this.runtime.signature;
   }
 
   /**

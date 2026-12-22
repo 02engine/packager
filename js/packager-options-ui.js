@@ -226,6 +226,17 @@ module.exports = StringUtil;
 
 /***/ }),
 
+/***/ "./package.json":
+/*!**********************!*\
+  !*** ./package.json ***!
+  \**********************/
+/*! exports provided: name, version, description, main, scripts, author, homepage, keywords, bugs, repository, license, dependencies, devDependencies, overrides, default */
+/***/ (function(module) {
+
+module.exports = JSON.parse("{\"name\":\"@02engine/packager\",\"version\":\"4.0.0\",\"description\":\"Converts Scratch projects into HTML files, zip archives, or executable programs for Windows, macOS, and Linux.\",\"main\":\"dist/packager.js\",\"scripts\":{\"start\":\"webpack serve\",\"clean\":\"rimraf dist\",\"build\":\"npm run clean && webpack\",\"build-prod\":\"cross-env NODE_ENV=production npm run build\",\"watch\":\"webpack --watch\",\"build-standalone\":\"cross-env STANDALONE=1 npm run build && node src/build/generate-standalone.js\",\"build-standalone-prod\":\"cross-env NODE_ENV=production npm run build-standalone\",\"build-node\":\"cross-env BUILD_MODE=node npm run build\",\"build-node-prod\":\"cross-env NODE_ENV=production npm run build-node\",\"test\":\"jest\",\"prepublishOnly\":\"npm run test && npm run build-node-prod && node src/build/nodejs/update-readme.js node\",\"postpublish\":\"node src/build/nodejs/update-readme.js restore\"},\"author\":\"02Studio\",\"homepage\":\"https://github.com/02engine/packager#readme\",\"keywords\":[\"scratch\",\"packager\"],\"bugs\":{\"url\":\"https://github.com/02engine/packager/issues\"},\"repository\":{\"type\":\"git\",\"url\":\"https://github.com/02engine/packager.git\"},\"license\":\"MPL-2.0\",\"dependencies\":{\"@babel/parser\":\"7.29.2\",\"@babel/types\":\"7.29.0\",\"@fiahfy/icns\":\"^0.0.7\",\"@turbowarp/json\":\"^0.1.1\",\"@turbowarp/jszip\":\"^3.11.0\",\"@turbowarp/sbdl\":\"^5.0.1\",\"@turbowarp/scratch-storage\":\"^0.0.202505311821\",\"all\":\"^0.0.0\",\"cross-fetch\":\"^4.1.0\",\"jsdom\":\"^22.0.0\",\"node-fetch\":\"^2.6.7\",\"pako\":\"1.0.11\",\"pngjs\":\"6.0.0\",\"scratch-render-fonts\":\"github:02engine/scratch-render-fonts#main\",\"scratch-vm\":\"github:02engine/scratch-vm#57871aba53cf739fd1f9bef2e57797f6a999f294\",\"javascript-obfuscator\":\"^4.1.1\",\"sha.js\":\"^2.4.11\",\"terser\":\"5.44.1\"},\"devDependencies\":{\"@babel/core\":\"^7.16.5\",\"@babel/preset-env\":\"^7.16.5\",\"@turbowarp/scratch-svg-renderer\":\"github:Deep-sea-lab/scratch-svg-renderer#main\",\"babel-jest\":\"^27.4.5\",\"babel-loader\":\"^8.2.3\",\"copy-webpack-plugin\":\"^6.4.1\",\"cross-env\":\"^7.0.3\",\"css-loader\":\"^5.2.7\",\"fastestsmallesttextencoderdecoder\":\"^1.0.22\",\"file-loader\":\"^6.2.0\",\"html-webpack-plugin\":\"^4.5.2\",\"jest\":\"^27.4.5\",\"rimraf\":\"^2.7.1\",\"scratch-audio\":\"github:02engine/scratch-audio#main\",\"scratch-render\":\"github:02engine/scratch-render#fee5e729194d8acb7567729e38a792da57a6ed41\",\"style-loader\":\"^2.0.0\",\"svelte\":\"^3.44.3\",\"svelte-loader\":\"^3.1.2\",\"terser-webpack-plugin\":\"1.4.6\",\"url-loader\":\"^4.1.1\",\"webpack\":\"4.47.0\",\"webpack-bundle-analyzer\":\"^4.5.0\",\"webpack-cli\":\"^4.9.1\",\"webpack-dev-server\":\"^3.11.3\",\"worker-loader\":\"^2.0.0\"},\"overrides\":{\"webpack@4.47.0\":{\"terser-webpack-plugin\":\"^4.2.3\"}}}");
+
+/***/ }),
+
 /***/ "./src/common/escape-xml.js":
 /*!**********************************!*\
   !*** ./src/common/escape-xml.js ***!
@@ -11155,6 +11166,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _encode_big_string__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./encode-big-string */ "./src/packager/encode-big-string.js");
 /* harmony import */ var _zero_inline__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./zero/inline */ "./src/packager/zero/inline.js");
 /* harmony import */ var _zero_references__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./zero/references */ "./src/packager/zero/references.js");
+/* harmony import */ var _package_json__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../package.json */ "./package.json");
+var _package_json__WEBPACK_IMPORTED_MODULE_16___namespace = /*#__PURE__*/__webpack_require__.t(/*! ../../package.json */ "./package.json", 1);
 var _templateObject;
 function _taggedTemplateLiteral(e, t) { return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } })); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
@@ -11162,6 +11175,7 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
 
 
 
@@ -11806,7 +11820,7 @@ class Packager extends _common_event_target__WEBPACK_IMPORTED_MODULE_0__["EventT
         'build': 'pkg .'
       },
       dependencies: _objectSpread(_objectSpread(_objectSpread({
-        'scratch-vm': 'github:02engine/scratch-vm#a1f3a7dc894466d9b669397f2e1872e86c73935e'
+        'scratch-vm': _package_json__WEBPACK_IMPORTED_MODULE_16__["dependencies"]['scratch-vm']
       }, compiled ? {
         '@turbowarp/jszip': '3.12.0'
       } : {}), release ? {
@@ -12074,6 +12088,9 @@ class Packager extends _common_event_target__WEBPACK_IMPORTED_MODULE_0__["EventT
             enabled: true,
             warpTimer: this.options.compiler.warpTimer
           });
+          if (!renderer && _adapter__WEBPACK_IMPORTED_MODULE_12__["Adapter"] && _adapter__WEBPACK_IMPORTED_MODULE_12__["Adapter"].prepareCompilerExtensions) {
+            await _adapter__WEBPACK_IMPORTED_MODULE_12__["Adapter"].prepareCompilerExtensions(vm, projectJSON);
+          }
           if (this.options.compiler.zeroBreach) {
             const {
               compileRelease
