@@ -5,6 +5,7 @@ import fetch from 'cross-fetch';
 import {name} from '../../../package.json';
 import defaultIcon from '../images/default-icon.png';
 import Image from './image';
+import prepareCompilerExtensions from './compiler-extensions';
 import {fetchExtensionSource, wrapExtensionSource} from '../extension-loader';
 
 const readFile = promisify(fs.readFile);
@@ -37,6 +38,10 @@ const nodeBufferToArrayBuffer = (buffer) => buffer.buffer.slice(buffer.byteOffse
 const arrayBufferToNodeBuffer = (buffer) => Buffer.from(buffer);
 
 class NodeAdapter {
+  prepareCompilerExtensions (vm, project) {
+    return prepareCompilerExtensions(vm, project);
+  }
+
   async getCachedAsset (asset) {
     const urls = asset.src;
     const src = Array.isArray(urls) ? urls[0] : urls;

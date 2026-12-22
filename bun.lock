@@ -5,6 +5,8 @@
     "": {
       "name": "@02engine/packager",
       "dependencies": {
+        "@babel/parser": "7.29.2",
+        "@babel/types": "7.29.0",
         "@fiahfy/icns": "^0.0.7",
         "@turbowarp/json": "^0.1.1",
         "@turbowarp/jszip": "^3.11.0",
@@ -18,7 +20,7 @@
         "pako": "1.0.11",
         "pngjs": "6.0.0",
         "scratch-render-fonts": "github:02engine/scratch-render-fonts#main",
-        "scratch-vm": "github:02engine/scratch-vm#a1f3a7dc894466d9b669397f2e1872e86c73935e",
+        "scratch-vm": "github:02engine/scratch-vm#57871aba53cf739fd1f9bef2e57797f6a999f294",
         "sha.js": "^2.4.11",
         "terser": "5.44.1",
       },
@@ -37,7 +39,7 @@
         "jest": "^27.4.5",
         "rimraf": "^2.7.1",
         "scratch-audio": "github:02engine/scratch-audio#main",
-        "scratch-render": "github:02engine/scratch-render#main",
+        "scratch-render": "github:02engine/scratch-render#fee5e729194d8acb7567729e38a792da57a6ed41",
         "style-loader": "^2.0.0",
         "svelte": "^3.44.3",
         "svelte-loader": "^3.1.2",
@@ -1792,7 +1794,7 @@
 
     "scratch-parser": ["scratch-parser@github:02engine/scratch-parser#7eac2e4", { "dependencies": { "@turbowarp/json": "^0.1.1", "@turbowarp/jszip": "^3.11.0", "@turbowarp/sb3fix": "^0.3.0", "ajv": "6.3.0", "pify": "4.0.1" } }, "02engine-scratch-parser-7eac2e4", "sha512-yfpnE6xPe6pcSsEZpO3/suBf3dfoivAHKAb0X6nC1lj78pVkmmiizZP7c9oCZCP5pLNPI9Y43BbtUM/exTmhlg=="],
 
-    "scratch-render": ["scratch-render@github:02engine/scratch-render#6762ea8", { "dependencies": { "@turbowarp/ancient-hull.js": "^0.2.12", "@turbowarp/nanolog": "^0.2.0", "@turbowarp/scratch-svg-renderer": "^1.0.0-202312242305-12c360b", "grapheme-breaker": "0.3.2", "ify-loader": "1.0.4", "linebreak": "0.3.0", "raw-loader": "^0.5.1", "scratch-storage": "github:02engine/scratch-storage#main", "twgl.js": "4.4.0" } }, "02engine-scratch-render-6762ea8", "sha512-thrTSstFDDKJ88O3TBX0dDMNz8Hf7bVT1sWaJbqGDvD5HMTdGBhSZgZ1kivUpBoLwNUBuiwASeaj3IBBvq44oQ=="],
+    "scratch-render": ["scratch-render@github:02engine/scratch-render#fee5e72", { "dependencies": { "@turbowarp/ancient-hull.js": "^0.2.12", "@turbowarp/nanolog": "^0.2.0", "@turbowarp/scratch-svg-renderer": "^1.0.0-202312242305-12c360b", "grapheme-breaker": "0.3.2", "ify-loader": "1.0.4", "linebreak": "0.3.0", "raw-loader": "^0.5.1", "scratch-storage": "github:02engine/scratch-storage#main", "twgl.js": "4.4.0" } }, "02engine-scratch-render-fee5e72", "sha512-izVH15Qp/56cHx+JXgiJJvWyuMqmk2Uscv5M2MO3JMhIpCDv6queF6MWjEkTajNmeizYEewdpEifOw4oAP66Ow=="],
 
     "scratch-render-fonts": ["scratch-render-fonts@github:02engine/scratch-render-fonts#a5c0296", { "dependencies": { "base64-loader": "1.0.0" } }, "02engine-scratch-render-fonts-a5c0296", "sha512-MgHHn9AxeTxBIZwSX0TICY9/NqGT9u/poLtV7iMaiaeWheajEiO2C3TPwLL75qU2MrGGsMRN6iEXj6l2RxV8+Q=="],
 
@@ -1802,7 +1804,7 @@
 
     "scratch-translate-extension-languages": ["scratch-translate-extension-languages@github:02engine/scratch-translate-extension-languages#45ef3f9", {}, "02engine-scratch-translate-extension-languages-45ef3f9", "sha512-gIjN6O7CaKtWdEQsEkoG0GdqdfFKRf7V1+Yvgtt4TERh4E6FVnct3yUWnHMT60lohajEl+Y305KPWJh3ZIN+JQ=="],
 
-    "scratch-vm": ["scratch-vm@github:02engine/scratch-vm#a1f3a7d", { "dependencies": { "@turbowarp/json": "^0.1.2", "@turbowarp/jszip": "^3.11.0", "@turbowarp/nanolog": "^0.2.0", "@vernier/godirect": "1.5.0", "arraybuffer-loader": "^1.0.6", "atob": "2.1.2", "btoa": "1.2.1", "canvas-toBlob": "1.0.0", "decode-html": "2.0.0", "diff-match-patch": "1.0.4", "format-message": "6.2.1", "htmlparser2": "3.10.0", "immutable": "3.8.2", "scratch-parser": "github:02engine/scratch-parser#main", "scratch-sb1-converter": "github:02engine/scratch-sb1-converter#main", "scratch-translate-extension-languages": "github:02engine/scratch-translate-extension-languages#main", "text-encoding": "0.7.0", "uuid": "8.3.2", "worker-loader": "^1.1.1" }, "peerDependencies": { "@turbowarp/scratch-svg-renderer": "github:Deep-sea-lab/scratch-svg-renderer#main" } }, "02engine-scratch-vm-a1f3a7d", "sha512-rTKIer9WFS7Rch10Q3EjUAT/WyGbn4rm/cS9AXg3pmsm1MJ0u0VowNbSH74JIrcUGUZjQ8a6BN9n7eF3o65TPw=="],
+    "scratch-vm": ["scratch-vm@github:02engine/scratch-vm#57871ab", { "dependencies": { "@turbowarp/json": "^0.1.2", "@turbowarp/jszip": "^3.11.0", "@turbowarp/nanolog": "^0.2.0", "@vernier/godirect": "1.5.0", "arraybuffer-loader": "^1.0.6", "atob": "2.1.2", "btoa": "1.2.1", "canvas-toBlob": "1.0.0", "decode-html": "2.0.0", "diff-match-patch": "1.0.4", "format-message": "6.2.1", "htmlparser2": "3.10.0", "immutable": "3.8.2", "scratch-parser": "github:02engine/scratch-parser#main", "scratch-sb1-converter": "github:02engine/scratch-sb1-converter#main", "scratch-translate-extension-languages": "github:02engine/scratch-translate-extension-languages#main", "text-encoding": "0.7.0", "uuid": "8.3.2", "worker-loader": "^1.1.1" }, "peerDependencies": { "@turbowarp/scratch-svg-renderer": "github:Deep-sea-lab/scratch-svg-renderer#main" } }, "02engine-scratch-vm-57871ab", "sha512-xyBP262eE7L0K8u5nxOISmvNRVLgto2+sF3LgYeUhpUkBktRF4D73kUDbmo9sPJ4V4VJdDzbd4LmRnFDVeU6og=="],
 
     "select-hose": ["select-hose@2.0.0", "", {}, "sha512-mEugaLK+YfkijB4fx0e6kImuJdCIt2LxCRcbEYPqRGCs4F2ogyfZU5IAZRdjCP8JPq2AtdNoC/Dux63d9Kiryg=="],
 

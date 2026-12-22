@@ -50,7 +50,9 @@ ZeroBreach 为 SB3 作品提供离线发布保护。它预编译脚本，加密�
 
 ## 集成与依赖
 
-所有改动位于 Packager。沿用 `scratch-vm` 提交 `a1f3a7dc894466d9b669397f2e1872e86c73935e`。打包器直接依赖锁文件里已有的 `pako 1.0.11` 和 `pngjs 6.0.0`。PNG 合成仅用于打包阶段，导出的 Node CLI 无需增加 PNG 依赖。无需手动修改 `node_modules`。生产构建继续串行处理打包器与播放器目标。
+Packager 在 `package.json` 和 `bun.lock` 中固定了支持 `window.tempExt` 的 02Engine VM 和支持 Spine 皮肤的渲染器。导出的 Node CLI 使用同一版 VM。Node.js 打包接口可从内嵌脚本的静态 `getInfo()` 声明读取积木类型，实际扩展在浏览器播放器中加载。依赖 WebGL 的作品仍需在图形环境中运行。
+
+打包器直接依赖 `pako 1.0.11` 和 `pngjs 6.0.0`。PNG 合成仅用于打包阶段，导出的 Node CLI 无需增加 PNG 依赖。无需手动修改 `node_modules`。生产构建继续串行处理打包器与播放器目标。
 
 关键文件包括 [编译与链接](src/packager/zero/compiler.js)、[表达式预计算](src/packager/zero/fold.js)、[引用分析](src/packager/zero/references.js)、[运行状态](src/packager/zero/state.js)、[图层合成](src/packager/zero/scene.js)、[素材](src/packager/zero/assets.js)、[HTML 分块写入](src/packager/zero/inline.js)、[页面写入](src/packager/zero/container.js)、[页面读取](src/common/zero-container.js) 和 [共享加载器](src/common/zero-runtime.js)。
 

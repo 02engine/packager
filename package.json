@@ -32,6 +32,8 @@
   },
   "license": "MPL-2.0",
   "dependencies": {
+    "@babel/parser": "7.29.2",
+    "@babel/types": "7.29.0",
     "@fiahfy/icns": "^0.0.7",
     "@turbowarp/json": "^0.1.1",
     "@turbowarp/jszip": "^3.11.0",
@@ -44,7 +46,7 @@
     "pako": "1.0.11",
     "pngjs": "6.0.0",
     "scratch-render-fonts": "github:02engine/scratch-render-fonts#main",
-    "scratch-vm": "github:02engine/scratch-vm#a1f3a7dc894466d9b669397f2e1872e86c73935e",
+    "scratch-vm": "github:02engine/scratch-vm#57871aba53cf739fd1f9bef2e57797f6a999f294",
     "javascript-obfuscator": "^4.1.1",
     "sha.js": "^2.4.11",
     "terser": "5.44.1"
@@ -64,7 +66,7 @@
     "jest": "^27.4.5",
     "rimraf": "^2.7.1",
     "scratch-audio": "github:02engine/scratch-audio#main",
-    "scratch-render": "github:02engine/scratch-render#main",
+    "scratch-render": "github:02engine/scratch-render#fee5e729194d8acb7567729e38a792da57a6ed41",
     "style-loader": "^2.0.0",
     "svelte": "^3.44.3",
     "svelte-loader": "^3.1.2",

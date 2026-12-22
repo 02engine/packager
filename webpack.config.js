@@ -252,6 +252,8 @@ const makeNode = () => ({
     packager: './src/packager/node/export.js'
   },
   externals: [/^scratch-vm(\/|$)/, {
+    '@babel/parser': '@babel/parser',
+    '@babel/types': '@babel/types',
     'jsdom': 'jsdom',
     'node-fetch': 'node-fetch',
     'javascript-obfuscator': 'javascript-obfuscator',

@@ -14,6 +14,7 @@ import {Adapter} from './adapter';
 import encodeBigString from './encode-big-string';
 import {inlinePayload} from './zero/inline';
 import {metadataOnly} from './zero/references';
+import {dependencies} from '../../package.json';
 const javaScriptObfuscatorModule = require('javascript-obfuscator');
 
 const PROGRESS_LOADED_SCRIPTS = 0.1;
@@ -1088,7 +1089,7 @@ cd "$(dirname "$0")"
         'build': 'pkg .'
       },
       dependencies: {
-        'scratch-vm': 'github:02engine/scratch-vm#a1f3a7dc894466d9b669397f2e1872e86c73935e',
+        'scratch-vm': dependencies['scratch-vm'],
         ...(compiled ? {'@turbowarp/jszip': '3.12.0'} : {}),
         ...(release ? {pako: '1.0.11'} : {}),
         '@turbowarp/scratch-storage': '^0.0.202505311821',
@@ -1589,6 +1590,10 @@ For detailed setup instructions, refer to the Cordova documentation.`;
             enabled: true,
             warpTimer: this.options.compiler.warpTimer
           });
+
+          if (!renderer && Adapter && Adapter.prepareCompilerExtensions) {
+            await Adapter.prepareCompilerExtensions(vm, projectJSON);
+          }
 
           if (this.options.compiler.zeroBreach) {
             const {compileRelease} = await import(/* webpackChunkName: "zero-compiler" */ './zero/compiler');
