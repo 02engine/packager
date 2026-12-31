@@ -99524,24 +99524,19 @@ const readAsText = o => new Promise((resolve, reject) => {
 
 
 // Shared by the web player and the standalone Node CLI. Standard v3 releases
-// carry a raw 32-byte key; DS super encryption releases instead carry a seed
-// from which the key is derived at load time using the per-release ID embedded
-// in the header and the player pepper. The envelope authenticates data, not
-// the author's identity.
+// carry a raw 32-byte key under a fixed magic. DS super encryption releases
+// carry a per-build randomized descriptor: magic, pepper, seed, KDF rounds, IV
+// and AAD mixing modes, and internal file names all differ on every build, so
+// no single unpacker script can recognize or open all DS releases.
 const {
   Inflate
 } = __webpack_require__(/*! pako */ "./node_modules/pako/index.js");
 const MAGIC = 0x4f325a33; // O2Z3 - standard ZeroBreach release
-const DS_MAGIC = 0x4f325a34; // O2Z4 - DS super encryption release
 const HEADER = 24; // magic, 16-byte release ID, encrypted index size (big-endian)
 const TAG = 16;
 const PAGE = 256 * 1024;
 const MAX_INDEX = 16 * 1024 * 1024;
 const MAX_BYTES = 1024 * 1024 * 1024;
-
-// Player-side pepper. It is not a secret on its own; it binds the derived key
-// to this player so that the seed alone is never enough to open a container.
-const PEPPER = new Uint8Array([0x7b, 0x2c, 0x91, 0x4e, 0xd3, 0x18, 0xa6, 0x0f, 0x5a, 0xe7, 0x39, 0xc1, 0x84, 0x6d, 0x20, 0xb2, 0xf8, 0x13, 0x47, 0x9b, 0x0e, 0xda, 0x75, 0x36, 0x62, 0xaf, 0x05, 0xcc, 0xee, 0x41, 0x98, 0x1d]);
 const check = ok => {
   if (!ok) throw new Error('Invalid or unsupported ZeroBreach v3 container.');
 };
@@ -99549,33 +99544,56 @@ const getCrypto = () => {
   if (typeof crypto === 'object' && crypto.subtle && crypto.getRandomValues) return crypto;
   throw new Error('ZeroBreach requires Web Crypto. Use HTTPS, localhost or a supported offline browser.');
 };
-
-// Derive the 32-byte AES key from the distributed seed and the container's
-// release ID. Runs once at load time; never inside a game loop.
-const deriveKey = async (seed, releaseId) => {
-  check(seed && seed.length === 32 && releaseId && releaseId.length === 16);
+const digest = async parts => {
   const subtle = getCrypto().subtle;
-  const material = new Uint8Array(seed.length + releaseId.length + PEPPER.length);
-  material.set(seed, 0);
-  material.set(releaseId, seed.length);
-  material.set(PEPPER, seed.length + releaseId.length);
+  const size = parts.reduce((sum, part) => sum + part.length, 0);
+  const material = new Uint8Array(size);
+  let offset = 0;
+  for (const part of parts) {
+    material.set(part, offset);
+    offset += part.length;
+  }
   return new Uint8Array(await subtle.digest('SHA-256', material));
 };
-const deriveKeyFromContainer = async (seed, bytes) => {
+
+// Derive the 32-byte AES key from the per-build seed, the container's own
+// release ID and the per-build pepper, iterating cfg.rounds times. Runs once at
+// load time; never inside a game loop.
+const deriveKey = async (seed, releaseId, cfg) => {
+  check(seed && seed.length === 32 && releaseId && releaseId.length === 16 && cfg && cfg.pepper);
+  const pepper = cfg.pepper instanceof Uint8Array ? cfg.pepper : new Uint8Array(cfg.pepper);
+  let hash = await digest([seed, releaseId, pepper]);
+  for (let round = 1; round < cfg.rounds; round++) {
+    hash = await digest([hash, pepper, new Uint8Array([round & 255])]);
+  }
+  return hash;
+};
+const deriveKeyFromContainer = async (cfg, bytes) => {
   const view = ArrayBuffer.isView(bytes) ? new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength) : new Uint8Array(bytes);
-  check(view.byteLength >= HEADER);
-  return deriveKey(seed, view.subarray(4, 20));
+  check(cfg && view.byteLength >= HEADER);
+  return deriveKey(cfg.seed instanceof Uint8Array ? cfg.seed : new Uint8Array(cfg.seed), view.subarray(4, 20), cfg);
 };
 
-// IV 0 is reserved for the directory. For DS super encryption, the release ID
-// is mixed into every IV and the key is derived from that same release ID, so a
-// container cannot be opened with a key copied from another release or guessed
-// from the seed alone. Standard releases keep the original zero-prefixed IV.
-// The directory authenticates the exact length and layout of every page.
+// Mix the release ID and pepper into the 8-byte IV prefix using the per-build
+// mode. Standard releases keep the original zero-prefixed IV.
+const ivPrefix = (header, cfg) => {
+  const rid = header.subarray(4, 20);
+  const pepper = cfg.pepper instanceof Uint8Array ? cfg.pepper : new Uint8Array(cfg.pepper);
+  const mixed = new Uint8Array(16);
+  for (let i = 0; i < 16; i++) mixed[i] = rid[i] ^ pepper[i];
+  const out = new Uint8Array(8);
+  const shift = cfg.ivMode * 3 & 15;
+  for (let i = 0; i < 8; i++) out[i] = mixed[i + shift & 15];
+  return out;
+};
+
+// IV 0 is reserved for the directory. The directory authenticates the exact
+// length and layout of every page.
 const params = function params(header, ordinal, size, compressed) {
   let ds = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : false;
+  let cfg = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : null;
   const iv = new Uint8Array(12);
-  if (ds) iv.set(header.subarray(4, 12), 0);
+  if (ds) iv.set(ivPrefix(header, cfg), 0);
   new DataView(iv.buffer).setUint32(8, ordinal);
   let aad = header;
   if (ordinal) {
@@ -99585,6 +99603,7 @@ const params = function params(header, ordinal, size, compressed) {
     view.setUint32(20, ordinal);
     view.setUint32(24, size);
     aad[28] = compressed;
+    if (ds) aad[28] ^= cfg.aadMode * 37 & 255;
   }
   return {
     name: 'AES-GCM',
@@ -99605,15 +99624,16 @@ const inflatePage = (data, size) => {
   check(stream.push(data, true) && !stream.err && pos === size);
   return output;
 };
-const openContainer = async (bytes, keyBytes) => {
+const openContainer = async function openContainer(bytes, keyBytes) {
+  let ds = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
+  let cfg = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : null;
   const subtle = getCrypto().subtle;
   check(bytes.byteLength >= HEADER + TAG && keyBytes && keyBytes.byteLength === 32);
   const header = bytes.subarray(0, HEADER);
   const view = new DataView(header.buffer, header.byteOffset, header.length);
   const length = view.getUint32(20);
   const magic = view.getUint32(0);
-  check((magic === MAGIC || magic === DS_MAGIC) && length > TAG && length <= MAX_INDEX && HEADER + length <= bytes.length);
-  const ds = magic === DS_MAGIC;
+  check((ds ? cfg && magic === cfg.magic : magic === MAGIC) && length > TAG && length <= MAX_INDEX && HEADER + length <= bytes.length);
   const key = await subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['decrypt']);
   const decrypt = async (settings, src) => {
     try {
@@ -99622,7 +99642,7 @@ const openContainer = async (bytes, keyBytes) => {
       throw new Error('ZeroBreach authentication failed. Check the release and its matching player.');
     }
   };
-  const directory = await decrypt(params(header, 0, 0, 0, ds), bytes.subarray(HEADER, HEADER + length));
+  const directory = await decrypt(params(header, 0, 0, 0, ds, cfg), bytes.subarray(HEADER, HEADER + length));
   const {
     pages,
     files
@@ -99656,6 +99676,11 @@ const openContainer = async (bytes, keyBytes) => {
     });
   }
   check(end === total);
+  const logical = ds && cfg && cfg.names ? {
+    'state.json': cfg.names.state,
+    'program.js': cfg.names.program,
+    'math.wasm': cfg.names.wasm
+  } : null;
 
   // A bounded cache coalesces simultaneous costume and sound requests.
   // Keep pending loads until complete, and evict only settled buffers.
@@ -99666,7 +99691,7 @@ const openContainer = async (bytes, keyBytes) => {
     if (cache.has(i)) return cache.get(i);
     if (pending.has(i)) return pending.get(i);
     const [stored, size, compressed] = pages[i];
-    const task = decrypt(params(header, i + 1, size, compressed, ds), bytes.subarray(offsets[i], offsets[i] + stored)).then(data => {
+    const task = decrypt(params(header, i + 1, size, compressed, ds, cfg), bytes.subarray(offsets[i], offsets[i] + stored)).then(data => {
       const plain = compressed ? inflatePage(data, size) : data;
       verified.add(i);
       if (cache.size >= 4) cache.delete(cache.keys().next().value);
@@ -99701,7 +99726,7 @@ const openContainer = async (bytes, keyBytes) => {
   // Never write an intermediate ZIP or share mutable bytes between sprites.
   return {
     file(name) {
-      const item = objects.get(name);
+      const item = objects.get(logical ? logical[name] || name : name);
       if (!item) return null;
       return {
         async: async type => {
@@ -99726,7 +99751,6 @@ module.exports = {
   deriveKey,
   deriveKeyFromContainer,
   MAGIC,
-  DS_MAGIC,
   HEADER,
   TAG,
   PAGE,
@@ -99805,11 +99829,13 @@ const register = (runtime, entries, factories, version) => {
   for (const [opcode, value] of hats) runtime._compiledHats.set(opcode, value);
 };
 module.exports = async function loadRelease(vm, input, keyBytes) {
+  let ds = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
+  let cfg = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : null;
   const bytes = ArrayBuffer.isView(input) ? new Uint8Array(input.buffer, input.byteOffset, input.byteLength) : new Uint8Array(input);
   // Only keyless legacy callers may select v2. A damaged v3 payload cannot
   // cause a downgrade to the unencrypted format.
   const legacy = !keyBytes && bytes[0] === 0x50 && bytes[1] === 0x4b;
-  const zip = legacy ? await JSZip.loadAsync(bytes) : await openContainer(bytes, keyBytes);
+  const zip = legacy ? await JSZip.loadAsync(bytes) : await openContainer(bytes, keyBytes, ds, cfg);
   const manifest = zip.file('state.json');
   const program = zip.file('program.js');
   check(manifest && program);
@@ -99859,6 +99885,11 @@ module.exports = async function loadRelease(vm, input, keyBytes) {
   runtime.handleProjectLoaded();
 };
 module.exports.deriveKeyFromContainer = deriveKeyFromContainer;
+module.exports.loadDS = async (vm, input, cfg) => {
+  const bytes = ArrayBuffer.isView(input) ? new Uint8Array(input.buffer, input.byteOffset, input.byteLength) : new Uint8Array(input);
+  const keyBytes = await deriveKeyFromContainer(cfg, bytes);
+  return module.exports(vm, bytes, keyBytes, true, cfg);
+};
 
 /***/ }),
 
@@ -101468,8 +101499,11 @@ class Scaffolding extends _common_event_target__WEBPACK_IMPORTED_MODULE_4__["Eve
   loadRelease(bytes, keyBytes) {
     return _common_zero_runtime__WEBPACK_IMPORTED_MODULE_2___default()(this.vm, bytes, keyBytes).then(() => this._projectReady());
   }
-  deriveReleaseKey(seed, bytes) {
-    return _common_zero_runtime__WEBPACK_IMPORTED_MODULE_2___default.a.deriveKeyFromContainer(seed, bytes);
+  deriveReleaseKey(cfg, bytes) {
+    return _common_zero_runtime__WEBPACK_IMPORTED_MODULE_2___default.a.deriveKeyFromContainer(cfg, bytes);
+  }
+  loadDS(bytes, cfg) {
+    return _common_zero_runtime__WEBPACK_IMPORTED_MODULE_2___default.a.loadDS(this.vm, bytes, cfg).then(() => this._projectReady());
   }
   _projectReady() {
     this.vm.setCloudProvider(this.cloudManager);
