@@ -14,6 +14,8 @@
         "header": "Project aan het importeren..."
     },
     "options": {
+        "dsSuperEncryptionDescription": "Leidt de versleutelingssleutel af uit een verborgen zaad en de unieke ID van elke release, bindt de gecompileerde linker aan de runtime van de speler en verduistert de Wasm-wiskundige kernels. Maximale weerstand tegen automatisch uitpakken terwijl het volledig offline blijft werken.",
+        "dsSuperEncryptionLabel": "DS Super-encryptie",
         "accentColor": "Accentkleur (actieve/zwevende besturing, vraagveld, rechterklikmenu's)",
         "advancedOptions": "Geavanceerde Opties",
         "advancedSummary": "Deze wil je waarschijnlijk niet veranderen. (Klik om te openen)",

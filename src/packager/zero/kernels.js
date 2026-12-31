@@ -83,16 +83,20 @@ export default class MathKernels {
     return fn + '(0,' + args.map(generate).join(',') + ')';
   }
 
-  encode () {
+  encode (ds = false) {
     const fns = this.functions;
     const types = fns.map(({arity}) => [0x60, ...vector(Array(arity).fill(0x7c)), 1, 0x7c]);
     const exports = fns.map((fn, i) => [...vector(Array.from(String(i), c => c.charCodeAt(0))), 0, ...u32(i)]);
+    // In DS super encryption, a pair of f64.neg (0x9a) is an identity on the
+    // f64 result. It keeps WebAssembly semantics intact while defeating decoders
+    // that only handle a fixed arithmetic opcode set.
+    const tail = ds ? [0x9a, 0x9a] : [];
     return new Uint8Array([
       0, 97, 115, 109, 1, 0, 0, 0,
       ...section(1, types),
       ...section(3, fns.map((fn, i) => u32(i))),
       ...section(7, exports),
-      ...section(10, fns.map(({code}) => vector([0, ...code, 0x0b])))
+      ...section(10, fns.map(({code}) => vector([0, ...code, ...tail, 0x0b])))
     ]);
   }
 }

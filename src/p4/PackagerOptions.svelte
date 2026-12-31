@@ -45,6 +45,7 @@
   defaultOptions.extensions = projectData.project.analysis.extensions;
   const options = writablePersistentStore(`PackagerOptions.${projectData.uniqueId}`, defaultOptions);
   if (typeof $options.compiler.zeroBreach !== 'boolean') $options.compiler.zeroBreach = false;
+  if (typeof $options.compiler.dsSuperEncryption !== 'boolean') $options.compiler.dsSuperEncryption = false;
   for (const key of ['zeroOptimize', 'zeroPrecompute', 'zeroShare', 'zeroBake']) {
     if (typeof $options.compiler[key] !== 'boolean') $options.compiler[key] = true;
   }
@@ -115,6 +116,7 @@
     $options.compiler.enabled !== defaultOptions.compiler.enabled ||
     $options.compiler.warpTimer !== defaultOptions.compiler.warpTimer ||
     $options.compiler.zeroBreach ||
+    $options.compiler.dsSuperEncryption ||
     $options.compiler.compiledProject !== defaultOptions.compiler.compiledProject ||
     $options.compiler.obfuscateCompiledProject !== defaultOptions.compiler.obfuscateCompiledProject ||
     $options.compiler.obfuscateCompiledProjectLevel !== defaultOptions.compiler.obfuscateCompiledProjectLevel ||
@@ -1060,6 +1062,16 @@
         </div>
       {/if}
     </div>
+    {#if $options.compiler.zeroBreach}
+      <div id="ds-super-encryption-option" class="release-option" class:active={$options.compiler.dsSuperEncryption}>
+        <label>
+          <input type="checkbox" bind:checked={$options.compiler.dsSuperEncryption}
+            aria-describedby="ds-super-encryption-description">
+          <strong>{$_('options.dsSuperEncryptionLabel')}</strong>
+        </label>
+        <p id="ds-super-encryption-description">{$_('options.dsSuperEncryptionDescription')}</p>
+      </div>
+    {/if}
     <details bind:open={advancedOptionsOpen}>
       <summary>{$_('options.advancedSummary')}</summary>
 

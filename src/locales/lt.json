@@ -14,6 +14,8 @@
         "header": "Importuojamas projektas..."
     },
     "options": {
+        "dsSuperEncryptionDescription": "Išveda šifravimo raktą iš paslėptos sėklos ir unikalaus kiekvieno leidimo ID, susieja sukompiliuotą susiejiklę su grotuvos vykdymo aplinka ir užmaskuoja Wasm matematinius branduolius. Maksimalus atsparumas automatiniam išpakavimui išlaikant visišką neprisijungimo veikimą.",
+        "dsSuperEncryptionLabel": "DS Super Šifravimas",
         "accentColor": "Akcento spalva (matomos/paslėptos kontrolės, klausimo užklausa, konteksto meniu)",
         "advancedOptions": "Išplėstiniai nustatymai",
         "advancedSummary": "Jūs tikriausiai nenorite keisti šių dalykų. (Spustėlkite kad atidarytumėte)",

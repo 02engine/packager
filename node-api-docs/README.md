@@ -13,6 +13,8 @@ Four compiler options default to true for ZeroBreach. Disabling individual optim
 | `zeroPrecompute` | Fold fixed expressions and private scalar reads, remove dead branches and eliminate redundant writes. |
 | `zeroBake` | Combine decorations with consecutive draw orders, keeping active or hidden sprites as boundaries. Overlapping SVGs stay separate. Binary-alpha 2× PNGs are drawn back to front. Projects with clicks, collisions, cloning, dragging, layer changes, uncertain layer order or extensions skip this pass. |
 
+Set `packager.options.compiler.dsSuperEncryption = true` (default `false`) to enable **DS超级加密** in addition to ZeroBreach. It derives the AES key from a hidden seed and each release's unique ID, binds the compiled linker to the player runtime, and obfuscates the Wasm math kernels for maximum resistance to automated unpacking while staying fully offline. The player detects the format from the container magic, so standard and DS releases share the same player.
+
 Read `packager.releaseReport` after packaging. `releaseBytes` measures the protected payload before HTML encoding. `assetInputBytes - assetOutputBytes` measures the physical bytes saved by file deduplication and metadata cleanup after pruning and baking. `sharedReferenceBytes` describes existing file reuse and is excluded from that saving.
 
 `bakedLayers` counts combined layers and `mergedSprites` counts removed sprites. Check `bakeSkippedReason` for a project-wide compatibility decision and `svgSeparations` for splits due to overlapping vectors. `metadataOnly` indicates that the compiler VM skipped media decoding. Use Node.js 22 or newer with Web Crypto. See [ZeroBreach](https://github.com/02engine/packager/blob/main/ZeroBreach.md) for compatibility limits.

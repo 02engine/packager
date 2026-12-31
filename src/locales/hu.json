@@ -12,6 +12,8 @@
         "header": "Projekt importálása..."
     },
     "options": {
+        "dsSuperEncryptionDescription": "A titkosítási kulcsot egy rejtett magból és minden kiadás egyedi azonosítójából származtatja, a lefordított linkert a lejátszó futási környezetéhez köti, és elhomályosítja a Wasm matematikai magokat. Maximális ellenállás az automatikus kicsomagolással szemben, teljesen offline módban.",
+        "dsSuperEncryptionLabel": "DS Szuper Titkosítás",
         "accentColor": "Hangsúlyos színek (aktív/egérmutatóval érintett irányítási lehetőségek, kérdőmezők, helyi menük)",
         "advancedOptions": "Fejlettebb Opciók",
         "advancedSummary": "Valószínűleg nem szeretné ezeket megváltoztatni. (Kattintson a megnyitásukhoz.)",

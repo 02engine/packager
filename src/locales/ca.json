@@ -14,6 +14,8 @@
         "header": "S'està important el projecte..."
     },
     "options": {
+        "dsSuperEncryptionDescription": "Deriva la clau de xifratge a partir d'una llavor oculta i l'ID únic de cada publicació, vincula l'enllaçador compilat a l'entorn de reproducció i ofusca els nuclis matemàtics Wasm. Màxima resistència al desempaquetat automàtic sense perdre el funcionament totalment fora de línia.",
+        "dsSuperEncryptionLabel": "DS Super Xifratge",
         "accentColor": "Color de UI (controls actius amb el ratolí, sol·licitud de pregunta, menús contextuals)",
         "advancedOptions": "Opcions avançades",
         "advancedSummary": "Probablement no vulguis canviar-les. (Fes click per obrir)",

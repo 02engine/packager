@@ -14,6 +14,8 @@
         "header": "프로젝트 불러오는 중..."
     },
     "options": {
+        "dsSuperEncryptionDescription": "숨겨진 시드와 각 릴리스의 고유 ID에서 암호화 키를 파생하고, 컴파일된 링커를 플레이어 런타임에 바인딩하며, Wasm 수학 커널을 난독화합니다. 완전히 오프라인 상태를 유지하면서 자동 언패킹에 대한 저항력을 극대화합니다.",
+        "dsSuperEncryptionLabel": "DS 슈퍼 암호화",
         "accentColor": "강조 색상 (활성/비활성 제어, 묻기 입력란, 우클릭 메뉴)",
         "advancedOptions": "고급 설정",
         "advancedSummary": "이 설정을 되도록 변경하지 마시기 바랍니다. (클릭해서 펼치기)",

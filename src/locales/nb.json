@@ -14,6 +14,8 @@
         "header": "Importerer prosjektet..."
     },
     "options": {
+        "dsSuperEncryptionDescription": "Utleder krypteringsnøkkelen fra et skjult frø og hver utgivelses unike ID, binder den kompilerte lenkeren til spillerens kjøremiljø og tilslører Wasm-matematikkjernene. Maksimal motstand mot automatisk utpakking samtidig som den forblir helt offline.",
+        "dsSuperEncryptionLabel": "DS Super-Kryptering",
         "accentColor": "Accentfarge (aktive/hoverede kontroller, spørreprompt, kontekstmenyer)",
         "advancedOptions": "Avanserte alternativer",
         "advancedSummary": "Du vil sannsynligvis ikke endre disse. (Klikk for å åpne)",

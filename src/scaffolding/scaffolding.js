@@ -453,6 +453,10 @@ class Scaffolding extends EventTarget {
     return loadRelease(this.vm, bytes, keyBytes).then(() => this._projectReady());
   }
 
+  deriveReleaseKey (seed, bytes) {
+    return loadRelease.deriveKeyFromContainer(seed, bytes);
+  }
+
   _projectReady () {
     this.vm.setCloudProvider(this.cloudManager);
     this.cloudManager.projectReady();

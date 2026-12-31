@@ -13,6 +13,8 @@
         "description": "To lahko traja nekaj časa, če je projekt velik."
     },
     "options": {
+        "dsSuperEncryptionDescription": "Izpelje ključ za šifriranje iz skritega semena in edinstvene ID-ja vsake izdaje, poveže prevedeni povezovalnik z izvajalnim okoljem predvajalnika in zakrije matematična jedra Wasm. Največja odpornost proti samodejnemu razpakiranju ob popolnoma izklopljenem načinu.",
+        "dsSuperEncryptionLabel": "DS Super Šifriranje",
         "accentColor": "Barva poudarkov (aktivni gumbi, polje za vnos odgovora, kontekstni meniji)",
         "advancedOptions": "Napredne možnosti",
         "advancedSummary": "Teh verjetno nočete spremeniti. (Kliknite, da odprete)",

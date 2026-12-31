@@ -1,7 +1,9 @@
 import {webcrypto, randomBytes} from 'crypto';
 import JSZip from '@turbowarp/jszip';
 import {createContainer} from '../../src/packager/zero/container';
-import {openContainer, PAGE, HEADER, getCrypto} from '../../src/common/zero-container';
+import {
+  openContainer, deriveKey, deriveKeyFromContainer, PAGE, HEADER, MAGIC, DS_MAGIC, getCrypto
+} from '../../src/common/zero-container';
 import {writeAssets, stripMetadata} from '../../src/packager/zero/assets';
 
 const original = global.crypto;
@@ -56,6 +58,31 @@ test('per-build keys, authenticated header, directory, data and page position', 
   const middle = (start + bytes.length) / 2;
   const swapped = Buffer.concat([bytes.subarray(0, start), bytes.subarray(middle), bytes.subarray(start, middle)]);
   await expect(openContainer(swapped, keyBytes).then(r => r.verify())).rejects.toThrow(/authentication/);
+});
+
+test('DS super encryption derives the key from seed and per-release ID', async () => {
+  expect(MAGIC).toBe(0x4f325a33);
+  expect(DS_MAGIC).toBe(0x4f325a34);
+  const writer = await createContainer(noop, {}, true);
+  await writer.add('a.svg', new TextEncoder().encode('hi'));
+  const {bytes, keyBytes, seed} = await writer.finish();
+  expect(Buffer.from(bytes).readUInt32BE(0)).toBe(DS_MAGIC);
+  expect(seed).toHaveLength(32);
+  expect(Buffer.from(bytes).includes(keyBytes)).toBe(false);
+  expect(Buffer.from(bytes).includes(seed)).toBe(false);
+  expect(Buffer.from(await deriveKeyFromContainer(seed, bytes)).equals(keyBytes)).toBe(true);
+  expect(Buffer.from(await deriveKey(seed, bytes.subarray(4, 20))).equals(keyBytes)).toBe(true);
+  // A different release ID or seed must not yield the same key.
+  const otherId = bytes.slice();
+  otherId[4] ^= 1;
+  await expect(deriveKeyFromContainer(seed, otherId).then(k => openContainer(bytes, k).then(r => r.verify())))
+    .rejects.toThrow();
+  const otherSeed = seed.slice();
+  otherSeed[0] ^= 1;
+  await expect(openContainer(bytes, await deriveKeyFromContainer(otherSeed, bytes)).then(r => r.verify()))
+    .rejects.toThrow();
+  const reader = await openContainer(bytes, keyBytes);
+  expect(await reader.file('a.svg').async('string')).toBe('hi');
 });
 
 test('cancellation and unavailable Web Crypto never produce a plaintext release', async () => {

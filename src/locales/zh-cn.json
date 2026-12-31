@@ -146,6 +146,8 @@
         "warpTimer": "循环计时器",
         "zeroBreachLabel": "最高离线保护",
         "zeroBreachDescription": "为 SB3 作品加密脚本和内置素材，移除编辑信息，精简重复资源。支持离线运行。",
+        "dsSuperEncryptionLabel": "DS超级加密",
+        "dsSuperEncryptionDescription": "由隐藏种子与每次发布的唯一标识派生密钥，将编译链接器绑定到播放器运行时，并混淆 Wasm 数学内核。在保持完全离线的同时，最大限度提高解包成本。",
         "zeroOptimize": "精简未用素材和名称，清理 PNG 制作信息并去重",
         "zeroShare": "跨角色复用相同脚本，保留独立的角色状态",
         "zeroPrecompute": "预计算固定表达式，消除无效分支和重复赋值",

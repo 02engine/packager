@@ -87,6 +87,8 @@
         "warpTimer": "防卡死",
         "zeroBreachLabel": "最高離線保護",
         "zeroBreachDescription": "為 SB3 作品加密腳本和內建素材，移除編輯資訊，精簡重複資源。支援離線執行。",
+        "dsSuperEncryptionLabel": "DS超級加密",
+        "dsSuperEncryptionDescription": "由隱藏種子與每次發布的唯一識別衍生密鑰，將編譯連結器綁定到播放器執行階段，並混淆 Wasm 數學核心。在保持完全離線的同時，最大限度提高解包成本。",
         "zeroOptimize": "精簡未用素材和名稱，清理 PNG 製作資訊並去除重複素材",
         "zeroShare": "跨角色共用相同腳本，保留獨立的角色狀態",
         "zeroPrecompute": "預先計算固定運算式，移除無效分支與重複賦值",

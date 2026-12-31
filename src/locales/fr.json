@@ -14,6 +14,8 @@
         "header": "Imporation du projet..."
     },
     "options": {
+        "dsSuperEncryptionDescription": "Dérive la clé de chiffrement à partir d'une graine cachée et de l'identifiant unique de chaque publication, lie l'éditeur de liens compilé à l'environnement d'exécution du lecteur et obfusque les noyaux mathématiques Wasm. Résistance maximale au déballage automatique tout en restant entièrement hors ligne.",
+        "dsSuperEncryptionLabel": "DS Super Chiffrement",
         "advancedOptions": "Paramètres avancés",
         "applicationSettings": "Paramètres de l'application",
         "automaticallyCenter": "Centrer automatiquement",

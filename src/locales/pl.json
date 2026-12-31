@@ -13,6 +13,8 @@
         "header": "Importowanie projektu..."
     },
     "options": {
+        "dsSuperEncryptionDescription": "Wyprowadza klucz szyfrowania z ukrytego ziarna i unikalnego identyfikatora każdego wydania, wiąże skompilowany linker ze środowiskiem uruchomieniowym odtwarzacza i zaciera jądra matematyczne Wasm. Maksymalna odporność na automatyczne rozpakowanie przy pełnej pracy offline.",
+        "dsSuperEncryptionLabel": "DS Super Szyfrowanie",
         "accentColor": "Kolor akcentów (aktywne/najechane kontrolki, ekrany pytań, menu kontekstowe)",
         "advancedOptions": "Zaawansowane Opcje",
         "advancedSummary": "Prawdopodobnie nie chcesz tego zmieniać. (Kliknij, aby otworzyć)",

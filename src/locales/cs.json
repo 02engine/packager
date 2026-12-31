@@ -8,6 +8,8 @@
         "cancel": "Storno"
     },
     "options": {
+        "dsSuperEncryptionDescription": "Odvozuje šifrovací klíč ze skrytého semene a jedinečného ID každého vydání, váže zkompilovaný linker na běhové prostředí přehrávače a zakrývá matematická jádra Wasm. Maximální odolnost proti automatickému rozbalování při plném offline provozu.",
+        "dsSuperEncryptionLabel": "DS Super Šifrování",
         "accentColor": "Dekorační barva (aktivní/podržené řízení, zeptání, kontextové menu)",
         "advancedOptions": "Pokročilé nastavení",
         "advancedSummary": "Pravděpodobně nechcete toto měnit. (Klikněte pro otevření)",

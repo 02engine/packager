@@ -14,6 +14,8 @@
         "header": "Proje İçe Aktarılıyor"
     },
     "options": {
+        "dsSuperEncryptionDescription": "Şifreleme anahtarını gizli bir tohumdan ve her sürümün benzersiz kimliğinden türetir, derlenmiş bağlayıcıyı oynatıcının çalışma ortamına bağlar ve Wasm matematik çekirdeklerini karartır. Tamamen çevrimdışı kalırken otomatik açmaya karşı en yüksek direnci sağlar.",
+        "dsSuperEncryptionLabel": "DS Süper Şifreleme",
         "accentColor": "Vurgu rengi (etkin/gezintili kontroller, soru istemi, bağlam menüleri)",
         "advancedOptions": "Gelişmiş ayarlar",
         "advancedSummary": "Bunları değiştirmeyi bence istemezsiniz. (Açmak için tıklayın)",

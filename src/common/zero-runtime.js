@@ -2,7 +2,7 @@
 
 // Shipped verbatim with the Node CLI alongside zero-container.js.
 const JSZip = require('@turbowarp/jszip');
-const {openContainer} = require('./zero-container');
+const {openContainer, deriveKeyFromContainer} = require('./zero-container');
 const sb3 = require('scratch-vm/src/serialization/sb3');
 const execute = require('scratch-vm/src/compiler/jsexecute');
 
@@ -93,3 +93,4 @@ module.exports = async function loadRelease (vm, input, keyBytes) {
   runtime.setCompilerOptions({enabled: false, warpTimer: runtime.compilerOptions.warpTimer});
   runtime.handleProjectLoaded();
 };
+module.exports.deriveKeyFromContainer = deriveKeyFromContainer;

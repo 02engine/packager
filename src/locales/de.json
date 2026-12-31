@@ -14,6 +14,8 @@
         "header": "Projekt wird importiert..."
     },
     "options": {
+        "dsSuperEncryptionDescription": "Leitet den Verschlüsselungsschlüssel aus einem versteckten Seed und der eindeutigen ID jedes Releases ab, bindet den kompilierten Linker an die Player-Laufzeit und verschleiert die Wasm-Mathematikkerne. Maximaler Schutz vor automatischem Entpacken bei vollständig offline Betrieb.",
+        "dsSuperEncryptionLabel": "DS Super-Verschlüsselung",
         "accentColor": "Akzentfarbe (aktive/gehoverte Steuerelemente, Eingabeaufforderungen, Kontextmenüs)",
         "advancedOptions": "Erweiterte Optionen",
         "advancedSummary": "Du willst diese wahrscheinlich nicht ändern. (Zum Öffnen klicken)",

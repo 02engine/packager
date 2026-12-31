@@ -14,6 +14,8 @@
         "header": "Importazione del progetto in corso …"
     },
     "options": {
+        "dsSuperEncryptionDescription": "Deriva la chiave di cifratura da un seme nascosto e dall'ID univoco di ogni pubblicazione, lega il linker compilato all'ambiente di esecuzione del player e offusca i kernel matematici Wasm. Massima resistenza al deconfezionamento automatico mantenendo il funzionamento completamente offline.",
+        "dsSuperEncryptionLabel": "DS Super Cifratura",
         "accentColor": "Colore di evidenziazione (controlli attivi, casella chiedi, menu contestuali) ",
         "advancedOptions": "Opzioni Avanzate",
         "advancedSummary": "Probabilmente non sei interessato a cambiare queste impostazioni. (Clicca per aprire)",

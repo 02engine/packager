@@ -1,14 +1,17 @@
 import {deflate} from 'pako';
-import {getCrypto, params, MAGIC, HEADER, TAG, PAGE, MAX_INDEX, MAX_BYTES} from '../../common/zero-container';
+import {
+  getCrypto, params, deriveKey, MAGIC, DS_MAGIC, HEADER, TAG, PAGE, MAX_INDEX, MAX_BYTES
+} from '../../common/zero-container';
 
 // The writer is deliberately one-shot and serial. Encrypted pages can outlive
 // their input objects without retaining a second copy of all decoded assets.
-export const createContainer = async (checkAbort, report) => {
+export const createContainer = async (checkAbort, report, ds = false) => {
   const api = getCrypto();
   const header = api.getRandomValues(new Uint8Array(HEADER));
   const view = new DataView(header.buffer);
-  view.setUint32(0, MAGIC);
-  const keyBytes = api.getRandomValues(new Uint8Array(32));
+  view.setUint32(0, ds ? DS_MAGIC : MAGIC);
+  const seed = ds ? api.getRandomValues(new Uint8Array(32)) : null;
+  const keyBytes = ds ? await deriveKey(seed, header.subarray(4, 20)) : api.getRandomValues(new Uint8Array(32));
   const key = await api.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['encrypt']);
   const files = [];
   const pages = [];
@@ -27,7 +30,7 @@ export const createContainer = async (checkAbort, report) => {
     const raw = buffer.subarray(0, used);
     const packed = compress ? deflate(raw, {level: 3}) : raw;
     const smaller = packed.length < used ? 1 : 0;
-    const encrypted = await encrypt(params(header, pages.length + 1, used, smaller), smaller ? packed : raw);
+    const encrypted = await encrypt(params(header, pages.length + 1, used, smaller, ds), smaller ? packed : raw);
     pages.push([encrypted.length, used, smaller]);
     chunks.push(encrypted);
     stored += encrypted.length;
@@ -56,14 +59,14 @@ export const createContainer = async (checkAbort, report) => {
       const index = new TextEncoder().encode(JSON.stringify({pages, files}));
       if (index.length + TAG > MAX_INDEX) throw new Error('ZeroBreach: resource directory is too large.');
       view.setUint32(20, index.length + TAG);
-      const directory = await encrypt(params(header, 0), index);
+      const directory = await encrypt(params(header, 0, 0, 0, ds), index);
       checkAbort();
       report.pages = pages.length;
       report.releaseBytes = HEADER + directory.length + stored;
       report.payloadBytes = total;
       report.directoryBytes = directory.length;
       report.compressedPages = pages.filter(record => record[2]).length;
-      if (segmented) return {parts: [header, directory, ...chunks], keyBytes};
+      if (segmented) return {parts: [header, directory, ...chunks], keyBytes, seed};
       const bytes = new Uint8Array(report.releaseBytes);
       bytes.set(header);
       bytes.set(directory, HEADER);
@@ -73,7 +76,7 @@ export const createContainer = async (checkAbort, report) => {
         offset += chunks[i].length;
         chunks[i] = null;
       }
-      return {bytes, keyBytes};
+      return {bytes, keyBytes, seed};
     }
   };
 };

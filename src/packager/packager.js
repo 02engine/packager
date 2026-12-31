@@ -48,6 +48,17 @@ const wrapCompiledFactorySourceForObfuscation = source =>
 const stringifyCompiledFactoryEval = source => `eval(${JSON.stringify(source)})`;
 const yieldToBrowser = () => new Promise(resolve => setTimeout(resolve, 0));
 
+// Emit the 32-byte seed as an XOR-masked byte array rebuilt at load time. The
+// plaintext seed never appears as a contiguous literal, and the key is derived
+// from the container's own release ID, so copying bytes from one release into
+// another cannot open it.
+const encodeReleaseSeed = (seed) => {
+  const mask = [0x5a, 0x3c, 0xe1, 0x97, 0x2b, 0x8f, 0x64, 0xd0];
+  const masked = Array.from(seed, (byte, i) => byte ^ mask[i % mask.length]);
+  return `(()=>{const m=[${mask.join(',')}],a=[${masked.join(',')}],s=new Uint8Array(32);` +
+    `for(let i=0;i<32;i++)s[i]=a[i]^m[i%m.length];return s;})()`;
+};
+
 const getCompiledProjectObfuscationOptions = level => {
   switch (level) {
   case 'light':
@@ -330,6 +341,7 @@ class Packager extends EventTarget {
     this._compiledProjectArchivePromise = null;
     this.releaseReport = null;
     this._releaseKey = null;
+    this._releaseSeed = null;
   }
 
   abort () {
@@ -1205,7 +1217,8 @@ async function runProject() {
   vm.attachStorage(new Storage());
   const read = name => fs.readFileSync(path.join(__dirname, name));
   ${release ? `if (!globalThis.crypto) globalThis.crypto = require('crypto').webcrypto;
-  await require('./zero-runtime')(vm, read('release.o2'), new Uint8Array([${this._releaseKey}]));` : `
+  const releaseBytes = read('release.o2');
+  await require('./zero-runtime')(vm, releaseBytes, ${this.options.compiler.dsSuperEncryption ? `await require('./zero-container').deriveKeyFromContainer(${encodeReleaseSeed(this._releaseSeed)}, releaseBytes)` : `new Uint8Array([${this._releaseKey}])`});` : `
   const archive = await require('@turbowarp/jszip').loadAsync(read('project.zip'));
   await vm.loadCompiledProject(JSON.parse(read('compiled-project.json').toString('utf8')), archive);`}
   ` : `await vm.loadProject(Buffer.from('${Buffer.from(this.project.arrayBuffer).toString('base64')}', 'base64'));`}
@@ -1597,7 +1610,7 @@ For detailed setup instructions, refer to the Cordova documentation.`;
 
           if (this.options.compiler.zeroBreach) {
             const {compileRelease} = await import(/* webpackChunkName: "zero-compiler" */ './zero/compiler');
-            const {bytes, parts, keyBytes, report} = await compileRelease(
+            const {bytes, parts, keyBytes, seed, report} = await compileRelease(
               vm, projectJSON, projectArchive, this.options,
               () => this.ensureNotAborted(),
               (current, total) => this.dispatchEvent(new CustomEvent('compiling-release', {
@@ -1607,6 +1620,7 @@ For detailed setup instructions, refer to the Cordova documentation.`;
             );
             this.releaseReport = report;
             this._releaseKey = keyBytes;
+            this._releaseSeed = seed;
             return parts || bytes;
           }
           const compiledProject = await vm.compileProjectFromJSON(projectJSON, projectArchive);
@@ -2583,7 +2597,7 @@ For detailed setup instructions, refer to the Cordova documentation.`;
       const run = async () => {
         const projectData = await getProjectData();
         await scaffolding.${this.options.compiler.zeroBreach ? 'loadRelease' :
-          this.options.compiler.compiledProject ? 'loadCompiledProject' : 'loadProject'}(projectData${this.options.compiler.zeroBreach ? `, new Uint8Array([${this._releaseKey}])` : ''});
+          this.options.compiler.compiledProject ? 'loadCompiledProject' : 'loadProject'}(projectData${this.options.compiler.zeroBreach ? `, ${this.options.compiler.dsSuperEncryption ? `await scaffolding.deriveReleaseKey(${encodeReleaseSeed(this._releaseSeed)}, projectData)` : `new Uint8Array([${this._releaseKey}])`}` : ''});
         setProgress(1);
         loadingScreen.hidden = true;
         if (${this.options.autoplay}) {
@@ -2753,6 +2767,7 @@ Packager.DEFAULT_OPTIONS = () => ({
     enabled: true,
     warpTimer: false,
     zeroBreach: false,
+    dsSuperEncryption: false,
     zeroOptimize: true,
     zeroPrecompute: true,
     zeroShare: true,

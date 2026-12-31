@@ -9,7 +9,7 @@ import {downloadProject} from '../../src/packager/download-project';
 import {compileRelease} from '../../src/packager/zero/compiler';
 import {prepareState} from '../../src/packager/zero/state';
 import {writeAssets} from '../../src/packager/zero/assets';
-import {openContainer} from '../../src/common/zero-container';
+import {openContainer, deriveKeyFromContainer, DS_MAGIC} from '../../src/common/zero-container';
 import loadRelease from '../../src/common/zero-runtime';
 
 const sample = fs.readFileSync(path.join(__dirname, 'projects/zero-release.sb3'));
@@ -36,14 +36,14 @@ const release = async data => {
   return withVM(vm => compileRelease(vm, json, archive, Packager.DEFAULT_OPTIONS(), () => {}, () => {}));
 };
 
-const packageSample = async (target, release = true, compiledProject = false) => {
+const packageSample = async (target, release = true, compiledProject = false, dsSuperEncryption = false) => {
   const packager = new Packager();
   packager.project = await downloadProject(sample);
   packager.options.target = target;
-  Object.assign(packager.options.compiler, {enabled: false, compiledProject, zeroBreach: release});
+  Object.assign(packager.options.compiler, {enabled: false, compiledProject, zeroBreach: release, dsSuperEncryption});
   packager.loadResources = async () => { packager.script = ''; };
   const result = await packager.package();
-  return {...result, report: packager.releaseReport, keyBytes: packager._releaseKey};
+  return {...result, report: packager.releaseReport, keyBytes: packager._releaseKey, seed: packager._releaseSeed};
 };
 
 beforeAll(() => {
@@ -344,4 +344,43 @@ test('global factories are shared without sharing sprite state and literal foldi
   };
   await build(true);
   await build(false);
+});
+
+test('DS super encryption is opt-in and resists automated unpacking while the offline player still loads it', async () => {
+  expect(Packager.DEFAULT_OPTIONS().compiler.dsSuperEncryption).toBe(false);
+  const standard = await packageSample('zip');
+  const standardBytes = await (await JSZip.loadAsync(standard.data)).file('release.o2').async('uint8array');
+  expect(Buffer.from(standardBytes).readUInt32BE(0)).toBe(0x4f325a33);
+
+  const {data, report, keyBytes, seed} = await packageSample('zip', true, false, true);
+  const shell = await JSZip.loadAsync(data);
+  const bytes = await shell.file('release.o2').async('uint8array');
+  const html = await shell.file('index.html').async('string');
+  // The public unpacker hardcodes the v3 magic and scrapes a literal key array.
+  expect(Buffer.from(bytes).readUInt32BE(0)).toBe(0x4f325a34);
+  expect(html).not.toMatch(/loadRelease\s*\(\s*projectData\s*,\s*new Uint8Array\(\[/);
+  expect(html).not.toContain('new Uint8Array([' + keyBytes + '])');
+  expect(html).toContain('await scaffolding.deriveReleaseKey(');
+  // The seed is not the AES key, and the key is derived from the release ID.
+  expect(seed).toHaveLength(32);
+  expect(Buffer.from(await deriveKeyFromContainer(seed, bytes)).equals(keyBytes)).toBe(true);
+  expect(report.dsSuperEncryption).toBe(true);
+
+  const archive = await openContainer(bytes, keyBytes);
+  const program = await archive.file('program.js').async('string');
+  const wasm = await archive.file('math.wasm').async('uint8array');
+  // The linker is bound to globalState and the literal table is no longer a
+  // plain array literal at a findable "releaseData[0]" site.
+  expect(program).toContain('globalState');
+  expect(program).not.toContain('releaseData[0]');
+  expect(program).not.toContain('(w,l)=>[');
+  // Every Wasm kernel ends with a bit-preserving f64.neg pair outside the
+  // fixed opcode set understood by the arithmetic expression decoder.
+  expect(report.kernels).toBeGreaterThan(0);
+  const bodies = wasm.filter((b, i) => i > 0 && b === 0x9a && wasm[i + 1] === 0x9a);
+  expect(bodies.length).toBeGreaterThanOrEqual(report.kernels);
+  await withVM(async vm => {
+    await loadRelease(vm, bytes, keyBytes);
+    expect(run(vm)).toEqual([10001, 80083]);
+  });
 });

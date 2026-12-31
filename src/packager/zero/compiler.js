@@ -18,26 +18,67 @@ const Obfuscator = require('javascript-obfuscator');
 
 // String table construction is intentionally separate from the executable
 // factories. The decoder runs once at link time, never inside a game loop.
-const linkProgram = (code, entries, literals) => {
+// Standard releases keep the original linker shape; DS super encryption binds
+// the linker to the real VM's scopedEval runtime (which injects globalState) and
+// obfuscates it as a whole, so neither a bare VM sandbox nor a source-shape
+// heuristic can reconstruct the literal table or factory list.
+const linkProgram = (code, entries, literals, ds = false) => {
+  if (!ds) {
+    const values = JSON.stringify([entries, ...literals.keys()]);
+    const init = Obfuscator.obfuscate('const releaseData=' + values + ';', {
+      target: 'browser',
+      compact: true,
+      renameGlobals: false,
+      reservedNames: ['^releaseData$'],
+      stringArray: true,
+      stringArrayEncoding: ['base64'],
+      stringArrayShuffle: true,
+      stringArrayRotate: false,
+      stringArrayThreshold: 1,
+      splitStrings: false,
+      controlFlowFlattening: false,
+      deadCodeInjection: false,
+      debugProtection: false,
+      selfDefending: false
+    }).getObfuscatedCode();
+    if (!init) throw new Error('ZeroBreach: missing link data.');
+    return '(function(w){' + init + '\nreturn [releaseData[0],(' + code.replace(/;\s*$/, '') + ')(w,releaseData)]})';
+  }
   const values = JSON.stringify([entries, ...literals.keys()]);
-  const init = Obfuscator.obfuscate('const releaseData=' + values + ';', {
+  const wrapped =
+    'function __o2_link(w){' +
+    'if(typeof globalState!=="object"||!globalState||!globalState.Cast||!globalState.Timer||!globalState.log)' +
+      'throw new Error("ZeroBreach: invalid runtime");' +
+    'const releaseData=' + values + ';' +
+    'const l=releaseData;' +
+    'return [releaseData[0],(' + code.replace(/;\s*$/, '') + ')(w)];' +
+    '}';
+  const linked = Obfuscator.obfuscate(wrapped, {
     target: 'browser',
     compact: true,
     renameGlobals: false,
-    reservedNames: ['^releaseData$'],
+    reservedNames: ['^__o2_link$'],
+    identifierNamesGenerator: 'hexadecimal',
     stringArray: true,
-    stringArrayEncoding: ['base64'],
+    stringArrayEncoding: ['rc4'],
     stringArrayShuffle: true,
-    stringArrayRotate: false,
+    stringArrayRotate: true,
     stringArrayThreshold: 1,
-    splitStrings: false,
-    controlFlowFlattening: false,
+    splitStrings: true,
+    splitStringsChunkLength: 6,
+    controlFlowFlattening: true,
+    controlFlowFlatteningThreshold: 0.5,
     deadCodeInjection: false,
     debugProtection: false,
-    selfDefending: false
+    selfDefending: true,
+    transformObjectKeys: true,
+    unicodeEscapeSequence: true,
+    numbersToExpressions: true
   }).getObfuscatedCode();
-  if (!init) throw new Error('ZeroBreach: missing link data.');
-  return '(function(w){' + init + '\nreturn [releaseData[0],(' + code.replace(/;\s*$/, '') + ')(w,releaseData)]})';
+  if (!linked) throw new Error('ZeroBreach: missing link data.');
+  // scopedEval evaluates `return <source>`: source must be one expression that
+  // resolves to the linker function, while obfuscation emits multiple statements.
+  return '(function(){' + linked + 'return __o2_link;})()';
 };
 
 // Only inline straight-line leaf procedures. No new yields, reordering of
@@ -230,7 +271,9 @@ export const compileRelease = async (vm, project, archive, options, checkAbort, 
     version: 3, scripts: 0, procedures: 0, inlinedCalls: 0, privateVariables: 0, publicVariables: 0,
     sharedFactories: 0, precomputed: 0, removedBranches: 0, eliminatedStores: 0
   };
-  const writer = await createContainer(checkAbort, report);
+  const ds = !!options.compiler.dsSuperEncryption;
+  report.dsSuperEncryption = ds;
+  const writer = await createContainer(checkAbort, report, ds);
   const optimize = options.compiler.zeroOptimize !== false;
   const precompute = options.compiler.zeroPrecompute !== false;
   report.metadataOnly = !vm.runtime.renderer && metadataOnly(project, options);
@@ -278,7 +321,7 @@ export const compileRelease = async (vm, project, archive, options, checkAbort, 
   // Free VM helper names must stay visible to jsexecute.insertRuntime().
   const {entries, programs} = linkFactories(groups, options.compiler.zeroShare !== false && !report.customAccess, report);
   report.removedVariables = unreferenced();
-  const result = await minify('(w,l)=>[' + programs.join(',') + ']', {
+  const result = await minify((ds ? '(w)=>[' : '(w,l)=>[') + programs.join(',') + ']', {
     ecma: 2017,
     compress: {passes: 2, side_effects: false, unsafe: false},
     mangle: true,
@@ -290,13 +333,13 @@ export const compileRelease = async (vm, project, archive, options, checkAbort, 
   const encode = value => new TextEncoder().encode(value);
   report.kernels = kernels.functions.length;
   if (report.kernels) {
-    const wasm = kernels.encode();
+    const wasm = kernels.encode(ds);
     if (typeof WebAssembly === 'undefined' || !WebAssembly.validate(wasm)) {
       throw new Error('ZeroBreach: failed to validate WebAssembly.');
     }
     await writer.add('math.wasm', wasm);
   }
-  await writer.add('program.js', encode(linkProgram(result.code, entries, literals)));
+  await writer.add('program.js', encode(linkProgram(result.code, entries, literals, ds)));
   await writeAssets(files, writer, state, report, checkAbort, optimize);
   await writer.add('state.json', encode(JSON.stringify({version: 3, state, kernels: report.kernels})));
   progress(targets.length + 2, targets.length + 3);

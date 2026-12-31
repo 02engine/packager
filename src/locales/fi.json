@@ -14,6 +14,8 @@
         "header": "Tuodaan projektia..."
     },
     "options": {
+        "dsSuperEncryptionDescription": "Johtaa salausavaimen piilotetusta siemenestä ja julkaisun yksilöllisestä tunnisteesta, sitoo käännetyn linkittäjän toistimen ajoympäristöön ja hämärtää Wasm-matematiikkaytimet. Maksimaalinen kestävyys automaattista purkua vastaan täysin offline-tilassa.",
+        "dsSuperEncryptionLabel": "DS Super-Salaus",
         "accentColor": "Korostusväri (aktiiviset ohjaimet ja ohjaimet, joiden päällä hiiren osoitin on, kysymyslaatikko, avattavat valikot)",
         "advancedOptions": "Edistykselliset asetukset",
         "advancedSummary": "Et todennäköisesti halua muuttaa näitä. (avaa napauttamalla)",

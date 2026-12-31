@@ -425,6 +425,12 @@
     "zeroBreachDescription": {
       "string": "Encrypt compiled scripts and bundled assets, remove editor data and trim duplicate resources for offline SB3 releases."
     },
+    "dsSuperEncryptionLabel": {
+      "string": "DS Super Encryption"
+    },
+    "dsSuperEncryptionDescription": {
+      "string": "Derive the encryption key from a hidden seed and each release's unique ID, bind the compiled linker to the player runtime, and obfuscate the Wasm math kernels. Maximum resistance to automated unpacking while staying fully offline."
+    },
     "zeroOptimize": {
       "string": "Trim unused assets and names, remove PNG tool metadata and deduplicate files"
     },

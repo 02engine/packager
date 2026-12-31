@@ -14,6 +14,8 @@
         "header": "Importando projeto..."
     },
     "options": {
+        "dsSuperEncryptionDescription": "Deriva a chave de criptografia a partir de uma semente oculta e do ID único de cada lançamento, vincula o linker compilado ao ambiente de execução do player e ofusca os núcleos matemáticos Wasm. Resistência máxima à descompactação automática mantendo tudo totalmente offline.",
+        "dsSuperEncryptionLabel": "DS Super Criptografia",
         "accentColor": "Cor de destaque (controles ativos/em foco, caixa de pergunta, menus de contexto)",
         "advancedOptions": "Opções Avançadas",
         "advancedSummary": "Talvez você não queira mexer nessas opções. (Clique para abrir)",

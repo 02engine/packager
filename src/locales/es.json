@@ -14,6 +14,8 @@
         "header": "Importando proyecto..."
     },
     "options": {
+        "dsSuperEncryptionDescription": "Deriva la clave de cifrado a partir de una semilla oculta y el ID único de cada lanzamiento, vincula el enlazador compilado al entorno del reproductor y ofusca los núcleos matemáticos Wasm. Máxima resistencia al desempaquetado automático manteniendo el funcionamiento completamente sin conexión.",
+        "dsSuperEncryptionLabel": "DS Súper Cifrado",
         "accentColor": "Color de resaltado (controles activos o con el cursor sobre ellos, entrada de respuestas, menús al dar click derecho)",
         "advancedOptions": "Opciones Avanzadas",
         "advancedSummary": "Probablemente no quiera cambiar estas. (Click para abrir)",
