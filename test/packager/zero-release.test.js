@@ -9,7 +9,7 @@ import {downloadProject} from '../../src/packager/download-project';
 import {compileRelease} from '../../src/packager/zero/compiler';
 import {prepareState} from '../../src/packager/zero/state';
 import {writeAssets} from '../../src/packager/zero/assets';
-import {openContainer, deriveKeyFromContainer, DS_MAGIC} from '../../src/common/zero-container';
+import {openContainer, deriveKeyFromContainer} from '../../src/common/zero-container';
 import loadRelease from '../../src/common/zero-runtime';
 
 const sample = fs.readFileSync(path.join(__dirname, 'projects/zero-release.sb3'));
@@ -43,7 +43,10 @@ const packageSample = async (target, release = true, compiledProject = false, ds
   Object.assign(packager.options.compiler, {enabled: false, compiledProject, zeroBreach: release, dsSuperEncryption});
   packager.loadResources = async () => { packager.script = ''; };
   const result = await packager.package();
-  return {...result, report: packager.releaseReport, keyBytes: packager._releaseKey, seed: packager._releaseSeed};
+  return {
+    ...result, report: packager.releaseReport, keyBytes: packager._releaseKey,
+    seed: packager._releaseSeed, dsConfig: packager._dsConfig
+  };
 };
 
 beforeAll(() => {
@@ -352,35 +355,67 @@ test('DS super encryption is opt-in and resists automated unpacking while the of
   const standardBytes = await (await JSZip.loadAsync(standard.data)).file('release.o2').async('uint8array');
   expect(Buffer.from(standardBytes).readUInt32BE(0)).toBe(0x4f325a33);
 
-  const {data, report, keyBytes, seed} = await packageSample('zip', true, false, true);
+  const {data, report, keyBytes, seed, dsConfig} = await packageSample('zip', true, false, true);
   const shell = await JSZip.loadAsync(data);
   const bytes = await shell.file('release.o2').async('uint8array');
   const html = await shell.file('index.html').async('string');
-  // The public unpacker hardcodes the v3 magic and scrapes a literal key array.
-  expect(Buffer.from(bytes).readUInt32BE(0)).toBe(0x4f325a34);
+  // Every build uses a randomized magic, so no fixed magic constant matches all.
+  expect(Buffer.from(bytes).readUInt32BE(0)).toBe(dsConfig.magic);
+  expect(dsConfig.magic).not.toBe(0x4f325a33);
   expect(html).not.toMatch(/loadRelease\s*\(\s*projectData\s*,\s*new Uint8Array\(\[/);
   expect(html).not.toContain('new Uint8Array([' + keyBytes + '])');
-  expect(html).toContain('await scaffolding.deriveReleaseKey(');
+  expect(html).toContain('await scaffolding.loadDS(projectData, ');
+  const boot = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
+  expect(() => new Function(boot)).not.toThrow();
+  expect(html).not.toContain(dsConfig.names.state);
+  expect(html).not.toContain(dsConfig.names.program);
+  expect(html).not.toContain('"state.json"');
   // The seed is not the AES key, and the key is derived from the release ID.
-  expect(seed).toHaveLength(32);
-  expect(Buffer.from(await deriveKeyFromContainer(seed, bytes)).equals(keyBytes)).toBe(true);
+  expect(seed).toEqual(Uint8Array.from(dsConfig.seed));
+  expect(Buffer.from(await deriveKeyFromContainer(dsConfig, bytes)).equals(keyBytes)).toBe(true);
   expect(report.dsSuperEncryption).toBe(true);
 
-  const archive = await openContainer(bytes, keyBytes);
+  const archive = await openContainer(bytes, keyBytes, true, dsConfig);
   const program = await archive.file('program.js').async('string');
   const wasm = await archive.file('math.wasm').async('uint8array');
-  // The linker is bound to globalState and the literal table is no longer a
-  // plain array literal at a findable "releaseData[0]" site.
+  expect(archive.file('state.json')).not.toBeNull();
+  // The linker is bound to globalState with a randomized name and literal table.
   expect(program).toContain('globalState');
   expect(program).not.toContain('releaseData[0]');
+  expect(program).not.toContain(dsConfig.dataName + '[0]');
   expect(program).not.toContain('(w,l)=>[');
-  // Every Wasm kernel ends with a bit-preserving f64.neg pair outside the
-  // fixed opcode set understood by the arithmetic expression decoder.
+  // Each Wasm kernel ends with a randomized even number of f64.neg (0x9a).
   expect(report.kernels).toBeGreaterThan(0);
-  const bodies = wasm.filter((b, i) => i > 0 && b === 0x9a && wasm[i + 1] === 0x9a);
-  expect(bodies.length).toBeGreaterThanOrEqual(report.kernels);
+  const negs = wasm.filter(b => b === 0x9a).length;
+  expect(negs).toBeGreaterThanOrEqual(report.kernels * dsConfig.wasmNegs);
   await withVM(async vm => {
-    await loadRelease(vm, bytes, keyBytes);
+    await loadRelease.loadDS(vm, bytes, dsConfig);
+    expect(run(vm)).toEqual([10001, 80083]);
+  });
+});
+
+test('DS single-file HTML bootstrap parses and loads the embedded release', async () => {
+  const {data} = await packageSample('html', true, false, true);
+  const html = new TextDecoder().decode(data);
+  const boot = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
+  expect(() => new Function(boot)).not.toThrow();
+  const match = html.match(/await scaffolding\.loadDS\(projectData, ([\s\S]*?)\);\s*setProgress/);
+  expect(match).toBeTruthy();
+  const cfg = eval(match[1]);
+  expect(cfg.magic).toBeGreaterThan(0);
+  expect(cfg.seed).toHaveLength(32);
+  expect(cfg.pepper).toHaveLength(32);
+  const chunks = [...html.matchAll(/<script\b[^>]*type\s*=\s*["']application\/x-o2-project-chunk["'][^>]*data-size="(\d+)"[^>]*>([\s\S]*?)<\/script>/g)];
+  const {decode} = require('../../src/packager/base85');
+  const parts = chunks.map(m => {
+    const out = new ArrayBuffer(Math.ceil(m[2].length / 5 * 4));
+    decode(m[2], out, 0);
+    return Buffer.from(out, 0, Number(m[1]));
+  });
+  const bytes = Buffer.concat(parts);
+  expect(bytes.readUInt32BE(0)).toBe(cfg.magic);
+  await withVM(async vm => {
+    await loadRelease.loadDS(vm, bytes, cfg);
     expect(run(vm)).toEqual([10001, 80083]);
   });
 });

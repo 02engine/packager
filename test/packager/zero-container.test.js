@@ -1,8 +1,9 @@
 import {webcrypto, randomBytes} from 'crypto';
 import JSZip from '@turbowarp/jszip';
 import {createContainer} from '../../src/packager/zero/container';
+import {createDsConfig} from '../../src/packager/zero/ds-config';
 import {
-  openContainer, deriveKey, deriveKeyFromContainer, PAGE, HEADER, MAGIC, DS_MAGIC, getCrypto
+  openContainer, deriveKey, deriveKeyFromContainer, PAGE, HEADER, MAGIC, getCrypto
 } from '../../src/common/zero-container';
 import {writeAssets, stripMetadata} from '../../src/packager/zero/assets';
 
@@ -60,29 +61,39 @@ test('per-build keys, authenticated header, directory, data and page position', 
   await expect(openContainer(swapped, keyBytes).then(r => r.verify())).rejects.toThrow(/authentication/);
 });
 
-test('DS super encryption derives the key from seed and per-release ID', async () => {
+test('DS super encryption randomizes every build and binds the key to its descriptor', async () => {
   expect(MAGIC).toBe(0x4f325a33);
-  expect(DS_MAGIC).toBe(0x4f325a34);
-  const writer = await createContainer(noop, {}, true);
-  await writer.add('a.svg', new TextEncoder().encode('hi'));
-  const {bytes, keyBytes, seed} = await writer.finish();
-  expect(Buffer.from(bytes).readUInt32BE(0)).toBe(DS_MAGIC);
-  expect(seed).toHaveLength(32);
+  const cfg = createDsConfig();
+  const writer = await createContainer(noop, {}, cfg);
+  await writer.add(cfg.names.state, new TextEncoder().encode('hi'));
+  const {bytes, keyBytes, dsConfig} = await writer.finish();
+  expect(dsConfig).toBe(cfg);
+  expect(Buffer.from(bytes).readUInt32BE(0)).toBe(cfg.magic);
+  expect(cfg.magic).not.toBe(MAGIC);
+  expect(cfg.seed).toHaveLength(32);
   expect(Buffer.from(bytes).includes(keyBytes)).toBe(false);
-  expect(Buffer.from(bytes).includes(seed)).toBe(false);
-  expect(Buffer.from(await deriveKeyFromContainer(seed, bytes)).equals(keyBytes)).toBe(true);
-  expect(Buffer.from(await deriveKey(seed, bytes.subarray(4, 20))).equals(keyBytes)).toBe(true);
-  // A different release ID or seed must not yield the same key.
+  expect(Buffer.from(bytes).includes(Buffer.from(cfg.seed))).toBe(false);
+  const derived = await deriveKeyFromContainer(cfg, bytes);
+  expect(Buffer.from(derived).equals(keyBytes)).toBe(true);
+  expect(Buffer.from(await deriveKey(new Uint8Array(cfg.seed), bytes.subarray(4, 20), cfg)).equals(keyBytes)).toBe(true);
+  const reader = await openContainer(bytes, keyBytes, true, cfg);
+  expect(await reader.file('state.json').async('string')).toBe('hi');
+  expect(reader.file('a.svg')).toBeNull();
+  // A different release ID or seed must not open the container.
   const otherId = bytes.slice();
   otherId[4] ^= 1;
-  await expect(deriveKeyFromContainer(seed, otherId).then(k => openContainer(bytes, k).then(r => r.verify())))
+  await expect(deriveKeyFromContainer(cfg, otherId).then(k => openContainer(bytes, k, true, cfg).then(r => r.verify())))
     .rejects.toThrow();
-  const otherSeed = seed.slice();
-  otherSeed[0] ^= 1;
-  await expect(openContainer(bytes, await deriveKeyFromContainer(otherSeed, bytes)).then(r => r.verify()))
+  const otherCfg = {...cfg, seed: cfg.seed.slice()};
+  otherCfg.seed[0] ^= 1;
+  await expect(openContainer(bytes, await deriveKeyFromContainer(otherCfg, bytes), true, otherCfg).then(r => r.verify()))
     .rejects.toThrow();
-  const reader = await openContainer(bytes, keyBytes);
-  expect(await reader.file('a.svg').async('string')).toBe('hi');
+  // Two builds almost certainly differ in magic, pepper, seed and KDF rounds.
+  const next = createDsConfig();
+  expect(next.magic).not.toBe(cfg.magic);
+  expect(next.pepper).not.toEqual(cfg.pepper);
+  expect(next.seed).not.toEqual(cfg.seed);
+  expect(next.names).not.toEqual(cfg.names);
 });
 
 test('cancellation and unavailable Web Crypto never produce a plaintext release', async () => {

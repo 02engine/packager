@@ -50,13 +50,13 @@ const register = (runtime, entries, factories, version) => {
   for (const [opcode, value] of hats) runtime._compiledHats.set(opcode, value);
 };
 
-module.exports = async function loadRelease (vm, input, keyBytes) {
+module.exports = async function loadRelease (vm, input, keyBytes, ds = false, cfg = null) {
   const bytes = ArrayBuffer.isView(input) ?
     new Uint8Array(input.buffer, input.byteOffset, input.byteLength) : new Uint8Array(input);
   // Only keyless legacy callers may select v2. A damaged v3 payload cannot
   // cause a downgrade to the unencrypted format.
   const legacy = !keyBytes && bytes[0] === 0x50 && bytes[1] === 0x4b;
-  const zip = legacy ? await JSZip.loadAsync(bytes) : await openContainer(bytes, keyBytes);
+  const zip = legacy ? await JSZip.loadAsync(bytes) : await openContainer(bytes, keyBytes, ds, cfg);
   const manifest = zip.file('state.json');
   const program = zip.file('program.js');
   check(manifest && program);
@@ -94,3 +94,9 @@ module.exports = async function loadRelease (vm, input, keyBytes) {
   runtime.handleProjectLoaded();
 };
 module.exports.deriveKeyFromContainer = deriveKeyFromContainer;
+module.exports.loadDS = async (vm, input, cfg) => {
+  const bytes = ArrayBuffer.isView(input) ?
+    new Uint8Array(input.buffer, input.byteOffset, input.byteLength) : new Uint8Array(input);
+  const keyBytes = await deriveKeyFromContainer(cfg, bytes);
+  return module.exports(vm, bytes, keyBytes, true, cfg);
+};

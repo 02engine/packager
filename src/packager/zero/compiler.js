@@ -14,6 +14,7 @@ import {metadataOnly, pruneDisconnected} from './references';
 import {indexAssets, writeAssets} from './assets';
 import {bakeScene} from './scene';
 import {createContainer, shuffle} from './container';
+import {createDsConfig} from './ds-config';
 const Obfuscator = require('javascript-obfuscator');
 
 // String table construction is intentionally separate from the executable
@@ -22,8 +23,8 @@ const Obfuscator = require('javascript-obfuscator');
 // the linker to the real VM's scopedEval runtime (which injects globalState) and
 // obfuscates it as a whole, so neither a bare VM sandbox nor a source-shape
 // heuristic can reconstruct the literal table or factory list.
-const linkProgram = (code, entries, literals, ds = false) => {
-  if (!ds) {
+const linkProgram = (code, entries, literals, dsConfig = null) => {
+  if (!dsConfig) {
     const values = JSON.stringify([entries, ...literals.keys()]);
     const init = Obfuscator.obfuscate('const releaseData=' + values + ';', {
       target: 'browser',
@@ -45,19 +46,28 @@ const linkProgram = (code, entries, literals, ds = false) => {
     return '(function(w){' + init + '\nreturn [releaseData[0],(' + code.replace(/;\s*$/, '') + ')(w,releaseData)]})';
   }
   const values = JSON.stringify([entries, ...literals.keys()]);
+  const link = dsConfig.linkerName;
+  const data = dsConfig.dataName;
+  // Randomize the runtime binding condition so a fixed stub cannot satisfy it.
+  const checks = [
+    'typeof globalState!=="object"||!globalState||!globalState.Cast||!globalState.Timer||!globalState.log',
+    'typeof globalState!=="object"||!globalState||!globalState.Cast||typeof globalState.Timer!=="function"||!globalState.log',
+    'typeof globalState!=="object"||!globalState||!globalState.Timer||!globalState.blockUtility||!globalState.log'
+  ];
+  const guard = checks[dsConfig.bindMode % checks.length];
   const wrapped =
-    'function __o2_link(w){' +
-    'if(typeof globalState!=="object"||!globalState||!globalState.Cast||!globalState.Timer||!globalState.log)' +
-      'throw new Error("ZeroBreach: invalid runtime");' +
-    'const releaseData=' + values + ';' +
-    'const l=releaseData;' +
-    'return [releaseData[0],(' + code.replace(/;\s*$/, '') + ')(w)];' +
+    'function ' + link + '(w){' +
+    'if(' + guard + ')throw new Error("ZeroBreach: invalid runtime");' +
+    'const ' + data + '=' + values + ';' +
+    'const l=' + data + ';' +
+    'return [' + data + '[0],(' + code.replace(/;\s*$/, '') + ')(w)];' +
     '}';
   const linked = Obfuscator.obfuscate(wrapped, {
+    seed: dsConfig.obfSeed,
     target: 'browser',
     compact: true,
     renameGlobals: false,
-    reservedNames: ['^__o2_link$'],
+    reservedNames: ['^' + link + '$'],
     identifierNamesGenerator: 'hexadecimal',
     stringArray: true,
     stringArrayEncoding: ['rc4'],
@@ -67,8 +77,9 @@ const linkProgram = (code, entries, literals, ds = false) => {
     splitStrings: true,
     splitStringsChunkLength: 6,
     controlFlowFlattening: true,
-    controlFlowFlatteningThreshold: 0.5,
-    deadCodeInjection: false,
+    controlFlowFlatteningThreshold: 0.6,
+    deadCodeInjection: true,
+    deadCodeInjectionThreshold: 0.5,
     debugProtection: false,
     selfDefending: true,
     transformObjectKeys: true,
@@ -78,7 +89,7 @@ const linkProgram = (code, entries, literals, ds = false) => {
   if (!linked) throw new Error('ZeroBreach: missing link data.');
   // scopedEval evaluates `return <source>`: source must be one expression that
   // resolves to the linker function, while obfuscation emits multiple statements.
-  return '(function(){' + linked + 'return __o2_link;})()';
+  return '(function(){' + linked + 'return ' + link + ';})()';
 };
 
 // Only inline straight-line leaf procedures. No new yields, reordering of
@@ -272,8 +283,9 @@ export const compileRelease = async (vm, project, archive, options, checkAbort, 
     sharedFactories: 0, precomputed: 0, removedBranches: 0, eliminatedStores: 0
   };
   const ds = !!options.compiler.dsSuperEncryption;
+  const dsConfig = ds ? createDsConfig() : null;
   report.dsSuperEncryption = ds;
-  const writer = await createContainer(checkAbort, report, ds);
+  const writer = await createContainer(checkAbort, report, dsConfig);
   const optimize = options.compiler.zeroOptimize !== false;
   const precompute = options.compiler.zeroPrecompute !== false;
   report.metadataOnly = !vm.runtime.renderer && metadataOnly(project, options);
@@ -333,15 +345,15 @@ export const compileRelease = async (vm, project, archive, options, checkAbort, 
   const encode = value => new TextEncoder().encode(value);
   report.kernels = kernels.functions.length;
   if (report.kernels) {
-    const wasm = kernels.encode(ds);
+    const wasm = kernels.encode(dsConfig);
     if (typeof WebAssembly === 'undefined' || !WebAssembly.validate(wasm)) {
       throw new Error('ZeroBreach: failed to validate WebAssembly.');
     }
-    await writer.add('math.wasm', wasm);
+    await writer.add(ds ? dsConfig.names.wasm : 'math.wasm', wasm);
   }
-  await writer.add('program.js', encode(linkProgram(result.code, entries, literals, ds)));
+  await writer.add(ds ? dsConfig.names.program : 'program.js', encode(linkProgram(result.code, entries, literals, dsConfig)));
   await writeAssets(files, writer, state, report, checkAbort, optimize);
-  await writer.add('state.json', encode(JSON.stringify({version: 3, state, kernels: report.kernels})));
+  await writer.add(ds ? dsConfig.names.state : 'state.json', encode(JSON.stringify({version: 3, state, kernels: report.kernels})));
   progress(targets.length + 2, targets.length + 3);
   const resultBytes = await writer.finish(segmented);
   progress(targets.length + 3, targets.length + 3);
