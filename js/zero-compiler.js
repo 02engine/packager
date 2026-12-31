@@ -63549,17 +63549,25 @@ var domprops = [
 "use strict";
 
 
-// Shared by the web player and the standalone Node CLI. The offline launcher
-// supplies the key. The envelope authenticates data, not the author's identity.
+// Shared by the web player and the standalone Node CLI. Standard v3 releases
+// carry a raw 32-byte key; DS super encryption releases instead carry a seed
+// from which the key is derived at load time using the per-release ID embedded
+// in the header and the player pepper. The envelope authenticates data, not
+// the author's identity.
 const {
   Inflate
 } = __webpack_require__(/*! pako */ "./node_modules/pako/index.js");
-const MAGIC = 0x4f325a33; // O2Z3
+const MAGIC = 0x4f325a33; // O2Z3 - standard ZeroBreach release
+const DS_MAGIC = 0x4f325a34; // O2Z4 - DS super encryption release
 const HEADER = 24; // magic, 16-byte release ID, encrypted index size (big-endian)
 const TAG = 16;
 const PAGE = 256 * 1024;
 const MAX_INDEX = 16 * 1024 * 1024;
 const MAX_BYTES = 1024 * 1024 * 1024;
+
+// Player-side pepper. It is not a secret on its own; it binds the derived key
+// to this player so that the seed alone is never enough to open a container.
+const PEPPER = new Uint8Array([0x7b, 0x2c, 0x91, 0x4e, 0xd3, 0x18, 0xa6, 0x0f, 0x5a, 0xe7, 0x39, 0xc1, 0x84, 0x6d, 0x20, 0xb2, 0xf8, 0x13, 0x47, 0x9b, 0x0e, 0xda, 0x75, 0x36, 0x62, 0xaf, 0x05, 0xcc, 0xee, 0x41, 0x98, 0x1d]);
 const check = ok => {
   if (!ok) throw new Error('Invalid or unsupported ZeroBreach v3 container.');
 };
@@ -63568,10 +63576,32 @@ const getCrypto = () => {
   throw new Error('ZeroBreach requires Web Crypto. Use HTTPS, localhost or a supported offline browser.');
 };
 
-// IV 0 is reserved for the directory. A fresh key is generated for every build.
+// Derive the 32-byte AES key from the distributed seed and the container's
+// release ID. Runs once at load time; never inside a game loop.
+const deriveKey = async (seed, releaseId) => {
+  check(seed && seed.length === 32 && releaseId && releaseId.length === 16);
+  const subtle = getCrypto().subtle;
+  const material = new Uint8Array(seed.length + releaseId.length + PEPPER.length);
+  material.set(seed, 0);
+  material.set(releaseId, seed.length);
+  material.set(PEPPER, seed.length + releaseId.length);
+  return new Uint8Array(await subtle.digest('SHA-256', material));
+};
+const deriveKeyFromContainer = async (seed, bytes) => {
+  const view = ArrayBuffer.isView(bytes) ? new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength) : new Uint8Array(bytes);
+  check(view.byteLength >= HEADER);
+  return deriveKey(seed, view.subarray(4, 20));
+};
+
+// IV 0 is reserved for the directory. For DS super encryption, the release ID
+// is mixed into every IV and the key is derived from that same release ID, so a
+// container cannot be opened with a key copied from another release or guessed
+// from the seed alone. Standard releases keep the original zero-prefixed IV.
 // The directory authenticates the exact length and layout of every page.
-const params = (header, ordinal, size, compressed) => {
+const params = function params(header, ordinal, size, compressed) {
+  let ds = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : false;
   const iv = new Uint8Array(12);
+  if (ds) iv.set(header.subarray(4, 12), 0);
   new DataView(iv.buffer).setUint32(8, ordinal);
   let aad = header;
   if (ordinal) {
@@ -63607,7 +63637,9 @@ const openContainer = async (bytes, keyBytes) => {
   const header = bytes.subarray(0, HEADER);
   const view = new DataView(header.buffer, header.byteOffset, header.length);
   const length = view.getUint32(20);
-  check(view.getUint32(0) === MAGIC && length > TAG && length <= MAX_INDEX && HEADER + length <= bytes.length);
+  const magic = view.getUint32(0);
+  check((magic === MAGIC || magic === DS_MAGIC) && length > TAG && length <= MAX_INDEX && HEADER + length <= bytes.length);
+  const ds = magic === DS_MAGIC;
   const key = await subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['decrypt']);
   const decrypt = async (settings, src) => {
     try {
@@ -63616,7 +63648,7 @@ const openContainer = async (bytes, keyBytes) => {
       throw new Error('ZeroBreach authentication failed. Check the release and its matching player.');
     }
   };
-  const directory = await decrypt(params(header, 0), bytes.subarray(HEADER, HEADER + length));
+  const directory = await decrypt(params(header, 0, 0, 0, ds), bytes.subarray(HEADER, HEADER + length));
   const {
     pages,
     files
@@ -63660,7 +63692,7 @@ const openContainer = async (bytes, keyBytes) => {
     if (cache.has(i)) return cache.get(i);
     if (pending.has(i)) return pending.get(i);
     const [stored, size, compressed] = pages[i];
-    const task = decrypt(params(header, i + 1, size, compressed), bytes.subarray(offsets[i], offsets[i] + stored)).then(data => {
+    const task = decrypt(params(header, i + 1, size, compressed, ds), bytes.subarray(offsets[i], offsets[i] + stored)).then(data => {
       const plain = compressed ? inflatePage(data, size) : data;
       verified.add(i);
       if (cache.size >= 4) cache.delete(cache.keys().next().value);
@@ -63717,7 +63749,10 @@ module.exports = {
   openContainer,
   getCrypto,
   params,
+  deriveKey,
+  deriveKeyFromContainer,
   MAGIC,
+  DS_MAGIC,
   HEADER,
   TAG,
   PAGE,
@@ -63948,26 +63983,61 @@ const Obfuscator = __webpack_require__(/*! javascript-obfuscator */ "./node_modu
 
 // String table construction is intentionally separate from the executable
 // factories. The decoder runs once at link time, never inside a game loop.
-const linkProgram = (code, entries, literals) => {
+// Standard releases keep the original linker shape; DS super encryption binds
+// the linker to the real VM's scopedEval runtime (which injects globalState) and
+// obfuscates it as a whole, so neither a bare VM sandbox nor a source-shape
+// heuristic can reconstruct the literal table or factory list.
+const linkProgram = function linkProgram(code, entries, literals) {
+  let ds = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
+  if (!ds) {
+    const values = JSON.stringify([entries, ...literals.keys()]);
+    const init = Obfuscator.obfuscate('const releaseData=' + values + ';', {
+      target: 'browser',
+      compact: true,
+      renameGlobals: false,
+      reservedNames: ['^releaseData$'],
+      stringArray: true,
+      stringArrayEncoding: ['base64'],
+      stringArrayShuffle: true,
+      stringArrayRotate: false,
+      stringArrayThreshold: 1,
+      splitStrings: false,
+      controlFlowFlattening: false,
+      deadCodeInjection: false,
+      debugProtection: false,
+      selfDefending: false
+    }).getObfuscatedCode();
+    if (!init) throw new Error('ZeroBreach: missing link data.');
+    return '(function(w){' + init + '\nreturn [releaseData[0],(' + code.replace(/;\s*$/, '') + ')(w,releaseData)]})';
+  }
   const values = JSON.stringify([entries, ...literals.keys()]);
-  const init = Obfuscator.obfuscate('const releaseData=' + values + ';', {
+  const wrapped = 'function __o2_link(w){' + 'if(typeof globalState!=="object"||!globalState||!globalState.Cast||!globalState.Timer||!globalState.log)' + 'throw new Error("ZeroBreach: invalid runtime");' + 'const releaseData=' + values + ';' + 'const l=releaseData;' + 'return [releaseData[0],(' + code.replace(/;\s*$/, '') + ')(w)];' + '}';
+  const linked = Obfuscator.obfuscate(wrapped, {
     target: 'browser',
     compact: true,
     renameGlobals: false,
-    reservedNames: ['^releaseData$'],
+    reservedNames: ['^__o2_link$'],
+    identifierNamesGenerator: 'hexadecimal',
     stringArray: true,
-    stringArrayEncoding: ['base64'],
+    stringArrayEncoding: ['rc4'],
     stringArrayShuffle: true,
-    stringArrayRotate: false,
+    stringArrayRotate: true,
     stringArrayThreshold: 1,
-    splitStrings: false,
-    controlFlowFlattening: false,
+    splitStrings: true,
+    splitStringsChunkLength: 6,
+    controlFlowFlattening: true,
+    controlFlowFlatteningThreshold: 0.5,
     deadCodeInjection: false,
     debugProtection: false,
-    selfDefending: false
+    selfDefending: true,
+    transformObjectKeys: true,
+    unicodeEscapeSequence: true,
+    numbersToExpressions: true
   }).getObfuscatedCode();
-  if (!init) throw new Error('ZeroBreach: missing link data.');
-  return '(function(w){' + init + '\nreturn [releaseData[0],(' + code.replace(/;\s*$/, '') + ')(w,releaseData)]})';
+  if (!linked) throw new Error('ZeroBreach: missing link data.');
+  // scopedEval evaluates `return <source>`: source must be one expression that
+  // resolves to the linker function, while obfuscation emits multiple statements.
+  return '(function(){' + linked + 'return __o2_link;})()';
 };
 
 // Only inline straight-line leaf procedures. No new yields, reordering of
@@ -64211,7 +64281,9 @@ const compileRelease = async function compileRelease(vm, project, archive, optio
     removedBranches: 0,
     eliminatedStores: 0
   };
-  const writer = await Object(_container__WEBPACK_IMPORTED_MODULE_15__["createContainer"])(checkAbort, report);
+  const ds = !!options.compiler.dsSuperEncryption;
+  report.dsSuperEncryption = ds;
+  const writer = await Object(_container__WEBPACK_IMPORTED_MODULE_15__["createContainer"])(checkAbort, report, ds);
   const optimize = options.compiler.zeroOptimize !== false;
   const precompute = options.compiler.zeroPrecompute !== false;
   report.metadataOnly = !vm.runtime.renderer && Object(_references__WEBPACK_IMPORTED_MODULE_12__["metadataOnly"])(project, options);
@@ -64284,7 +64356,7 @@ const compileRelease = async function compileRelease(vm, project, archive, optio
     programs
   } = linkFactories(groups, options.compiler.zeroShare !== false && !report.customAccess, report);
   report.removedVariables = unreferenced();
-  const result = await Object(terser__WEBPACK_IMPORTED_MODULE_9__["minify"])('(w,l)=>[' + programs.join(',') + ']', {
+  const result = await Object(terser__WEBPACK_IMPORTED_MODULE_9__["minify"])((ds ? '(w)=>[' : '(w,l)=>[') + programs.join(',') + ']', {
     ecma: 2017,
     compress: {
       passes: 2,
@@ -64302,13 +64374,13 @@ const compileRelease = async function compileRelease(vm, project, archive, optio
   const encode = value => new TextEncoder().encode(value);
   report.kernels = kernels.functions.length;
   if (report.kernels) {
-    const wasm = kernels.encode();
+    const wasm = kernels.encode(ds);
     if (typeof WebAssembly === 'undefined' || !WebAssembly.validate(wasm)) {
       throw new Error('ZeroBreach: failed to validate WebAssembly.');
     }
     await writer.add('math.wasm', wasm);
   }
-  await writer.add('program.js', encode(linkProgram(result.code, entries, literals)));
+  await writer.add('program.js', encode(linkProgram(result.code, entries, literals, ds)));
   await Object(_assets__WEBPACK_IMPORTED_MODULE_13__["writeAssets"])(files, writer, state, report, checkAbort, optimize);
   await writer.add('state.json', encode(JSON.stringify({
     version: 3,
@@ -64345,12 +64417,14 @@ __webpack_require__.r(__webpack_exports__);
 
 // The writer is deliberately one-shot and serial. Encrypted pages can outlive
 // their input objects without retaining a second copy of all decoded assets.
-const createContainer = async (checkAbort, report) => {
+const createContainer = async function createContainer(checkAbort, report) {
+  let ds = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
   const api = Object(_common_zero_container__WEBPACK_IMPORTED_MODULE_1__["getCrypto"])();
   const header = api.getRandomValues(new Uint8Array(_common_zero_container__WEBPACK_IMPORTED_MODULE_1__["HEADER"]));
   const view = new DataView(header.buffer);
-  view.setUint32(0, _common_zero_container__WEBPACK_IMPORTED_MODULE_1__["MAGIC"]);
-  const keyBytes = api.getRandomValues(new Uint8Array(32));
+  view.setUint32(0, ds ? _common_zero_container__WEBPACK_IMPORTED_MODULE_1__["DS_MAGIC"] : _common_zero_container__WEBPACK_IMPORTED_MODULE_1__["MAGIC"]);
+  const seed = ds ? api.getRandomValues(new Uint8Array(32)) : null;
+  const keyBytes = ds ? await Object(_common_zero_container__WEBPACK_IMPORTED_MODULE_1__["deriveKey"])(seed, header.subarray(4, 20)) : api.getRandomValues(new Uint8Array(32));
   const key = await api.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['encrypt']);
   const files = [];
   const pages = [];
@@ -64370,7 +64444,7 @@ const createContainer = async (checkAbort, report) => {
       level: 3
     }) : raw;
     const smaller = packed.length < used ? 1 : 0;
-    const encrypted = await encrypt(Object(_common_zero_container__WEBPACK_IMPORTED_MODULE_1__["params"])(header, pages.length + 1, used, smaller), smaller ? packed : raw);
+    const encrypted = await encrypt(Object(_common_zero_container__WEBPACK_IMPORTED_MODULE_1__["params"])(header, pages.length + 1, used, smaller, ds), smaller ? packed : raw);
     pages.push([encrypted.length, used, smaller]);
     chunks.push(encrypted);
     stored += encrypted.length;
@@ -64402,7 +64476,7 @@ const createContainer = async (checkAbort, report) => {
       }));
       if (index.length + _common_zero_container__WEBPACK_IMPORTED_MODULE_1__["TAG"] > _common_zero_container__WEBPACK_IMPORTED_MODULE_1__["MAX_INDEX"]) throw new Error('ZeroBreach: resource directory is too large.');
       view.setUint32(20, index.length + _common_zero_container__WEBPACK_IMPORTED_MODULE_1__["TAG"]);
-      const directory = await encrypt(Object(_common_zero_container__WEBPACK_IMPORTED_MODULE_1__["params"])(header, 0), index);
+      const directory = await encrypt(Object(_common_zero_container__WEBPACK_IMPORTED_MODULE_1__["params"])(header, 0, 0, 0, ds), index);
       checkAbort();
       report.pages = pages.length;
       report.releaseBytes = _common_zero_container__WEBPACK_IMPORTED_MODULE_1__["HEADER"] + directory.length + stored;
@@ -64411,7 +64485,8 @@ const createContainer = async (checkAbort, report) => {
       report.compressedPages = pages.filter(record => record[2]).length;
       if (segmented) return {
         parts: [header, directory, ...chunks],
-        keyBytes
+        keyBytes,
+        seed
       };
       const bytes = new Uint8Array(report.releaseBytes);
       bytes.set(header);
@@ -64424,7 +64499,8 @@ const createContainer = async (checkAbort, report) => {
       }
       return {
         bytes,
-        keyBytes
+        keyBytes,
+        seed
       };
     }
   };
@@ -64712,6 +64788,7 @@ class MathKernels {
     return fn + '(0,' + args.map(generate).join(',') + ')';
   }
   encode() {
+    let ds = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
     const fns = this.functions;
     const types = fns.map(_ref => {
       let {
@@ -64720,11 +64797,15 @@ class MathKernels {
       return [0x60, ...vector(Array(arity).fill(0x7c)), 1, 0x7c];
     });
     const exports = fns.map((fn, i) => [...vector(Array.from(String(i), c => c.charCodeAt(0))), 0, ...u32(i)]);
+    // In DS super encryption, a pair of f64.neg (0x9a) is an identity on the
+    // f64 result. It keeps WebAssembly semantics intact while defeating decoders
+    // that only handle a fixed arithmetic opcode set.
+    const tail = ds ? [0x9a, 0x9a] : [];
     return new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, ...section(1, types), ...section(3, fns.map((fn, i) => u32(i))), ...section(7, exports), ...section(10, fns.map(_ref2 => {
       let {
         code
       } = _ref2;
-      return vector([0, ...code, 0x0b]);
+      return vector([0, ...code, ...tail, 0x0b]);
     }))]);
   }
 }

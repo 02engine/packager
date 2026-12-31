@@ -99523,17 +99523,25 @@ const readAsText = o => new Promise((resolve, reject) => {
 "use strict";
 
 
-// Shared by the web player and the standalone Node CLI. The offline launcher
-// supplies the key. The envelope authenticates data, not the author's identity.
+// Shared by the web player and the standalone Node CLI. Standard v3 releases
+// carry a raw 32-byte key; DS super encryption releases instead carry a seed
+// from which the key is derived at load time using the per-release ID embedded
+// in the header and the player pepper. The envelope authenticates data, not
+// the author's identity.
 const {
   Inflate
 } = __webpack_require__(/*! pako */ "./node_modules/pako/index.js");
-const MAGIC = 0x4f325a33; // O2Z3
+const MAGIC = 0x4f325a33; // O2Z3 - standard ZeroBreach release
+const DS_MAGIC = 0x4f325a34; // O2Z4 - DS super encryption release
 const HEADER = 24; // magic, 16-byte release ID, encrypted index size (big-endian)
 const TAG = 16;
 const PAGE = 256 * 1024;
 const MAX_INDEX = 16 * 1024 * 1024;
 const MAX_BYTES = 1024 * 1024 * 1024;
+
+// Player-side pepper. It is not a secret on its own; it binds the derived key
+// to this player so that the seed alone is never enough to open a container.
+const PEPPER = new Uint8Array([0x7b, 0x2c, 0x91, 0x4e, 0xd3, 0x18, 0xa6, 0x0f, 0x5a, 0xe7, 0x39, 0xc1, 0x84, 0x6d, 0x20, 0xb2, 0xf8, 0x13, 0x47, 0x9b, 0x0e, 0xda, 0x75, 0x36, 0x62, 0xaf, 0x05, 0xcc, 0xee, 0x41, 0x98, 0x1d]);
 const check = ok => {
   if (!ok) throw new Error('Invalid or unsupported ZeroBreach v3 container.');
 };
@@ -99542,10 +99550,32 @@ const getCrypto = () => {
   throw new Error('ZeroBreach requires Web Crypto. Use HTTPS, localhost or a supported offline browser.');
 };
 
-// IV 0 is reserved for the directory. A fresh key is generated for every build.
+// Derive the 32-byte AES key from the distributed seed and the container's
+// release ID. Runs once at load time; never inside a game loop.
+const deriveKey = async (seed, releaseId) => {
+  check(seed && seed.length === 32 && releaseId && releaseId.length === 16);
+  const subtle = getCrypto().subtle;
+  const material = new Uint8Array(seed.length + releaseId.length + PEPPER.length);
+  material.set(seed, 0);
+  material.set(releaseId, seed.length);
+  material.set(PEPPER, seed.length + releaseId.length);
+  return new Uint8Array(await subtle.digest('SHA-256', material));
+};
+const deriveKeyFromContainer = async (seed, bytes) => {
+  const view = ArrayBuffer.isView(bytes) ? new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength) : new Uint8Array(bytes);
+  check(view.byteLength >= HEADER);
+  return deriveKey(seed, view.subarray(4, 20));
+};
+
+// IV 0 is reserved for the directory. For DS super encryption, the release ID
+// is mixed into every IV and the key is derived from that same release ID, so a
+// container cannot be opened with a key copied from another release or guessed
+// from the seed alone. Standard releases keep the original zero-prefixed IV.
 // The directory authenticates the exact length and layout of every page.
-const params = (header, ordinal, size, compressed) => {
+const params = function params(header, ordinal, size, compressed) {
+  let ds = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : false;
   const iv = new Uint8Array(12);
+  if (ds) iv.set(header.subarray(4, 12), 0);
   new DataView(iv.buffer).setUint32(8, ordinal);
   let aad = header;
   if (ordinal) {
@@ -99581,7 +99611,9 @@ const openContainer = async (bytes, keyBytes) => {
   const header = bytes.subarray(0, HEADER);
   const view = new DataView(header.buffer, header.byteOffset, header.length);
   const length = view.getUint32(20);
-  check(view.getUint32(0) === MAGIC && length > TAG && length <= MAX_INDEX && HEADER + length <= bytes.length);
+  const magic = view.getUint32(0);
+  check((magic === MAGIC || magic === DS_MAGIC) && length > TAG && length <= MAX_INDEX && HEADER + length <= bytes.length);
+  const ds = magic === DS_MAGIC;
   const key = await subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['decrypt']);
   const decrypt = async (settings, src) => {
     try {
@@ -99590,7 +99622,7 @@ const openContainer = async (bytes, keyBytes) => {
       throw new Error('ZeroBreach authentication failed. Check the release and its matching player.');
     }
   };
-  const directory = await decrypt(params(header, 0), bytes.subarray(HEADER, HEADER + length));
+  const directory = await decrypt(params(header, 0, 0, 0, ds), bytes.subarray(HEADER, HEADER + length));
   const {
     pages,
     files
@@ -99634,7 +99666,7 @@ const openContainer = async (bytes, keyBytes) => {
     if (cache.has(i)) return cache.get(i);
     if (pending.has(i)) return pending.get(i);
     const [stored, size, compressed] = pages[i];
-    const task = decrypt(params(header, i + 1, size, compressed), bytes.subarray(offsets[i], offsets[i] + stored)).then(data => {
+    const task = decrypt(params(header, i + 1, size, compressed, ds), bytes.subarray(offsets[i], offsets[i] + stored)).then(data => {
       const plain = compressed ? inflatePage(data, size) : data;
       verified.add(i);
       if (cache.size >= 4) cache.delete(cache.keys().next().value);
@@ -99691,7 +99723,10 @@ module.exports = {
   openContainer,
   getCrypto,
   params,
+  deriveKey,
+  deriveKeyFromContainer,
   MAGIC,
+  DS_MAGIC,
   HEADER,
   TAG,
   PAGE,
@@ -99714,7 +99749,8 @@ module.exports = {
 // Shipped verbatim with the Node CLI alongside zero-container.js.
 const JSZip = __webpack_require__(/*! @turbowarp/jszip */ "./node_modules/@turbowarp/jszip/dist/jszip.min.js");
 const {
-  openContainer
+  openContainer,
+  deriveKeyFromContainer
 } = __webpack_require__(/*! ./zero-container */ "./src/common/zero-container.js");
 const sb3 = __webpack_require__(/*! scratch-vm/src/serialization/sb3 */ "./node_modules/scratch-vm/src/serialization/sb3.js");
 const execute = __webpack_require__(/*! scratch-vm/src/compiler/jsexecute */ "./node_modules/scratch-vm/src/compiler/jsexecute.js");
@@ -99822,6 +99858,7 @@ module.exports = async function loadRelease(vm, input, keyBytes) {
   });
   runtime.handleProjectLoaded();
 };
+module.exports.deriveKeyFromContainer = deriveKeyFromContainer;
 
 /***/ }),
 
@@ -101430,6 +101467,9 @@ class Scaffolding extends _common_event_target__WEBPACK_IMPORTED_MODULE_4__["Eve
   }
   loadRelease(bytes, keyBytes) {
     return _common_zero_runtime__WEBPACK_IMPORTED_MODULE_2___default()(this.vm, bytes, keyBytes).then(() => this._projectReady());
+  }
+  deriveReleaseKey(seed, bytes) {
+    return _common_zero_runtime__WEBPACK_IMPORTED_MODULE_2___default.a.deriveKeyFromContainer(seed, bytes);
   }
   _projectReady() {
     this.vm.setCloudProvider(this.cloudManager);
